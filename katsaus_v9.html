@@ -237,9 +237,17 @@
   .concern-block.misread { border-left-color: var(--warning); background: rgba(224,92,92,0.06); }
   .concern-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
 
-  .signal-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .signal-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 15px; font-weight: 500; line-height: 1.6; }
   .signal-row:last-child { border-bottom: none; }
-  .signal-num { font-size: 20px; font-weight: 900; font-family: var(--font-mono); color: var(--border); min-width: 28px; line-height: 1.4; }
+  .signal-num { font-size: 22px; font-weight: 900; font-family: var(--font-mono); color: rgba(255,255,255,0.15); min-width: 30px; line-height: 1.4; }
+
+  /* Signals hero */
+  .signals-hero { background: linear-gradient(135deg, rgba(155,68,168,0.12) 0%, rgba(59,125,216,0.08) 100%) !important; border: 1px solid rgba(155,68,168,0.35) !important; border-radius: 14px !important; padding: 24px 28px !important; margin-bottom: 20px !important; }
+  .signals-hero-label { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--hoppmann); margin-bottom: 16px; }
+  .signals-hero-sub { font-size: 11px; color: var(--muted); margin-top: 16px; font-style: italic; }
+
+  /* Supports signal badge */
+  .supports-signal-badge { font-size: 11px; color: var(--hoppmann); background: rgba(155,68,168,0.10); border: 1px solid rgba(155,68,168,0.2); border-radius: 6px; padding: 5px 10px; margin-bottom: 12px; display: inline-block; font-style: italic; }
 
   .hoppmann-analysis-card { background: rgba(155,68,168,0.07); border: 1px solid rgba(155,68,168,0.25); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
   .hoppmann-analysis-title { font-size: 12px; font-weight: 700; color: var(--hoppmann); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
@@ -617,6 +625,8 @@ Yhteisen ymmärryksen rakentaminen (communicative leverage): tekoälyn mahdollis
 Tekoälyn käyttöönoton ohjaaminen rakenteilla ja resursseilla (structural leverage): rahoitus ja resurssien kohdentaminen, erilliset AI-yksiköt, poikkiorganisatorinen kyvykkyyksien kehittäminen, tilannekohtainen tuki
 Ihmisen ja tekoälyn vastavuoroinen oppiminen (conjoined learning): ihminen oppii tekoälystä (logiikka, rajat, mahdollisuudet) ja tekoäly muovautuu ihmisen käytön ja palautteen kautta — oppiminen tapahtuu vastustuksen ja sopeutumisen kierroksissa. Sama ominaisuus voidaan hyväksyä, hylätä ja hyväksyä uudelleen. Tunnista analyysissä ERIKSEEN: a) kohdat joissa organisaatio oppii tekoälystä, b) kohdat joissa tekoäly on muovautunut käytön tai palautteen perusteella, c) tuning_signal: onko tällä hetkellä enemmän accommodation (hyväksymistä, sopeutumista) vai resistance (hylkäämistä, vastustusta) vai ambiguous.
 
+RAKENNE: Palauta "signals"-osio AINA ENSIN JSON:ssa ennen muita osioita. Jokainen muu osio (spotlight, strategic_position, middlemgt, org_learning, concern) sisältää kentän "supports_signal": kirjoita siihen lyhyt lause (max 15 sanaa) joka selittää miten tämä osio tukee tai pohjustaa jotain signaaleista. Viittaa signaaliin sen sisällöllä, ei numerolla.
+
 KRIITTINEN PERIAATE: Epävarmuus ≠ vastarinta. Huolet ja kriittiset kysymykset ovat vastuullisen huolenpidon merkkejä — merkitse aina jos lähde sekoittaa nämä.
 
 SUOMALAINEN KONTEKSTI: TTL (TEIJO/ALMA-AI), Sitra, HENRY ry, EK, LUT, Aalto, Business Finland. Alle 20% tekoälyä käyttävistä yrityksistä on kirjallinen AI-strategia.
@@ -661,12 +671,12 @@ LÄHTEET & KONKRETISOINNIT -osio: Tee yksi konkretisointilohko jokaiselle pääo
   "mode": "weekly",
   "week_label": "Viikko XX/YYYY — otsikko",
   "sections": [
-    {"id":"spotlight","title":"Suomalainen Spotlight","lenses":["kaplan"],"kaplan_frame":"tuottavuus|innovaatio|riski|työn muutos","concepts":["käsite1","käsite2"],"content":"...","source":{"label":"Nimi","url":"https://..."}},
-    {"id":"strategic_position","title":"Kilpailevien kehysten radar","lenses":["kaplan"],"content":"Lyhyt yhteenveto kehystilanteesta.","competing_frames":[{"label":"Tehokkuus- ja tuottavuuskehys","owner":"Organisaatiot, julkinen sektori, STM","content":"Miten tämä kehys ilmenee aineistossa?"},{"label":"Osaamis- ja koulutuskehys","owner":"Oppilaitokset, HR-ammattilaiset, TTL","content":"Miten tämä kehys ilmenee?"},{"label":"Rakenne- ja resurssikehys","owner":"Organisaatiorakenteet, johto, talous","content":"Miten infrastruktuuri, budjetti ja rakenteet kehystetään?"},{"label":"Eettinen huolikehys","owner":"Ammattiliitot, kansalaisjärjestöt, osa johdosta","content":"Mitä huolia nostetaan esille?"}]},
-    {"id":"middlemgt","title":"Keskijohdon kehystämistoimet","lenses":["floyd"],"floyd_role":"puolestapuhuminen|synteesin kokoaminen|fasilitointi|toimeenpano","content":"...","success":true,"success_reason":"Miksi onnistui tai epäonnistui"},
-    {"id":"org_learning","title":"Organisatorinen oppiminen ja kyvykkyydet (Ritala ym., 2024)","lenses":["ritala"],"mechanism":"yhteisen ymmärryksen rakentaminen|käyttöönoton ohjaaminen rakenteilla|vastavuoroinen oppiminen","tuning_signal":"accommodation|resistance|ambiguous","tuning_note":"Lyhyt perustelu","content":"Miten organisaatio oppii tekoälyn käyttöönoton myötä?"},
-    {"id":"concern","title":"Epävarmuuden vastuullinen ääni","lenses":["kaplan","floyd"],"misread_as_resistance":false,"content":"...","correction":"Korjattu tulkinta tarvittaessa"},
-    {"id":"signals","title":"Heikot signaalit","lenses":["kaplan","floyd","ritala"],"signals":[{"text":"..."},{"text":"..."},{"text":"..."}]},
+    {"id":"signals","title":"Heikot signaalit","lenses":["kaplan","floyd","ritala"],"signals":[{"text":"Signaali 1 — konkreettinen, ennakoiva havainto aineistosta","signal_id":"s1"},{"text":"Signaali 2 — toinen havainto","signal_id":"s2"},{"text":"Signaali 3 — kolmas havainto","signal_id":"s3"}]},
+    {"id":"spotlight","title":"Suomalainen Spotlight","lenses":["kaplan"],"kaplan_frame":"tuottavuus|innovaatio|riski|työn muutos","concepts":["käsite1","käsite2"],"supports_signal":"s1|s2|s3 — lyhyt selitys miksi tämä osio tukee ko. signaalia","content":"...","source":{"label":"Nimi","url":"https://..."}},
+    {"id":"strategic_position","title":"Kilpailevien kehysten radar","lenses":["kaplan"],"supports_signal":"s1|s2|s3 — lyhyt selitys","content":"Lyhyt yhteenveto kehystilanteesta.","competing_frames":[{"label":"Tehokkuus- ja tuottavuuskehys","owner":"Organisaatiot, julkinen sektori, STM","content":"Miten tämä kehys ilmenee aineistossa?"},{"label":"Osaamis- ja koulutuskehys","owner":"Oppilaitokset, HR-ammattilaiset, TTL","content":"Miten tämä kehys ilmenee?"},{"label":"Rakenne- ja resurssikehys","owner":"Organisaatiorakenteet, johto, talous","content":"Miten infrastruktuuri, budjetti ja rakenteet kehystetään?"},{"label":"Eettinen huolikehys","owner":"Ammattiliitot, kansalaisjärjestöt, osa johdosta","content":"Mitä huolia nostetaan esille?"}]},
+    {"id":"middlemgt","title":"Keskijohdon kehystämistoimet","lenses":["floyd"],"floyd_role":"puolestapuhuminen|synteesin kokoaminen|fasilitointi|toimeenpano","supports_signal":"s1|s2|s3 — lyhyt selitys","content":"...","success":true,"success_reason":"Miksi onnistui tai epäonnistui"},
+    {"id":"org_learning","title":"Organisatorinen oppiminen ja kyvykkyydet (Ritala ym., 2024)","lenses":["ritala"],"mechanism":"yhteisen ymmärryksen rakentaminen|käyttöönoton ohjaaminen rakenteilla|vastavuoroinen oppiminen","tuning_signal":"accommodation|resistance|ambiguous","tuning_note":"Lyhyt perustelu","supports_signal":"s1|s2|s3 — lyhyt selitys","content":"Miten organisaatio oppii tekoälyn käyttöönoton myötä?"},
+    {"id":"concern","title":"Epävarmuuden vastuullinen ääni","lenses":["kaplan","floyd"],"misread_as_resistance":false,"supports_signal":"s1|s2|s3 — lyhyt selitys","content":"...","correction":"Korjattu tulkinta tarvittaessa"},
     {"id":"sources","title":"Lähteet & konkretisoinnit","konkretisointilohkot":[
       {"osio":"Tilannekuva","väite":"Keskeinen väite","lähde":{"type":"Tieteellinen","label":"Tekijä (vuosi)","url":"https://..."},"lainaus":"Suora lainaus"},
       {"osio":"Strateginen asemoituminen","väite":"Keskeinen väite","lähde":{"type":"Ammatillinen","label":"Organisaatio/raportti","url":"https://..."},"lainaus":"Suora lainaus"},
@@ -714,6 +724,17 @@ function renderResponse(data) {
   const pillClasses = { kaplan:'pill-kaplan', hoppmann:'pill-hoppmann', floyd:'pill-floyd', ritala:'pill-ritala' };
   const sectionNums = { spotlight:'01', strategic_position:'02', middlemgt:'03', org_learning:'04', hoppmann_analysis:'03', event_context:'01', kaplan_frame:'02', hoppmann_analysis:'03', ritala_mechanism:'04', floyd_note:'05', compare_a:'01', compare_b:'02', compare_verdict:'03', concern:'05', signals:'06', sources:'07', sources_concretizations:'07' };
 
+  // Järjestä: signaalit ensin, lähteet viimeiseksi, muut väliin
+  const sections = (data.sections || []);
+  const signalsSec = sections.find(s => s.id === 'signals');
+  const sourcesSec = sections.find(s => s.id === 'sources' || s.id === 'sources_concretizations');
+  const otherSecs  = sections.filter(s => s.id !== 'signals' && s.id !== 'sources' && s.id !== 'sources_concretizations');
+  const orderedSecs = [
+    ...(signalsSec ? [signalsSec] : []),
+    ...otherSecs,
+    ...(sourcesSec ? [sourcesSec] : [])
+  ];
+
   let html = `<div style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
     <div>
       <div style="font-size:18px; font-weight:800;">${data.week_label || 'Analyysi'}</div>
@@ -725,7 +746,7 @@ function renderResponse(data) {
     </div>
   </div>`;
 
-  (data.sections || []).forEach(sec => {
+  orderedSecs.forEach(sec => {
     const num = sectionNums[sec.id] || '—';
     const lensesHtml = (sec.lenses || []).map(l =>
       `<span class="lens-pill mini-pill ${pillClasses[l]}" style="padding:2px 8px; font-size:10px;">${lensLabels[l]}</span>`
@@ -896,6 +917,21 @@ function renderResponse(data) {
       body = `<div class="analysis-block">${sec.content || JSON.stringify(sec)}</div>`;
     }
 
+    // Signaalit: erityinen hero-kortti
+    if (sec.id === 'signals') {
+      html += `<div class="section-card signals-hero">
+        <div class="signals-hero-label">📡 Heikot signaalit</div>
+        ${body}
+        <div class="signals-hero-sub">Alla olevat osiot pohjustavat, miten näihin havaintoihin päästiin.</div>
+      </div>`;
+      return;
+    }
+
+    // supports_signal -viittaus
+    const supportsBadge = sec.supports_signal
+      ? `<div class="supports-signal-badge">↑ ${sec.supports_signal}</div>`
+      : '';
+
     const defaultOpen = ['spotlight','event_context','kaplan_frame','hoppmann_analysis','interaction_context','compare_a','compare_b'].includes(sec.id);
     html += `<div class="section-card">
       <div class="section-header">
@@ -906,7 +942,7 @@ function renderResponse(data) {
         </div>
         <span class="section-toggle ${defaultOpen ? 'open' : ''}">▼</span>
       </div>
-      <div class="section-body ${defaultOpen ? 'open' : ''}">${body}</div>
+      <div class="section-body ${defaultOpen ? 'open' : ''}">${supportsBadge}${body}</div>
     </div>`;
   });
 
