@@ -13,7 +13,7 @@
     --muted:     #8A93A8;
     --floyd:     #5BB5A2;
     --kaplan:    #D4A843;
-    --db:        #8B6FD4;
+    --hoppmann:  #9B44A8;
     --ritala:    #3B7DD8;
     --warning:   #E05C5C;
     --success:   #5BB57A;
@@ -32,7 +32,7 @@
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand-icon {
     width: 36px; height: 36px;
-    background: linear-gradient(135deg, var(--db), var(--kaplan));
+    background: linear-gradient(135deg, var(--hoppmann), var(--kaplan));
     border-radius: 8px; display: flex; align-items: center; justify-content: center;
     font-size: 18px; flex-shrink: 0;
   }
@@ -93,7 +93,7 @@
   .lens-pill.inactive { opacity: 0.28; filter: grayscale(70%); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.4); }
   .pill-floyd  { background: rgba(91,181,162,0.18);  color: var(--floyd);  border: 1px solid rgba(91,181,162,0.35); }
   .pill-kaplan { background: rgba(212,168,67,0.18);  color: var(--kaplan); border: 1px solid rgba(212,168,67,0.35); }
-  .pill-db     { background: rgba(139,111,212,0.18); color: var(--db);     border: 1px solid rgba(139,111,212,0.35); }
+  .pill-hoppmann { background: rgba(155,68,168,0.18); color: var(--hoppmann); border: 1px solid rgba(155,68,168,0.35); }
   .pill-ritala { background: rgba(59,125,216,0.18);  color: var(--ritala); border: 1px solid rgba(59,125,216,0.35); }
 
   .layout { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 110px); }
@@ -114,7 +114,7 @@
   .lens-card.inactive { opacity: 0.3; filter: grayscale(60%); }
   .lens-card.l-floyd  { background: rgba(91,181,162,0.08); }
   .lens-card.l-kaplan { background: rgba(212,168,67,0.08); }
-  .lens-card.l-db     { background: rgba(139,111,212,0.08); }
+  .lens-card.l-hoppmann { background: rgba(155,68,168,0.08); }
   .lens-card.l-ritala { background: rgba(59,125,216,0.06); border: 1px solid rgba(59,125,216,0.15); }
 
   .lens-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
@@ -123,9 +123,9 @@
   .lens-card-sub   { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .lens-concepts   { font-size: 11px; color: var(--muted); margin-top: 6px; font-style: italic; }
 
-  .db-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
-  .db-row:last-child { border-bottom: none; }
-  .db-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; min-width: 100px; text-align: center; background: rgba(139,111,212,0.15); color: var(--db); white-space: nowrap; }
+  .hoppmann-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .hoppmann-row:last-child { border-bottom: none; }
+  .hoppmann-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; min-width: 100px; text-align: center; background: rgba(155,68,168,0.15); color: var(--hoppmann); white-space: nowrap; }
   .ritala-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
   .ritala-row:last-child { border-bottom: none; }
   .ritala-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; min-width: 80px; text-align: center; background: rgba(59,125,216,0.15); color: var(--ritala); white-space: nowrap; }
@@ -150,7 +150,7 @@
     transition: border-color 0.15s, background 0.15s; text-align: left;
   }
   .situation-card:hover  { background: var(--bg-card); border-color: #4A5578; }
-  .situation-card.active { border-color: var(--db); background: rgba(139,111,212,0.08); }
+  .situation-card.active { border-color: var(--hoppmann); background: rgba(155,68,168,0.08); }
   .situation-card-icon  { font-size: 20px; margin-bottom: 6px; }
   .situation-card-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .situation-card-desc  { font-size: 11px; color: var(--muted); line-height: 1.5; }
@@ -163,12 +163,12 @@
     font-size: 14px; line-height: 1.6; padding: 14px 16px;
     resize: vertical; min-height: 100px; outline: none; transition: border-color 0.15s;
   }
-  textarea:focus { border-color: var(--db); }
+  textarea:focus { border-color: var(--hoppmann); }
   textarea::placeholder { color: var(--muted); }
 
   .query-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
   .run-btn {
-    background: linear-gradient(135deg, var(--db), #6B4FC8);
+    background: linear-gradient(135deg, var(--hoppmann), #6B1F9B);
     color: #fff; border: none; border-radius: 8px; padding: 10px 22px;
     font-size: 14px; font-weight: 700; cursor: pointer;
     display: flex; align-items: center; gap: 8px; transition: opacity 0.15s;
@@ -207,7 +207,7 @@
   .joukon-textarea::placeholder { color: var(--muted); }
 
   .loading-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; text-align: center; }
-  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--db); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--hoppmann); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .section-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
@@ -230,7 +230,7 @@
   .concept-tag { display: inline-block; font-size: 11px; font-weight: 600; font-family: var(--font-mono); padding: 1px 6px; border-radius: 3px; background: rgba(255,255,255,0.07); color: #CBD2E0; margin: 0 1px; }
   .tag-floyd  { background: rgba(91,181,162,0.15);  color: var(--floyd);  }
   .tag-kaplan { background: rgba(212,168,67,0.15);  color: var(--kaplan); }
-  .tag-db     { background: rgba(139,111,212,0.15); color: var(--db);     }
+  .tag-hoppmann { background: rgba(155,68,168,0.15); color: var(--hoppmann); }
   .tag-ritala { background: rgba(59,125,216,0.15);  color: var(--ritala); }
 
   .concern-block { border-left: 3px solid var(--success); background: rgba(91,181,122,0.06); border-radius: 0 8px 8px 0; padding: 14px 16px; margin-bottom: 14px; font-size: 14px; }
@@ -241,8 +241,8 @@
   .signal-row:last-child { border-bottom: none; }
   .signal-num { font-size: 20px; font-weight: 900; font-family: var(--font-mono); color: var(--border); min-width: 28px; line-height: 1.4; }
 
-  .db-strategy-card { background: rgba(139,111,212,0.07); border: 1px solid rgba(139,111,212,0.25); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
-  .db-strategy-title { font-size: 12px; font-weight: 700; color: var(--db); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+  .hoppmann-analysis-card { background: rgba(155,68,168,0.07); border: 1px solid rgba(155,68,168,0.25); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  .hoppmann-analysis-title { font-size: 12px; font-weight: 700; color: var(--hoppmann); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
 
   .frame-card { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
   .frame-card-label { font-size: 12px; font-weight: 700; color: var(--kaplan); margin-bottom: 4px; }
@@ -340,7 +340,7 @@
 <div class="lens-bar">
   <span class="lens-label">Aktiiviset linssit:</span>
   <span class="lens-pill pill-kaplan" id="bar-kaplan">✓ Kaplan — kehykset</span>
-  <span class="lens-pill pill-db"     id="bar-db">✓ Dewulf &amp; Bouwen</span>
+  <span class="lens-pill pill-hoppmann" id="bar-hoppmann">✓ Hoppmann — teknologian kehystäminen</span>
   <span class="lens-pill pill-floyd"  id="bar-floyd">✓ Keskijohto</span>
   <span class="lens-pill pill-ritala" id="bar-ritala">✓ Organisatorinen oppiminen</span>
 </div>
@@ -361,13 +361,13 @@
       <div class="lens-concepts">tuottavuus/tehokkuus · innovaatio/kasvu · riski/regulaatio · työn muutos/ihmiset · kehyksen resonanssi · legitimiteettitaistelu</div>
     </div>
 
-    <div class="lens-card l-db" id="card-db">
+    <div class="lens-card l-hoppmann" id="card-hoppmann">
       <div class="lens-card-header">
-        <div class="lens-dot" style="background:var(--db)"></div>
-        <div class="lens-card-title" style="color:var(--db)">Dewulf &amp; Bouwen (2012)</div>
+        <div class="lens-dot" style="background:var(--hoppmann)"></div>
+        <div class="lens-card-title" style="color:var(--hoppmann)">Hoppmann (2020)</div>
       </div>
-      <div class="lens-card-sub">Interaktionaalinen kehystäminen: <em>miten</em> erot käsitellään</div>
-      <div class="lens-concepts">frame incorporation · disconnection · polarisaatio · accommodation · reconnection · double interact</div>
+      <div class="lens-card-sub">Teknologian kehystäminen: <em>miten</em> tekoäly esitetään</div>
+      <div class="lens-concepts">teknologinen potentiaali · organisatorinen soveltuvuus · strateginen arvo · riskiprofiili · analogiointi · konkretisointi · kvantifiointi · legitimointi · narrativointi</div>
     </div>
 
     <div class="lens-card l-floyd" id="card-floyd">
@@ -390,12 +390,19 @@
   </div>
 
   <div class="aside-section">
-    <div class="aside-title">D&amp;B-kehystämisstrategiat</div>
-    <div class="db-row"><span class="db-badge">Incorporation</span> Toisen kehys sulautetaan omaan, samankaltaisuus korostuu</div>
-    <div class="db-row"><span class="db-badge">Disconnection</span> Kehyseroja ei tunnusteta, ohitetaan</div>
-    <div class="db-row"><span class="db-badge">Polarisaatio</span> Kehykset asetetaan vastakkain — "joko/tai"</div>
-    <div class="db-row"><span class="db-badge">Accommodation</span> Molemmat kehykset tunnustetaan, haetaan yhteistä</div>
-    <div class="db-row"><span class="db-badge">Reconnection</span> Uusi yhteinen kehys rakennetaan yhdessä</div>
+    <div class="aside-title">Hoppmann — kehystämisdimensiot</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Potentiaali</span> Mitä tekoäly voi tehdä — suorituskyky, kyvykkyydet, kehitysvaihe</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Soveltuvuus</span> Yhteensopivuus prosessien, kulttuurin ja rakenteiden kanssa</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Strateginen arvo</span> Kilpailuetu, markkina-asema, liiketoiminnalliset hyödyt</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Riskiprofiili</span> Epävarmuudet, haasteet, rajoitukset</div>
+  </div>
+  <div class="aside-section">
+    <div class="aside-title">Hoppmann — kehystämistaktiikat</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Analogiointi</span> Tekoäly rinnastetaan tuttuun teknologiaan tai ilmiöön</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Konkretisointi</span> Abstrakti teknologia tehdään konkreettiseksi käyttötapauksilla</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Kvantifiointi</span> Numeerinen evidenssi — tuottavuusprosentit, käyttöönottoluvut</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Legitimointi</span> Auktoriteetit, tutkimus tai regulaatio vahvistaa kehyksen</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Narrativointi</span> Kehystäminen tarinankerronnan kautta — visio, muutoskaari</div>
   </div>
 
   <div class="aside-section">
@@ -450,11 +457,11 @@
       </button>
 
       <button class="situation-card" data-situation="interaction">
-        <div class="situation-card-icon">💬</div>
-        <div class="situation-card-title">Vuorovaikutustilanne</div>
-        <div class="situation-card-desc">Kaksi tai useampi toimija vuorovaikutuksessa — tunnistetaan D&amp;B-strategia</div>
+        <div class="situation-card-icon">🔬</div>
+        <div class="situation-card-title">Teknologian kehystäminen</div>
+        <div class="situation-card-desc">Miten tekoäly esitetään — tunnistetaan Hoppmann-dimensio ja -taktiikka</div>
         <div class="situation-card-lenses">
-          <span class="situation-lens-tag pill-db">D&amp;B</span>
+          <span class="situation-lens-tag pill-hoppmann">Hoppmann</span>
           <span class="situation-lens-tag pill-kaplan">Kaplan</span>
         </div>
       </button>
@@ -462,10 +469,10 @@
       <button class="situation-card" data-situation="compare">
         <div class="situation-card-icon">⚖️</div>
         <div class="situation-card-title">Kehystämisvertailu</div>
-        <div class="situation-card-desc">Kahden johtajan tai organisaation kehystämisstrategioiden rinnakkaisanalyysi (Kaplan + D&amp;B)</div>
+        <div class="situation-card-desc">Kahden johtajan tai organisaation kehystämisstrategioiden rinnakkaisanalyysi (Kaplan + Hoppmann)</div>
         <div class="situation-card-lenses">
           <span class="situation-lens-tag pill-kaplan">Kaplan</span>
-          <span class="situation-lens-tag pill-db">D&amp;B</span>
+          <span class="situation-lens-tag pill-hoppmann">Hoppmann</span>
         </div>
       </button>
     </div>
@@ -474,7 +481,7 @@
     <textarea id="queryInput" placeholder="Liitä tähän artikkeli, uutinen, puhe, organisaation viesti tai muu materiaali — tai kuvaile tilanne omin sanoin."></textarea>
 
     <div class="query-footer">
-      <div style="font-size:12px; color:var(--muted);">Aktiiviset linssit: <span id="activeLensesText">Kaplan · D&amp;B · Keskijohto</span></div>
+      <div style="font-size:12px; color:var(--muted);">Aktiiviset linssit: <span id="activeLensesText">Kaplan · Hoppmann · Keskijohto</span></div>
       <button class="run-btn" id="runBtn">▶ Analysoi</button>
     </div>
   </div>
@@ -529,9 +536,9 @@ const situationConfigs = {
     placeholder: 'Liitä tähän artikkeli, uutinen, puhe, organisaation viesti tai muu materiaali — tai kuvaile tilanne omin sanoin.' },
   event:   { lenses: ['kaplan','ritala'], label: 'Kaplan · Ritala', mode: 'event',
     placeholder: 'Liitä tähän yksittäinen puheenvuoro, haastattelu, blogi tai LinkedIn-postaus. Työkalu tunnistaa Kaplan-kehyksen ja Ritalan organisatorisen mekanismin.' },
-  interaction: { lenses: ['db','kaplan'], label: 'D&B · Kaplan', mode: 'interaction',
-    placeholder: 'Liitä tähän vuorovaikutustilanne: kokousmuistio, haastattelu, väittely, neuvottelupöytäkirja tai muu materiaali jossa on kaksi tai useampi toimija.' },
-  compare: { lenses: ['kaplan','db'], label: 'Kaplan · D&B', mode: 'compare',
+  interaction: { lenses: ['hoppmann','kaplan'], label: 'Hoppmann · Kaplan', mode: 'interaction',
+    placeholder: 'Liitä tähän materiaali jossa tekoälyä esitetään tai kehystetään: artikkeli, puheenvuoro, raportti, LinkedIn-postaus tai strategiadokumentti. Työkalu tunnistaa miten tekoäly kehystetään (Hoppmann-dimensio ja -taktiikka) ja mikä kilpaileva kehys dominoi (Kaplan).' },
+  compare: { lenses: ['kaplan','hoppmann'], label: 'Kaplan · Hoppmann', mode: 'compare',
     placeholder: 'Liitä kaksi tekstiä näin:\n\nA: [nimi]\n[teksti]\n\nB: [nimi]\n[teksti]\n\nSopii blogeihin, haastatteluihin, LinkedIn-viesteihin tai johtoryhmän kannanotoille.' }
 };
 let currentSituation = 'weekly';
@@ -552,12 +559,12 @@ document.querySelectorAll('.situation-card').forEach(card => {
 });
 
 function syncLensBar(active) {
-  ['kaplan','db','floyd','ritala'].forEach(l => {
+  ['kaplan','hoppmann','floyd','ritala'].forEach(l => {
     const pill = document.getElementById('bar-' + l);
     if (!pill) return;
     const on = active.includes(l);
     pill.classList.toggle('inactive', !on);
-    const labels = { kaplan:'Kaplan — kehykset', db:'Dewulf & Bouwen', floyd:'Keskijohto', ritala:'Organisatorinen oppiminen' };
+    const labels = { kaplan:'Kaplan — kehykset', hoppmann:'Hoppmann — teknologian kehystäminen', floyd:'Keskijohto', ritala:'Organisatorinen oppiminen' };
     pill.textContent = (on ? '✓ ' : '✗ ') + labels[l];
   });
 }
@@ -586,14 +593,20 @@ Neljä Kaplan-kehystä (tunnista mikä dominoi, mitkä suljetaan ulos):
 • Työn muutos/ihmiset: osaaminen, roolit, kulttuuri, muutosjohtaminen
 Käsitteet: kehyksen resonanssi, legitimiteettitaistelu, diagnostinen/prognostinen kehys.
 
-LINSSI 2 — Dewulf & Bouwen (2012): Interaktionaalinen kehystäminen
-Viisi kehystämisstrategiaa (tunnista mikä strategia on käytössä):
-• Frame incorporation: toisen kehys sulautetaan omaan, samankaltaisuus korostuu
-• Disconnection: kehyserot ohitetaan, ei tunnusteta
-• Polarisaatio: kehykset asetetaan vastakkain, "joko/tai"
-• Accommodation: molemmat tunnustetaan, haetaan yhteistä
-• Reconnection: rakennetaan uusi yhteinen kehys
-Huom: kehystäminen on interaktionaalinen prosessi, ei kognitiivinen — kehykset syntyvät vuorovaikutuksessa. Käytä D&B-linssiä vain jos materiaalissa on tunnistettava vuorovaikutustilanne kahden tai useamman toimijan välillä — muuten jätä tämä linssi pois analyysista.
+LINSSI 2 — Hoppmann (2020): Teknologian kehystäminen
+Neljä kehystämisdimensiota (tunnista mitkä korostuvat):
+• Teknologinen potentiaali: mitä tekoäly voi tehdä — suorituskyky, kyvykkyydet, kehitysvaihe, vertailu muihin teknologioihin
+• Organisatorinen soveltuvuus: yhteensopivuus olemassa olevien prosessien, kulttuurin ja rakenteiden kanssa
+• Strateginen arvo: kilpailuetu, markkina-asema, liiketoiminnalliset hyödyt ja kasvumahdollisuudet
+• Riskiprofiili: epävarmuudet, haasteet, teknologiaan liittyvät huolet ja rajoitukset
+
+Viisi kehystämistaktiikkaa (tunnista mikä taktiikka on käytössä):
+• Analogiointi: tekoäly rinnastetaan tuttuun teknologiaan tai ilmiöön ("kuin sähköistyminen", "kuin internet")
+• Konkretisointi: abstrakti teknologia tehdään konkreettiseksi käyttötapauksilla ja esimerkeillä
+• Kvantifiointi: numeerinen evidenssi — tuottavuusprosentit, käyttöönottoluvut, ROI, kustannussäästöt
+• Legitimointi: auktoriteetit, tutkimus, regulaatio tai vertaisorganisaatiot hyödynnetään kehyksen vahvistamiseen
+• Narrativointi: kehystäminen tarinankerronnan kautta — etenemiskaari, muutoskertomus, visio
+Käytä Hoppmann-linssiä kun aineistossa kehystetään tekoälyä teknologiana — miten sen luonne, kyvykkyydet tai käyttöönoton merkitys tuodaan esille. Tunnista analyysissä ERIKSEEN: a) dominoiva dimensio, b) käytetty taktiikka, c) kehystäjä (kuka/mikä organisaatio).
 
 LINSSI 3 — Floyd & Lane: Keskijohdon strateginen rooli
 Tunnista aina erikseen jos keskijohto mainitaan (nosteta esille — ei väkisin):
@@ -618,10 +631,10 @@ LÄHTEET & KONKRETISOINNIT -osio: Tee yksi konkretisointilohko jokaiselle pääo
   "mode": "compare",
   "week_label": "Kehystämisvertailu: [A] vs [B]",
   "sections": [
-    {"id":"compare_a","title":"[A]: Kehystämisanalyysi","lenses":["kaplan","db"],"kaplan_frame":"tuottavuus|innovaatio|riski|työn muutos","db_strategy":"incorporation|disconnection|polarisaatio|accommodation|reconnection","content":"..."},
-    {"id":"compare_b","title":"[B]: Kehystämisanalyysi","lenses":["kaplan","db"],"kaplan_frame":"...","db_strategy":"...","content":"..."},
-    {"id":"compare_verdict","title":"Vertailu: kehysstrategioiden erot","lenses":["kaplan","db"],"content":"Kaplanin ja D&B -arvio: kenen kehys resonoi ja miksi. Mitkä strategiat toimivat.","competing_frames":[{"label":"[A] kehys","owner":"[A]","kaplan":"...","db_strategy":"...","content":"Tiivistelmä"},{"label":"[B] kehys","owner":"[B]","kaplan":"...","db_strategy":"...","content":"Tiivistelmä"}]},
-    {"id":"signals","title":"Heikot signaalit","lenses":["kaplan","db"],"signals":[{"text":"..."},{"text":"..."}]},
+    {"id":"compare_a","title":"[A]: Kehystämisanalyysi","lenses":["kaplan","hoppmann"],"kaplan_frame":"tuottavuus|innovaatio|riski|työn muutos","hoppmann_dimension":"potentiaali|soveltuvuus|strateginen arvo|riskiprofiili","hoppmann_tactic":"analogiointi|konkretisointi|kvantifiointi|legitimointi|narrativointi","content":"..."},
+    {"id":"compare_b","title":"[B]: Kehystämisanalyysi","lenses":["kaplan","hoppmann"],"kaplan_frame":"...","hoppmann_dimension":"...","hoppmann_tactic":"...","content":"..."},
+    {"id":"compare_verdict","title":"Vertailu: kehysstrategioiden erot","lenses":["kaplan","hoppmann"],"content":"Kaplanin ja Hoppmannin arvio: kenen kehys resonoi ja miksi. Mitkä dimensiot ja taktiikat toimivat.","competing_frames":[{"label":"[A] kehys","owner":"[A]","kaplan":"...","hoppmann_dimension":"...","hoppmann_tactic":"...","content":"Tiivistelmä"},{"label":"[B] kehys","owner":"[B]","kaplan":"...","hoppmann_dimension":"...","hoppmann_tactic":"...","content":"Tiivistelmä"}]},
+    {"id":"signals","title":"Heikot signaalit","lenses":["kaplan","hoppmann"],"signals":[{"text":"..."},{"text":"..."}]},
     {"id":"sources","title":"Lähteet","sources":[{"type":"Tieteellinen","label":"Nimi","url":"https://..."}]}
   ]
 }` : mode === 'event' ? `{
@@ -636,12 +649,12 @@ LÄHTEET & KONKRETISOINNIT -osio: Tee yksi konkretisointilohko jokaiselle pääo
   ]
 }` : mode === 'interaction' ? `{
   "mode": "interaction",
-  "week_label": "Vuorovaikutustilanne: [otsikko]",
+  "week_label": "Teknologian kehystäminen: [otsikko]",
   "sections": [
-    {"id":"interaction_context","title":"Vuorovaikutustilanne — toimijat ja konteksti","lenses":["db","kaplan"],"toimijat":["A: ...","B: ..."],"konteksti":"missä, milloin","content":"Ketkä ovat mukana? Mikä on vuorovaikutuksen muoto ja konteksti?"},
-    {"id":"db_strategy","title":"D&B-kehystämisstrategia","lenses":["db"],"strategy":"incorporation|disconnection|polarisaatio|accommodation|reconnection","content":"Mikä D&B-strategia on tunnistettavissa?"},
-    {"id":"kaplan_frame","title":"Kehystämiskilpailu (Kaplan)","lenses":["kaplan"],"dominant_frame":"tuottavuus|innovaatio|riski|työn muutos","content":"Mitä kehystä kumpikin toimija käyttää?"},
-    {"id":"signals","title":"Heikot signaalit","lenses":["db","kaplan"],"signals":[{"text":"..."},{"text":"..."}]},
+    {"id":"interaction_context","title":"Kehystämistilanne — kehystäjä ja konteksti","lenses":["hoppmann","kaplan"],"kehystaja":"kuka/mikä organisaatio","konteksti":"missä, milloin, minkä teknologian kehystäminen","content":"Kuka kehystää? Mikä on kehystämisen konteksti ja kohdeyleisö?"},
+    {"id":"hoppmann_analysis","title":"Teknologian kehystäminen (Hoppmann 2020)","lenses":["hoppmann"],"hoppmann_dimension":"potentiaali|soveltuvuus|strateginen arvo|riskiprofiili","hoppmann_tactic":"analogiointi|konkretisointi|kvantifiointi|legitimointi|narrativointi","content":"Mikä kehystämisdimensio dominoi? Mitä taktiikkaa käytetään? Miten tekoälyn luonne, kyvykkyydet tai käyttöönoton merkitys esitetään?"},
+    {"id":"kaplan_frame","title":"Kehystämiskilpailu (Kaplan)","lenses":["kaplan"],"dominant_frame":"tuottavuus|innovaatio|riski|työn muutos","excluded_frames":["..."],"content":"Mitä kilpailevaa kehystä käytetään? Mitkä näkökulmat suljetaan ulos?"},
+    {"id":"signals","title":"Heikot signaalit","lenses":["hoppmann","kaplan"],"signals":[{"text":"..."},{"text":"..."}]},
     {"id":"sources","title":"Lähteet","sources":[{"type":"Ammatillinen","label":"Nimi","url":"https://..."}]}
   ]
 }` : `{
@@ -696,10 +709,10 @@ function buildUserPrompt(input, mode) {
 
 // ── Render ──
 function renderResponse(data) {
-  const lensColors  = { kaplan:'var(--kaplan)', db:'var(--db)', floyd:'var(--floyd)', ritala:'var(--ritala)' };
-  const lensLabels  = { kaplan:'Kaplan', db:'D&B', floyd:'Keskijohto', ritala:'Ritala' };
-  const pillClasses = { kaplan:'pill-kaplan', db:'pill-db', floyd:'pill-floyd', ritala:'pill-ritala' };
-  const sectionNums = { spotlight:'01', strategic_position:'02', middlemgt:'03', org_learning:'04', db_analysis:'03', event_context:'01', kaplan_frame:'02', db_strategy:'03', ritala_mechanism:'04', floyd_note:'05', compare_a:'01', compare_b:'02', compare_verdict:'03', concern:'05', signals:'06', sources:'07', sources_concretizations:'07' };
+  const lensColors  = { kaplan:'var(--kaplan)', hoppmann:'var(--hoppmann)', floyd:'var(--floyd)', ritala:'var(--ritala)' };
+  const lensLabels  = { kaplan:'Kaplan', hoppmann:'Hoppmann', floyd:'Keskijohto', ritala:'Ritala' };
+  const pillClasses = { kaplan:'pill-kaplan', hoppmann:'pill-hoppmann', floyd:'pill-floyd', ritala:'pill-ritala' };
+  const sectionNums = { spotlight:'01', strategic_position:'02', middlemgt:'03', org_learning:'04', hoppmann_analysis:'03', event_context:'01', kaplan_frame:'02', hoppmann_analysis:'03', ritala_mechanism:'04', floyd_note:'05', compare_a:'01', compare_b:'02', compare_verdict:'03', concern:'05', signals:'06', sources:'07', sources_concretizations:'07' };
 
   let html = `<div style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
     <div>
@@ -723,7 +736,7 @@ function renderResponse(data) {
     if (sec.id === 'spotlight') {
       const badges = [
         sec.kaplan_frame ? `<span class="kaplan-badge" style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(212,168,67,0.15); color:var(--kaplan); font-weight:700;">${sec.kaplan_frame}</span>` : '',
-        sec.db_strategy  ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(139,111,212,0.15); color:var(--db); font-weight:700;">${sec.db_strategy}</span>` : ''
+        sec.hoppmann_dimension ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.15); color:var(--hoppmann); font-weight:700;">${sec.hoppmann_dimension}</span>` : ''
       ].filter(Boolean).join(' ');
       body = `<div class="analysis-block">
         ${sec.concepts && sec.concepts.length ? `<div style="margin-bottom:10px;">${sec.concepts.map(c => `<span class="concept-tag">${c}</span>`).join(' ')}</div>` : ''}
@@ -741,24 +754,15 @@ function renderResponse(data) {
       <div class="analysis-block">${sec.content || ''}</div>
       ${sec.success_reason ? `<div style="font-size:13px; color:var(--muted); font-style:italic; margin-top:8px; padding:8px 12px; border-left:2px solid var(--border);">${sec.success_reason}</div>` : ''}`;
     }
-    else if (sec.id === 'db_analysis') {
-      if (sec.strategies_found && sec.strategies_found.length) {
-        body += `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px; margin-bottom:14px;">`;
-        sec.strategies_found.forEach(s => {
-          body += `<div class="db-strategy-card">
-            <div class="db-strategy-title">${s.strategy}</div>
-            ${s.kehystaja ? `<div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Kehystäjä: ${s.kehystaja}</div>` : ''}
-            ${s.vastapuoli ? `<div style="font-size:11px; color:var(--muted); margin-bottom:4px;">Vastapuoli: ${s.vastapuoli}</div>` : ''}
-            ${s.tulos ? `<div style="font-size:12px;">${s.tulos}</div>` : ''}
-          </div>`;
-        });
-        body += `</div>`;
-      }
-      body += `<div class="analysis-block">${sec.content || ''}</div>`;
+    else if (sec.id === 'hoppmann_analysis') {
+      body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        ${sec.hoppmann_dimension ? `<div class="hoppmann-analysis-card" style="margin-bottom:12px; width:100%;"><div class="hoppmann-analysis-title">Dimensio: ${sec.hoppmann_dimension}</div>${sec.hoppmann_tactic ? `<div style="font-size:12px; color:var(--muted);">Taktiikka: ${sec.hoppmann_tactic}</div>` : ''}</div>` : ''}
+      </div>
+      <div class="analysis-block">${sec.content || ''}</div>`;
     }
     else if (sec.id === 'event_context') {
       body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        ${sec.kehystaja ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(139,111,212,0.15); color:var(--db); font-weight:700;">👤 ${sec.kehystaja}</span>` : ''}
+        ${sec.kehystaja ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.15); color:var(--hoppmann); font-weight:700;">👤 ${sec.kehystaja}</span>` : ''}
         ${sec.konteksti ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(255,255,255,0.07); color:var(--muted); font-weight:600;">📍 ${sec.konteksti}</span>` : ''}
       </div>
       <div class="analysis-block">${sec.content || ''}</div>`;
@@ -769,8 +773,11 @@ function renderResponse(data) {
       </div>` : ''}
       <div class="analysis-block">${sec.content || ''}</div>`;
     }
-    else if (sec.id === 'db_strategy') {
-      body = `${sec.strategy ? `<div class="db-strategy-card" style="margin-bottom:12px;"><div class="db-strategy-title">Tunnistettu strategia: ${sec.strategy}</div></div>` : ''}
+    else if (sec.id === 'interaction_context') {
+      body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        ${sec.kehystaja ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.15); color:var(--hoppmann); font-weight:700;">👤 ${sec.kehystaja}</span>` : ''}
+        ${sec.konteksti ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(255,255,255,0.07); color:var(--muted); font-weight:600;">📍 ${sec.konteksti}</span>` : ''}
+      </div>
       <div class="analysis-block">${sec.content || ''}</div>`;
     }
     else if (sec.id === 'ritala_mechanism' || sec.id === 'org_learning') {
@@ -809,7 +816,7 @@ function renderResponse(data) {
             <div class="frame-card-label">${f.label}</div>
             ${f.owner ? `<div style="font-size:11px; color:var(--muted); margin-bottom:4px;">${f.owner}</div>` : ''}
             ${f.kaplan ? `<span style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(212,168,67,0.12); color:var(--kaplan);">${f.kaplan}</span> ` : ''}
-            ${f.db_strategy ? `<span style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(139,111,212,0.12); color:var(--db);">${f.db_strategy}</span>` : ''}
+            ${f.hoppmann_dimension ? `<span style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(155,68,168,0.12); color:var(--hoppmann);">${f.hoppmann_dimension}</span>` : ''}
             <div style="font-size:13px; margin-top:8px;">${f.content || ''}</div>
           </div>`;
         });
@@ -819,8 +826,9 @@ function renderResponse(data) {
     }
     else if (['compare_a','compare_b'].includes(sec.id)) {
       body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        ${sec.kaplan_frame   ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(212,168,67,0.15); color:var(--kaplan); font-weight:700;">Kaplan: ${sec.kaplan_frame}</span>` : ''}
-        ${sec.db_strategy    ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(139,111,212,0.15); color:var(--db); font-weight:700;">D&B: ${sec.db_strategy}</span>` : ''}
+        ${sec.kaplan_frame       ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(212,168,67,0.15); color:var(--kaplan); font-weight:700;">Kaplan: ${sec.kaplan_frame}</span>` : ''}
+        ${sec.hoppmann_dimension ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.15); color:var(--hoppmann); font-weight:700;">Dimensio: ${sec.hoppmann_dimension}</span>` : ''}
+        ${sec.hoppmann_tactic    ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.10); color:var(--hoppmann); font-weight:700;">Taktiikka: ${sec.hoppmann_tactic}</span>` : ''}
       </div>
       <div class="analysis-block">${sec.content || ''}</div>`;
     }
@@ -888,7 +896,7 @@ function renderResponse(data) {
       body = `<div class="analysis-block">${sec.content || JSON.stringify(sec)}</div>`;
     }
 
-    const defaultOpen = ['spotlight','event_context','kaplan_frame','db_strategy','compare_a','compare_b'].includes(sec.id);
+    const defaultOpen = ['spotlight','event_context','kaplan_frame','hoppmann_analysis','interaction_context','compare_a','compare_b'].includes(sec.id);
     html += `<div class="section-card">
       <div class="section-header">
         <div class="section-meta">
@@ -997,7 +1005,7 @@ function generateFactsheet() {
   if (!lastAnalysis) return;
   const d = lastAnalysis;
   let md = `# ${d.week_label || 'Analyysi'}\n\n*${new Date().toLocaleDateString('fi-FI', {weekday:'long', year:'numeric', month:'long', day:'numeric'})}*\n\n`;
-  md += `**Analyysikehys:** Kaplan (2008) · Dewulf & Bouwen (2012) · Floyd & Lane · Ritala ym. (2024)\n\n---\n\n`;
+  md += `**Analyysikehys:** Kaplan (2008) · Hoppmann (2020) · Floyd & Lane · Ritala ym. (2024)\n\n---\n\n`;
   const joukonNostot = document.getElementById('joukonNostotInput').value.trim();
   if (joukonNostot) {
     md += `## ✏️ Joukon nostot\n\n${joukonNostot}\n\n---\n\n`;
@@ -1005,9 +1013,9 @@ function generateFactsheet() {
   (d.sections || []).forEach(sec => {
     md += `## ${sec.title}\n\n`;
     if (sec.kaplan_frame) md += `**Kaplan-kehys:** ${sec.kaplan_frame}\n\n`;
-    if (sec.db_strategy)  md += `**D&B-strategia:** ${sec.db_strategy}\n\n`;
+    if (sec.hoppmann_dimension) md += `**Hoppmann-dimensio:** ${sec.hoppmann_dimension}\n\n`;
+    if (sec.hoppmann_tactic) md += `**Hoppmann-taktiikka:** ${sec.hoppmann_tactic}\n\n`;
     if (sec.dominant_frame) md += `**Dominoiva kehys:** ${sec.dominant_frame}\n\n`;
-    if (sec.strategy)     md += `**D&B-strategia:** ${sec.strategy}\n\n`;
     if (sec.mechanism)    md += `**Mekanismi:** ${sec.mechanism}\n\n`;
     if (sec.tuning_signal) md += `**Tuning-signaali:** ${sec.tuning_signal === 'accommodation' ? '↑ Hyväksyminen' : sec.tuning_signal === 'resistance' ? '↓ Vastustus' : '~ Epäselvä'}\n\n`;
     if (sec.tuning_note)  md += `*${sec.tuning_note}*\n\n`;
@@ -1093,7 +1101,7 @@ async function pushToGitHub() {
   const shortDate = now.toLocaleDateString('fi-FI', {day:'numeric', month:'numeric', year:'numeric'});
   const sections = lastAnalysis.sections || [];
 
-  const lensName = l => l === 'kaplan' ? 'Kaplan (2008)' : l === 'db' ? 'Dewulf &amp; Bouwen' : l === 'floyd' ? 'Floyd &amp; Lane' : 'Ritala ym. (2024)';
+  const lensName = l => l === 'kaplan' ? 'Kaplan (2008)' : l === 'hoppmann' ? 'Hoppmann (2020)' : l === 'floyd' ? 'Floyd &amp; Lane' : 'Ritala ym. (2024)';
   const escHtml = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
   const sourcesSection = sections.find(s => s.id === 'sources');
@@ -1123,7 +1131,8 @@ async function pushToGitHub() {
     if (sec.success_reason) body += `<p class="success-note ${sec.success ? 'success' : 'fail'}">${escHtml(sec.success_reason)}</p>`;
     if (sec.correction) body += `<div class="correction-box"><strong>Korjattu tulkinta:</strong> ${escHtml(sec.correction)}</div>`;
     if (sec.strategy) body += `<div class="mech-badge">Strategia: ${escHtml(sec.strategy)}</div>`;
-    if (sec.db_strategy) body += `<div class="mech-badge">D&amp;B: ${escHtml(sec.db_strategy)}</div>`;
+    if (sec.hoppmann_dimension) body += `<div class="mech-badge">Dimensio: ${escHtml(sec.hoppmann_dimension)}</div>`;
+    if (sec.hoppmann_tactic) body += `<div class="mech-badge">Taktiikka: ${escHtml(sec.hoppmann_tactic)}</div>`;
     if (sec.excluded_frames && sec.excluded_frames.length) body += `<p class="tuning-note">Suljetut kehykset: ${sec.excluded_frames.map(escHtml).join(', ')}</p>`;
     if (sec.toimijat && sec.toimijat.length) body += `<p class="tuning-note">Toimijat: ${sec.toimijat.map(escHtml).join(' · ')}</p>`;
     if (sec.kehystaja) body += `<p class="tuning-note">Kehystäjä: ${escHtml(sec.kehystaja)}${sec.konteksti ? ` — ${escHtml(sec.konteksti)}` : ''}</p>`;
@@ -1136,7 +1145,7 @@ async function pushToGitHub() {
           <div class="frame-card-label">${escHtml(cf.label||'')}</div>
           ${cf.owner ? `<div style="font-size:11px;color:var(--muted);margin-bottom:4px;">${escHtml(cf.owner)}</div>` : ''}
           ${cf.kaplan ? `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:rgba(212,168,67,0.12);color:var(--kaplan);">${escHtml(cf.kaplan)}</span> ` : ''}
-          ${cf.db_strategy ? `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:rgba(139,111,212,0.12);color:var(--db);">${escHtml(cf.db_strategy)}</span>` : ''}
+          ${cf.hoppmann_dimension ? `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:rgba(155,68,168,0.12);color:var(--hoppmann);">${escHtml(cf.hoppmann_dimension)}</span>` : ''}
           <div style="font-size:13px;margin-top:8px;line-height:1.6;">${escHtml(cf.content||'')}</div>
         </div>`;
       });
@@ -1210,7 +1219,7 @@ async function pushToGitHub() {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escHtml(lastAnalysis.week_label || 'Johtamiskatsaus')}</title>
 <style>
-:root{--bg:#141820;--card:#1E2433;--card2:#252B3B;--border:#2E3650;--text:#E8ECF4;--muted:#8A93A8;--muted2:#5A6478;--kaplan:#D4A843;--db:#8B6FD4;--floyd:#5BB5A2;--ritala:#3B7DD8;--success:#5BB57A;--warning:#E05C5C;--accent:#3B7DD8;}
+:root{--bg:#141820;--card:#1E2433;--card2:#252B3B;--border:#2E3650;--text:#E8ECF4;--muted:#8A93A8;--muted2:#5A6478;--kaplan:#D4A843;--hoppmann:#9B44A8;--floyd:#5BB5A2;--ritala:#3B7DD8;--success:#5BB57A;--warning:#E05C5C;--accent:#3B7DD8;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.7;padding:0;max-width:100%;}
 a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
@@ -1233,7 +1242,7 @@ a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
 .lens-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center;}
 .lens-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:0.3px;}
 .lens-kaplan{background:rgba(212,168,67,0.15);color:var(--kaplan);border:1px solid rgba(212,168,67,0.25);}
-.lens-db{background:rgba(139,111,212,0.15);color:var(--db);border:1px solid rgba(139,111,212,0.25);}
+.lens-hoppmann{background:rgba(155,68,168,0.15);color:var(--hoppmann);border:1px solid rgba(155,68,168,0.25);}
 .lens-floyd{background:rgba(91,181,162,0.15);color:var(--floyd);border:1px solid rgba(91,181,162,0.25);}
 .lens-ritala{background:rgba(59,125,216,0.15);color:var(--ritala);border:1px solid rgba(59,125,216,0.25);}
 .tuning-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;}
@@ -1259,7 +1268,7 @@ a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
 .source-type-tag{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;}
 .source-tieteellinen{background:rgba(91,181,162,0.15);color:var(--floyd);}
 .source-ammatillinen{background:rgba(212,168,67,0.12);color:var(--kaplan);}
-.source-media{background:rgba(139,111,212,0.12);color:var(--db);}
+.source-media{background:rgba(155,68,168,0.12);color:var(--hoppmann);}
 .konkr-block{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
 .konkr-block:last-child{border-bottom:none;margin-bottom:0;}
 .konkr-osio{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:6px;}
@@ -1579,7 +1588,7 @@ function showPushStatus(results) {
 }
 
 // Init
-syncLensBar(['kaplan','db','floyd']);
+syncLensBar(['kaplan','hoppmann','floyd']);
 </script>
 </body>
 </html>
