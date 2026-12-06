@@ -167,6 +167,28 @@
   textarea::placeholder { color: var(--muted); }
 
   .query-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
+
+  /* PDF drop zone */
+  .pdf-drop-zone {
+    border: 2px dashed var(--border); border-radius: 10px; padding: 18px 20px;
+    text-align: center; cursor: pointer; margin-bottom: 12px;
+    transition: border-color 0.2s, background 0.2s;
+    background: rgba(255,255,255,0.02);
+  }
+  .pdf-drop-zone:hover, .pdf-drop-zone.drag-over {
+    border-color: var(--hoppmann); background: rgba(155,68,168,0.06);
+  }
+  .pdf-drop-zone.loading { border-color: var(--kaplan); background: rgba(212,168,67,0.06); }
+  .pdf-drop-zone.done    { border-color: var(--success); background: rgba(91,181,122,0.06); }
+  .pdf-drop-zone.error   { border-color: var(--warning); background: rgba(224,92,92,0.06); }
+  .pdf-drop-icon  { font-size: 24px; margin-bottom: 6px; }
+  .pdf-drop-text  { font-size: 13px; color: var(--muted); }
+  .pdf-drop-sub   { font-size: 11px; color: var(--muted); margin-top: 4px; opacity: 0.6; }
+  .pdf-status     { font-size: 12px; margin-top: 8px; min-height: 16px; }
+  .pdf-browse-btn {
+    background: none; border: none; color: var(--hoppmann); cursor: pointer;
+    font-size: 13px; font-weight: 600; text-decoration: underline; padding: 0;
+  }
   .run-btn {
     background: linear-gradient(135deg, var(--hoppmann), #6B1F9B);
     color: #fff; border: none; border-radius: 8px; padding: 10px 22px;
@@ -486,7 +508,16 @@
     </div>
 
     <div class="query-label">Syötä materiaali tai kysymys</div>
-    <textarea id="queryInput" placeholder="Liitä tähän artikkeli, uutinen, puhe, organisaation viesti tai muu materiaali — tai kuvaile tilanne omin sanoin."></textarea>
+
+    <div class="pdf-drop-zone" id="pdfDropZone">
+      <input type="file" id="pdfFileInput" accept=".pdf" style="display:none;">
+      <div class="pdf-drop-icon">📄</div>
+      <div class="pdf-drop-text">Vedä PDF tähän tai <button class="pdf-browse-btn" onclick="document.getElementById('pdfFileInput').click()">selaa tiedostoja</button></div>
+      <div class="pdf-drop-sub">Teksti poimitaan automaattisesti tekstikenttään</div>
+      <div class="pdf-status" id="pdfStatus"></div>
+    </div>
+
+    <textarea id="queryInput" placeholder="Liitä tähän artikkeli, uutinen, puhe, organisaation viesti tai muu materiaali — tai kuvaile tilanne omin sanoin. Voit myös vetää PDF:n yllä olevaan laatikkoon."></textarea>
 
     <div class="query-footer">
       <div style="font-size:12px; color:var(--muted);">Aktiiviset linssit: <span id="activeLensesText">Kaplan · Hoppmann · Keskijohto</span></div>
@@ -1625,6 +1656,83 @@ function showPushStatus(results) {
 
 // Init
 syncLensBar(['kaplan','hoppmann','floyd']);
+
+// ── PDF-poiminta (PDF.js) ──
+(function() {
+  const PDFJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+  const WORKER_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+
+  const zone    = document.getElementById('pdfDropZone');
+  const fileIn  = document.getElementById('pdfFileInput');
+  const status  = document.getElementById('pdfStatus');
+  const textarea = document.getElementById('queryInput');
+
+  function setZoneState(state, msg) {
+    zone.className = 'pdf-drop-zone' + (state ? ' ' + state : '');
+    status.textContent = msg || '';
+    status.style.color = state === 'error' ? 'var(--warning)' : state === 'done' ? 'var(--success)' : 'var(--kaplan)';
+  }
+
+  async function extractPDF(file) {
+    setZoneState('loading', '⏳ Poimitaan tekstiä PDF:stä…');
+    try {
+      const pdfjsLib = await import(PDFJS_CDN);
+      // workerSrc = '' → PDF.js ajaa tekstinpoiminnan pääsäikeessä
+      // (ns. fake worker). Varoitus poistuu; pieniä PDF-tiedostoja
+      // varten tämä on riittävän nopea. Cross-origin worker-URL:t
+      // blokataan moderneissa selaimissa ilman CORS-headereita.
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '';
+
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const totalPages = pdf.numPages;
+
+      let fullText = '';
+      for (let i = 1; i <= totalPages; i++) {
+        setZoneState('loading', `⏳ Sivu ${i}/${totalPages}…`);
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        const pageText = content.items.map(item => item.str).join(' ');
+        fullText += pageText + '\n\n';
+      }
+
+      fullText = fullText.replace(/[ \t]{3,}/g, '  ').replace(/\n{4,}/g, '\n\n').trim();
+
+      textarea.value = fullText;
+      textarea.dispatchEvent(new Event('input'));
+
+      const words = fullText.split(/\s+/).length;
+      setZoneState('done', `✓ ${totalPages} sivua poimittu — noin ${words.toLocaleString('fi-FI')} sanaa. Voit muokata tekstiä ennen analyysia.`);
+
+      // Päivitä drop-zone näyttämään tiedostonimi
+      zone.querySelector('.pdf-drop-text').innerHTML =
+        `📎 <strong>${file.name}</strong> — <button class="pdf-browse-btn" onclick="document.getElementById('pdfFileInput').click()">vaihda tiedosto</button>`;
+
+    } catch (err) {
+      console.error('PDF extract error:', err);
+      setZoneState('error', '✗ PDF:n lukeminen epäonnistui. Kokeile kopioida teksti suoraan.');
+    }
+  }
+
+  // Drag & drop
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type === 'application/pdf') extractPDF(file);
+    else setZoneState('error', '✗ Vain PDF-tiedostot tuettu.');
+  });
+
+  // Click to browse
+  zone.addEventListener('click', e => {
+    if (e.target !== zone.querySelector('.pdf-browse-btn')) fileIn.click();
+  });
+  fileIn.addEventListener('change', () => {
+    if (fileIn.files[0]) extractPDF(fileIn.files[0]);
+  });
+})();
 </script>
 </body>
 </html>
