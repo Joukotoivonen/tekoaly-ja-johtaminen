@@ -1058,7 +1058,7 @@ async function runAnalysis() {
         'x-api-key': apiKey
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-5-5',
+        model: 'claude-opus-5-5',
         max_tokens: 16000,
         system: buildSystemPrompt(currentMode),
         messages: [{ role: 'user', content: buildUserPrompt(input, currentMode) }]
