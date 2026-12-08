@@ -1058,7 +1058,7 @@ async function runAnalysis() {
         'x-api-key': apiKey
       },
       body: JSON.stringify({
-        model: 'claude-opus-5-5',
+        model: 'claude-sonnet-5-5',
         max_tokens: 16000,
         system: buildSystemPrompt(currentMode),
         messages: [{ role: 'user', content: buildUserPrompt(input, currentMode) }]
@@ -1071,7 +1071,14 @@ async function runAnalysis() {
     }
 
     const result = await resp.json();
-    const raw = result.content?.[0]?.text || '';
+    const raw = (result.content || [])
+      .filter(b => b.type === 'text' && b.text)
+      .map(b => b.text)
+      .join('\n');
+    if (!raw.trim()) {
+      const types = (result.content || []).map(b => b.type).join(', ') || 'ei sisältöä';
+      throw new Error(`Malli ei palauttanut tekstiä (stop_reason: ${result.stop_reason || '?'}, lohkot: ${types}). Jos virhe toistuu, vaihda malli takaisin muotoon claude-sonnet-4-6.`);
+    }
     const data = extractJSON(raw, result.stop_reason);
     lastAnalysis = data;
 
