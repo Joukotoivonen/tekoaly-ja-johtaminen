@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viikko 50/2026 — Tekoälysuvereniteetista tekoälytoimijuuteen: Suomi 'korvaamattomaksi' ulkoministeriön asiantuntijaraportissa</title>
+<style>
+:root{--bg:#141820;--card:#1E2433;--card2:#252B3B;--border:#2E3650;--text:#E8ECF4;--muted:#8A93A8;--muted2:#5A6478;--kaplan:#D4A843;--hoppmann:#9B44A8;--floyd:#5BB5A2;--ritala:#3B7DD8;--success:#5BB57A;--warning:#E05C5C;--accent:#3B7DD8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.7;padding:0;max-width:100%;}
+a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
+.site-nav{background:var(--card);border-bottom:1px solid var(--border);padding:12px 32px;display:flex;gap:24px;align-items:center;font-size:13px;position:sticky;top:0;z-index:10;}
+.site-nav a{color:var(--muted);}.site-nav a:hover{color:var(--text);text-decoration:none;}.site-nav .brand{font-weight:700;color:var(--text);}
+.hero{background:linear-gradient(135deg,#1a2236 0%,#1e2a42 100%);border-bottom:1px solid var(--border);padding:48px 32px 40px;max-width:860px;margin:0 auto;}
+.hero-kicker{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+.hero h1{font-size:26px;font-weight:800;line-height:1.3;margin-bottom:16px;letter-spacing:-0.5px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:var(--muted);}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.hero-tag{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--muted);}
+.content{max-width:860px;margin:0 auto;padding:0 32px 60px;}
+.sec{display:grid;grid-template-columns:48px 1fr;gap:0 24px;padding:36px 0;border-bottom:1px solid var(--border);}
+.sec-compact{padding:24px 0;}
+.sec-num{font-size:28px;font-weight:900;color:var(--border);font-variant-numeric:tabular-nums;padding-top:4px;letter-spacing:-1px;}
+.sec-body h2{font-size:18px;font-weight:800;margin-bottom:12px;letter-spacing:-0.3px;}
+.sec-body h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--muted);}
+.sec-body p{font-size:14px;line-height:1.75;color:var(--text);margin-bottom:12px;}
+.sec-body p:last-child{margin-bottom:0;}
+.lens-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center;}
+.lens-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:0.3px;}
+.lens-kaplan{background:rgba(212,168,67,0.15);color:var(--kaplan);border:1px solid rgba(212,168,67,0.25);}
+.lens-hoppmann{background:rgba(155,68,168,0.15);color:var(--hoppmann);border:1px solid rgba(155,68,168,0.25);}
+.lens-floyd{background:rgba(91,181,162,0.15);color:var(--floyd);border:1px solid rgba(91,181,162,0.25);}
+.lens-ritala{background:rgba(59,125,216,0.15);color:var(--ritala);border:1px solid rgba(59,125,216,0.25);}
+.tuning-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;}
+.tuning-accommodation{background:rgba(91,181,122,0.15);color:var(--success);border:1px solid rgba(91,181,122,0.25);}
+.tuning-resistance{background:rgba(224,92,92,0.15);color:var(--warning);border:1px solid rgba(224,92,92,0.25);}
+.tuning-ambiguous{background:rgba(138,147,168,0.1);color:var(--muted);border:1px solid var(--border);}
+.tuning-note{font-size:12px;color:var(--muted);font-style:italic;margin-top:6px!important;}
+.mech-badge{display:inline-block;margin-bottom:12px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:6px;background:rgba(59,125,216,0.12);color:var(--ritala);border:1px solid rgba(59,125,216,0.2);}
+.success-note{font-size:13px!important;margin-top:10px!important;padding:10px 14px;border-radius:8px;border-left:3px solid;}
+.success-note.success{background:rgba(91,181,122,0.08);border-color:var(--success);color:var(--success);}
+.success-note.fail{background:rgba(224,92,92,0.08);border-color:var(--warning);color:var(--warning);}
+.correction-box{margin-top:12px;padding:12px 16px;background:rgba(59,125,216,0.07);border:1px solid rgba(59,125,216,0.2);border-radius:8px;font-size:13px;}
+.source-inline{margin-top:8px;font-size:12px;color:var(--muted);}.source-inline a{color:var(--muted);}.source-inline a:hover{color:var(--accent);}
+.signals-list{list-style:none;padding:0;margin-top:4px;}
+.signals-list li{padding:8px 0 8px 20px;position:relative;font-size:14px;color:var(--muted);border-bottom:1px solid var(--border);}
+.signals-list li:last-child{border-bottom:none;}
+.signals-list li::before{content:"→";position:absolute;left:0;color:var(--muted2);}
+.concepts-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.concept-tag{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--muted);}
+.frame-note{font-size:12px!important;color:var(--muted)!important;}
+.frame-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.frame-card-label{font-size:12px;font-weight:700;color:var(--kaplan);margin-bottom:4px;}
+.source-type-tag{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;}
+.source-tieteellinen{background:rgba(91,181,162,0.15);color:var(--floyd);}
+.source-ammatillinen{background:rgba(212,168,67,0.12);color:var(--kaplan);}
+.source-media{background:rgba(155,68,168,0.12);color:var(--hoppmann);}
+.konkr-block{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.konkr-block:last-child{border-bottom:none;margin-bottom:0;}
+.konkr-osio{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:6px;}
+.konkr-vaite{font-size:14px;line-height:1.7;margin-bottom:8px!important;}
+.konkr-lahde{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.konkr-lahde a{color:var(--accent);}
+.konkr-quote{margin:8px 0 0;padding:10px 14px;border-left:3px solid var(--border);font-style:italic;font-size:13px;color:var(--muted);background:rgba(255,255,255,0.02);border-radius:0 6px 6px 0;}
+footer{background:var(--card);border-top:1px solid var(--border);padding:24px 32px;font-size:12px;color:var(--muted);max-width:100%;}
+footer .footer-inner{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <span class="brand">Tekoäly &amp; Johtaminen</span>
+  <a href="index.html">← Etusivu</a>
+  <a href="#lahteet">Konkretisoinnit</a>
+</nav>
+<div class="hero">
+  <div class="hero-kicker">Tekoäly &amp; Johtaminen · Ajankohtaiskatsaus</div>
+  <h1>Viikko 50/2026 — Tekoälysuvereniteetista tekoälytoimijuuteen: Suomi 'korvaamattomaksi' ulkoministeriön asiantuntijaraportissa</h1>
+  <div class="hero-meta">
+    <span>8.12.2026</span><span>·</span>
+    <span>Viikko 50/2026</span><span>·</span>
+    <span>Kaplan (2008) · Ritala ym. (2024) · Floyd &amp; Lane (2000)</span>
+  </div>
+  <div class="hero-tags"><span class="hero-tag">innovaatio</span><span class="hero-tag">kehyksen resonanssi</span><span class="hero-tag">prognostinen kehys</span><span class="hero-tag">legitimiteettitaistelu</span><span class="hero-tag">tekoälytoimijuus</span></div>
+</div>
+<div class="content">
+
+<section class="sec" id="sec-signals">
+  <div class="sec-num">01</div>
+  <div class="sec-body">
+    <h2>Heikot signaalit</h2>
+    <div class="lens-row"><span class="lens-tag lens-kaplan">Kaplan (2008)</span><span class="lens-tag lens-floyd">Floyd &amp; Lane</span><span class="lens-tag lens-ritala">Ritala ym. (2024)</span></div>
+    <ul class="signals-list"><li>Suvereniteetti-käsite korvataan toimijuudella (agency): raportti ottaa TPDi-ajatushautomon kehyksen ja asettaa tavoitteeksi 'strategisen korvaamattomuuden'. Tekoälykeskustelu siirtyy puolustavasta omavaraisuudesta kyvykkyyksien rakentamiseen ja neuvotteluvoimaan. Käsite voi levitä myös yritysten ja julkisen sektorin strategiapuheeseen.</li><li>Nopeus ja riskinotto kehystetään kulttuurikysymykseksi: 'toimimattomuus aiheuttaa suuremman riskin kuin epätäydellinen toiminta'. Päätöksentekokulttuuri on raportin mukaan itse pullonkaula. Se kasvattaa painetta, että varovaisuutta luetaan hitaudeksi ja ihmisten osaamisen muutos jää kehyksessä toissijaiseksi.</li><li>Rajaukset ja eturistiriitailmoitus ovat legitimiteettikysymys. Frontier-mallien turvallisuus ja sotilassovellukset jätetään analyysin ulkopuolelle, ja puheenjohtaja ilmoittaa roolinsa puolustusalan tekoälyyritys NestAI:ssa (aiemmin Tesla, Silo AI, AMD). Kehystyksen luotettavuus riippuu siitä, nähdäänkö rajaukset avoimena työnjakona vai riskikehyksen hiljaisena sulkemisena ulos.</li></ul>
+  </div>
+</section>
+<section class="sec" id="sec-spotlight">
+  <div class="sec-num">02</div>
+  <div class="sec-body">
+    <h2>Suomalainen Spotlight</h2>
+    <div class="lens-row"><span class="lens-tag lens-kaplan">Kaplan (2008)</span></div>
+    <p>Ulkoministeriön julkaisu 2026:11 'Tekoäly, geopolitiikka ja Suomi' (30.11.2026) on ulkoministeri Elina Valtosen syyskuussa tilaama asiantuntijaryhmän raportti. Puheenjohtajana toimii Patrik Gayer, ja jäseninä ovat mm. Luis Garicano, Samuel Kaski, Vili Lehdonvirta, Mårten Mickos, Janka Oertel, Peter Sarlin ja Meredith Whittaker. Ryhmällä oli yhdeksän viikkoa aikaa, ja raportti on kirjoitettu sekä nykyiselle että vuoden 2027 vaalien jälkeiselle hallitukselle. Dominoiva Kaplan-kehys on innovaatio ja kasvu yhdistettynä geopolitiikkaan: tekoäly on 'geopoliittista valtaa', ja Suomen tulee olla 'strategisesti korvaamaton' tai ainakin keskeinen tai hyödyllinen. Kehys on selvästi prognostinen: se sanoo mitä tehdä (innovointi etusijalle, hiilivapaa energia ja luonnonvarat, kumppanuuksien monipuolistaminen, nopeus). Diagnoosi on, että Suomi on liian passiivinen kuluttaja ja liian hidas päätöksentekijä. Hoppmann-linssillä dominoiva dimensio on strateginen arvo, jota tukee teknologinen potentiaali ('kaikkein suurin muutospotentiaali'), ja riskiprofiili on alisteinen. Taktiikoista näkyvät legitimointi (nimekäs kansainvälinen ryhmä, viitteet Goldman Sachsiin ja Valkoisen talon 'accordiin'), kvantifiointi (yli 900 miljoonaa viikoittaista ChatGPT-käyttäjää, yli biljoona dollaria investointeja, Suomen BKT alle 300 mrd €) sekä narrativointi ja analogiointi ('luistele sinne, minne kiekko on tulossa'). Kehystäjä on valtion ulkopoliittinen toimija yhdessä teknologia- ja puolustusalan taustan omaavien asiantuntijoiden kanssa. Huomautus: käytettävissä oli vain raportin alkuosa (esipuhe, johdanto, tekoälypino ja pinon kerros 1). Luvut 4–6 ja suositukset eivät olleet aineistossa, joten niistä ei tehdä päätelmiä. Reaaliaikaista web-hakua ei ollut käytettävissä, joten analyysi nojaa toimitettuun aineistoon.</p><div class="mech-badge">Kehys: innovaatio</div><div class="source-inline">📌 <a href="https://urn.fi/URN:ISBN:978-952-281-395-4" target="_blank">Ulkoministeriö (2026): Tekoäly, geopolitiikka ja Suomi, Ulkoministeriön julkaisuja 2026:11</a></div>
+  </div>
+</section>
+<section class="sec" id="sec-strategic_position">
+  <div class="sec-num">03</div>
+  <div class="sec-body">
+    <h2>Kilpailevien kehysten radar</h2>
+    <div class="lens-row"><span class="lens-tag lens-kaplan">Kaplan (2008)</span></div>
+    <p>Raportin kehyskenttä on epäsymmetrinen. Innovaatio-, geopolitiikka- ja resurssikehys dominoivat. Taloudellisen turvallisuuden riskikehys on mukana, mutta se kohdistuu riippuvuuksiin eikä tekoälyn omiin riskeihin. Työn muutos ja ihmiset esiintyvät lähinnä osaamisena innovaation panoksena, ei työelämän muutoksena. Frontier-mallien turvallisuus on rajattu pois, joten eettinen huolikehys on hyvin kapea. Aineiston perusteella tehokkuuskehys on tuotu mukaan lähinnä yleisenä perusteluna, ei analyysin ytimenä.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:14px;"><div class="frame-card">
+          <div class="frame-card-label">Tehokkuus- ja tuottavuuskehys</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Valtionhallinto, yritykset, 'hallituksen ketteryys'</div>
+          
+          
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">Johdanto toteaa, että tekoäly tuo 'merkittäviä etuja tehokkuuden, tuottavuuden ja kilpailukyvyn kannalta', ja tekoäly voi tehostaa diplomatiaa kuten muuta julkishallintoa. Tehokkuus on kuitenkin tarkoituksella sivuroolissa, koska raportti tarkastelee kyvykkyyksiä ja valtaa, ei käyttöönoton hyötyjä. Heikkous on, että tuottavuusväite jää kvantifioimatta, kun taas investointi- ja käyttäjäluvut esitetään tarkasti. Kehys elää pikemminkin vaatimuksena hallinnon nopeudesta ja ketteryydestä kuin tuottavuustavoitteena.</div>
+        </div><div class="frame-card">
+          <div class="frame-card-label">Osaamis- ja koulutuskehys</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Tutkimuslaitokset, yliopistot (Aalto, LUT), TTL, Sitra</div>
+          
+          
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">Osaaminen mainitaan toistuvasti ('huippuluokan TKI ja osaaminen', 'ihmisten osaamisen poikkeuksellinen hyödyntäminen'), mutta sen rooli on strateginen resurssi, ei työntekijöiden uudelleenkouluttaminen. Työn muutoksen kehys on käytännössä suljettu ulos tässä aineistossa. Tämä on kehyksen heikkous juuri nyt, sillä yrityksistä alle 20 %:lla on kirjallinen AI-strategia, ja osaamisen kuilu on käyttöönoton arkipäivää. Raportin pää-äänenä on huippuosaaminen, ei laaja-alainen osaaminen.</div>
+        </div><div class="frame-card">
+          <div class="frame-card-label">Rakenne- ja resurssikehys</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Hallitus, rahoittajat, eläkerahastot, EU, energia- ja datakeskustoimijat</div>
+          
+          
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">Tämä on aineiston vahvin kehys. Tekoälypino (rahoitus, laskentateho jne.) jäsentää koko analyysin, ja laskentateho on 'Suomen tärkein vahvuus'. Datakeskusinvestoinnit ovat 'erityisen ajankohtainen kysymys', ja hiilivapaa energia kehystetään maantieteen pitkän aikavälin eduksi. Rahoituskerroksessa todetaan, että Suomen osuus on 'vertailussa olematon' ja Eurooppa jäljessä, mutta riskipääoman ja eläkerahastojen sijoitusten sanotaan kasvavan. Vahvuus on konkreettisuus, heikkous riippuvuus 'dynaamisista pullonkauloista', jotka siirtyvät.</div>
+        </div><div class="frame-card">
+          <div class="frame-card-label">Eettinen huolikehys</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Ammattiliitot, kansalaisjärjestöt, turvallisuustutkijat (osa ryhmän jäsenistä, esim. Whittaker)</div>
+          
+          
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">Raportti myöntää frontier-mallien turvallisuusriskit ja kyberriskit ja viittaa YK:n vetoomukseen, mutta rajaa ne analyysin ulkopuolelle. Yhteiskunnallinen keskustelu mainitaan ('hyvin pitkälti yhteiskunnallinen kysymys, joka edellyttää avointa keskustelua'), mutta käytännön foorumeita ei kuvata tässä osassa. Kehys on siis tunnustettu mutta marginalisoitu. Tämä on legitimiteettitaistelun avainkohta: huoli näkyy, mutta se ei ohjaa suosituksia.</div>
+        </div></div>
+  </div>
+</section>
+<section class="sec" id="sec-middlemgt">
+  <div class="sec-num">04</div>
+  <div class="sec-body">
+    <h2>Keskijohdon kehystämistoimet</h2>
+    <div class="lens-row"><span class="lens-tag lens-floyd">Floyd &amp; Lane</span></div>
+    <p>Organisaatioiden keskijohtoa ei aineistossa mainita, eikä sitä nosteta väkisin esille. Lähin analogia on ulkoministeriön sihteeristö, jota Jussi Koskela johti: esipuheen mukaan se pani ryhmän 'vilkkaat keskustelut järjestykseen' ja laati niistä selonteon. Tämä vastaa Floyd &amp; Lanen synteesin kokoamisen roolia: eri näkemykset (esim. turvallisuuskriittiset ja innovaatiopainotteiset) tiivistetään yhdeksi tekstiksi. Esipuheen mukaan 'jokainen jäsen ei kannata jokaista suositusta', mutta kaikki tukevat raporttia. Synteesin hinta on, että erimielisyyksien sisältö ei näy lukijalle. Puuttuva ääni on toimeenpanijoiden: raportti peräänkuuluttaa hallitukselta ketteryyttä ja 'selkeää näkemystä etenemissuunnasta', mutta ei tässä osassa kuvaa virkamies- tai yrityskeskijohdon roolia toimeenpanossa tai merkityksellistämisessä. Tämä on aukko, koska päätöksentekokulttuurin muutos ('perusteellinen ajattelutavan muutos') tapahtuu käytännössä keskitasolla.</p><div class="mech-badge">synteesin kokoaminen</div><p class="success-note success">Synteesi onnistui nopeasti: raportti valmistui yhdeksässä viikossa ja ryhmä seisoo yhteisten pääperiaatteiden takana. Toimeenpanon keskitason rooli on kuitenkin vielä näkymättömissä.</p>
+  </div>
+</section>
+<section class="sec" id="sec-org_learning">
+  <div class="sec-num">05</div>
+  <div class="sec-body">
+    <h2>Organisatorinen oppiminen ja kyvykkyydet (Ritala ym., 2024)</h2>
+    <div class="lens-row"><span class="lens-tag lens-ritala">Ritala ym. (2024)</span><span class="tuning-badge tuning-ambiguous">~ Epäselvä</span></div>
+    <p>Raportin oppimislogiikka on pääosin structural leverage -tyyppistä: rahoituksen suuntaaminen (riskipääoma, eläkerahastot, EU-rahoitus), laskentatehon ja energian kohdentaminen sekä ehdotus hallituksen vuotuisesta arvioinnista Suomen asemasta globaalissa tekoälyekosysteemissä. Vuosittainen arviointi on institutionaalinen oppimismekanismi, joka vastaa raportin omaa havaintoa, että pullonkaulat siirtyvät ja kehitystä on ennakoitava. Communicative leverage näkyy hahmoteltuna: tekoäly on 'yhteiskunnallinen kysymys, joka edellyttää avointa keskustelua', ja pino-malli konkretisoi abstraktia kokonaisuutta. Esipuhe sisältää oppimisen tunnustuksen: ChatGPT:n kehittäjät eivät osanneet arvata nykytilaa, 'kukaan ei tiedä varmasti, missä teknologia on neljän vuoden päästä', ja siksi valintojen on kestettävä aikaa. Conjoined learning (ihminen oppii tekoälystä ja tekoäly muotoutuu käytön kautta) puuttuu tästä osasta lähes kokonaan, koska analyysi on tekoälyn arvoketjussa eikä käyttöönottojen arjessa. Tuning-signaali on ambiguous: raportti vaatii nopeaa hyväksymistä ja riskinottoa, mutta samalla tunnustaa epävarmuuden ja investointien epävarman tuoton. Seuraava oppimistehtävä on saada kansallisen tason pullonkaula-analyysi vuoropuheluun organisaatioiden käyttökokemusten kanssa.</p><div class="mech-badge">Mekanismi: käyttöönoton ohjaaminen rakenteilla</div><p class="tuning-note">Aineisto on kansallisen tason strategiapuhetta. Hyväksymisen tai vastustuksen kierroksia käyttäjätasolla ei kuvata, ja epävarmuus on yleistä.</p>
+  </div>
+</section>
+<section class="sec" id="sec-concern">
+  <div class="sec-num">06</div>
+  <div class="sec-body">
+    <h2>Epävarmuuden vastuullinen ääni</h2>
+    <div class="lens-row"><span class="lens-tag lens-kaplan">Kaplan (2008)</span><span class="lens-tag lens-floyd">Floyd &amp; Lane</span></div>
+    <p>Raportti sisältää useita aitoja epävarmuuden tunnustuksia: investointien tuotto on epävarma, turvallisuusriskit ovat 'ennennäkemättömiä', teknologian suunta neljän vuoden päästä on tuntematon ja pullonkaulat siirtyvät. Samalla teksti asettaa riskinoton ja nopeuden vastakkain aiemman 'poliittisen perinteen ja kulttuurin' kanssa ja toteaa, että toimimattomuus on suurempi riski kuin epätäydellinen toiminta. Esipuheessa sanotaan lisäksi, että Euroopassa teknologiasta on 'puhuttu pitkään ulkomailta tulevana asiana, jota on säänneltävä'. Tämä muotoilu voi sekoittaa kriittisen ja vastuullisen huolenpidon hitauteen tai passiivisuuteen. Huomionarvoista on myös, että frontier-mallien turvallisuuskeskustelu ja sotilassovellukset on rajattu pois, vaikka raportti itse kutsuu turvallisuuskysymystä 'paljon keskustelua herättäväksi' ja seurauksiltaan kauaskantoiseksi. Puheenjohtajan eturistiriitailmoitus (puolustusalan tekoäly, aiemmat työnantajat Tesla, Silo AI, AMD) on läpinäkyvyyden merkki, mutta se myös korostaa tarvetta erottaa kaupallinen innovaatiopaine huolellisesta riskinarvioinnista. Vastuullinen lukutapa on pitää kriittiset kysymykset (esim. datakeskusten energia- ja yhteiskuntavaikutukset, joita raportti sanoo käsittelevänsä perusteellisesti) osana nopeaa toimintaa, ei sen vastakohtana.</p><div class="correction-box"><strong>Korjattu tulkinta:</strong> Varovaisuus, sääntely ja turvallisuuskysymykset eivät ole vastarintaa, vaan edellytys sille, että nopea toiminta kestää aikaa. Raportin oma periaate 'valintojen on kestettävä aikaa' kuuluu myös riskipuheen puolustukseksi.</div>
+  </div>
+</section>
+
+
+<section class="sec sec-compact" id="avaintermit">
+  <div class="sec-num">—</div>
+  <div class="sec-body">
+    <h3>Avaintermit</h3>
+    <div class="concepts-row"><span class="concept-tag">kehyksen resonanssi</span><span class="concept-tag">prognostinen kehys</span><span class="concept-tag">legitimiteettitaistelu</span><span class="concept-tag">tekoälytoimijuus</span></div>
+    <p class="frame-note">Kehys: <strong>innovaatio</strong></p>
+  </div>
+</section>
+
+<section class="sec" id="lahteet">
+  <div class="sec-num">—</div>
+  <div class="sec-body">
+    <h2>📎 Lähteet &amp; konkretisoinnit</h2>
+    <div class="konkr-block">
+          <div class="konkr-osio">Suomalainen Spotlight</div>
+          <p class="konkr-vaite">Raportti kehystää tekoälyn suurimmaksi muutosvoimaksi ja geopoliittiseksi vallaksi.</p>
+          <div class="konkr-lahde"><span class="source-type-tag source-ammatillinen">Ammatillinen</span> 📌 <a href="https://urn.fi/URN:ISBN:978-952-281-395-4" target="_blank">Ulkoministeriö (2026): Tekoäly, geopolitiikka ja Suomi, julkaisuja 2026:11</a></div>
+          <blockquote class="konkr-quote">"Tekoälyllä on kaikista kehittyneistä teknologioista kaikkein suurin muutospotentiaali, ja se vaikuttaa yhteiskunnan kaikkiin osa-alueisiin."</blockquote>
+        </div><div class="konkr-block">
+          <div class="konkr-osio">Kilpailevien kehysten radar</div>
+          <p class="konkr-vaite">Suvereniteetti korvataan toimijuudella, ja kyvykkyyksistä tulee geopoliittista valtaa.</p>
+          <div class="konkr-lahde"><span class="source-type-tag source-ammatillinen">Ammatillinen</span> 📌 <a href="https://techpolicy.au/wp-content/uploads/2025/11/TPDi-AI-Agency-Discussion-Paper-November-2025-1.pdf" target="_blank">Tech Policy Design Institute (2025): AI Agency Discussion Paper — raportin kautta</a></div>
+          <blockquote class="konkr-quote">"Suvereniteetti sellaisenaan on epämääräinen mutta latautunut poliittinen käsite, jolla ei ole suurta merkitystä, ellei sen tukena ole todellista innovaatiokapasiteettia."</blockquote>
+        </div><div class="konkr-block">
+          <div class="konkr-osio">Heikot signaalit</div>
+          <p class="konkr-vaite">Investointien mittakaava on valtava, mutta niiden tuotto on epävarma, ja Suomen on kilpailtava innovoinnilla.</p>
+          <div class="konkr-lahde"><span class="source-type-tag source-media">Media</span> 📌 <a href="https://www.goldmansachs.com/insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026" target="_blank">Goldman Sachs: Global investment forecast to exceed $1 trillion in 2026 — raportin kautta</a></div>
+          <blockquote class="konkr-quote">"Arvioiden mukaan pääomasijoitukset tekoälyyn ylittävät koko maailmassa biljoona dollaria, vaikka investointien tuotto on epävarma."</blockquote>
+        </div><div class="konkr-block">
+          <div class="konkr-osio">Keskijohdon kehystämistoimet</div>
+          <p class="konkr-vaite">Sihteeristö kokosi ryhmän keskustelut synteesiksi, ja erimielisyydet jäivät osin näkymättömiin.</p>
+          <div class="konkr-lahde"><span class="source-type-tag source-ammatillinen">Ammatillinen</span> 📌 <a href="https://urn.fi/URN:ISBN:978-952-281-395-4" target="_blank">Ulkoministeriö (2026): Esipuhe, julkaisuja 2026:11</a></div>
+          <blockquote class="konkr-quote">"Jokainen jäsen ei kannata jokaista suositusta, mutta me kaikki tuemme raporttia ja toivomme, että se saa Suomen hallituksen ja muut toimimaan päättäväisesti."</blockquote>
+        </div><div class="konkr-block">
+          <div class="konkr-osio">Organisatorinen oppiminen</div>
+          <p class="konkr-vaite">Epävarmuus teknologian suunnasta edellyttää dynaamista, toistuvaa arviointia.</p>
+          <div class="konkr-lahde"><span class="source-type-tag source-ammatillinen">Ammatillinen</span> 📌 <a href="https://urn.fi/URN:ISBN:978-952-281-395-4" target="_blank">Ulkoministeriö (2026): Esipuhe ja johdanto, julkaisuja 2026:11</a></div>
+          <blockquote class="konkr-quote">"Kukaan ei tiedä varmasti, missä teknologia on neljän vuoden päästä. Suomen valintojen on kestettävä aikaa kehityksen suunnasta riippumatta."</blockquote>
+        </div><div class="konkr-block">
+          <div class="konkr-osio">Epävarmuuden vastuullinen ääni</div>
+          <p class="konkr-vaite">Riskit tunnustetaan, mutta turvallisuuskeskustelu rajataan pois ja toimimattomuus kehystetään suurimmaksi riskiksi.</p>
+          <div class="konkr-lahde"><span class="source-type-tag source-ammatillinen">Ammatillinen</span> 📌 <a href="https://valtioneuvosto.fi/-/a-call-for-control-of-frontier-ai-models" target="_blank">Valtioneuvosto: Vetoomus kaikkein kehittyneimpien tekoälymallien hallinnan puolesta — raportin kautta</a></div>
+          <blockquote class="konkr-quote">"Nykyisen kaltaisessa epävakaassa ympäristössä toimimattomuus aiheuttaa suuremman riskin kuin epätäydellinen toiminta, jossa poliittisella johdolla on selkeä näkemys etenemissuunnasta."</blockquote>
+        </div>
+  </div>
+</section>
+</div>
+<footer>
+  <div class="footer-inner">
+    <span>Johtamiskatsaus · toivotonaijohto.fi</span>
+    <span>Analysoitu kehystämiskatsaus v9 · 8.12.2026</span>
+  </div>
+</footer>
+</body>
+</html>
