@@ -983,20 +983,43 @@ function renderResponse(data) {
   return html;
 }
 
+function repairJSON(str) {
+  // Poista markdown-koodiblokki
+  str = str.replace(/^```json\s*/,'').replace(/```\s*$/,'').trim();
+  // Korjaa escapoimattomat rivinvaihdot ja tabulaattorit JSON-arvoissa
+  // (Claude kirjoittaa joskus literaalin \n stringin sisälle)
+  let inStr = false, esc = false, out = '';
+  for (let i = 0; i < str.length; i++) {
+    const c = str[i];
+    if (esc) { out += c; esc = false; continue; }
+    if (c === '\\') { esc = true; out += c; continue; }
+    if (c === '"') { inStr = !inStr; out += c; continue; }
+    if (inStr && c === '\n') { out += '\\n'; continue; }
+    if (inStr && c === '\r') { out += '\\r'; continue; }
+    if (inStr && c === '\t') { out += '\\t'; continue; }
+    out += c;
+  }
+  return out;
+}
+
 function extractJSON(raw, stopReason) {
   if (stopReason === 'max_tokens') throw new Error('Vastaus katkesi token-rajan takia. Yritä lyhyemmällä syötteellä.');
+  // 1. Suora parsinta
   try { return JSON.parse(raw.trim()); } catch(_) {}
-  try { return JSON.parse(raw.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim()); } catch(_) {}
-  const s = raw.indexOf('{');
+  // 2. Korjaa escapoimattomat merkit
+  const repaired = repairJSON(raw);
+  try { return JSON.parse(repaired); } catch(_) {}
+  // 3. Etsi JSON-lohko aaltosulkeiden perusteella ja korjaa
+  const s = repaired.indexOf('{');
   if (s !== -1) {
     let depth = 0, end = -1;
-    for (let i = s; i < raw.length; i++) {
-      if (raw[i] === '{') depth++;
-      else if (raw[i] === '}') { depth--; if (depth === 0) { end = i; break; } }
+    for (let i = s; i < repaired.length; i++) {
+      if (repaired[i] === '{') depth++;
+      else if (repaired[i] === '}') { depth--; if (depth === 0) { end = i; break; } }
     }
-    if (end > s) { try { return JSON.parse(raw.slice(s, end+1)); } catch(_) {} }
-    const e = raw.lastIndexOf('}');
-    if (e > s) { try { return JSON.parse(raw.slice(s, e+1)); } catch(_) {} }
+    if (end > s) { try { return JSON.parse(repaired.slice(s, end+1)); } catch(_) {} }
+    const e = repaired.lastIndexOf('}');
+    if (e > s) { try { return JSON.parse(repaired.slice(s, e+1)); } catch(_) {} }
   }
   throw new Error('JSON-parsinta epäonnistui. Alku: ' + raw.slice(0, 200));
 }
@@ -1035,7 +1058,7 @@ async function runAnalysis() {
         'x-api-key': apiKey
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
+        model: 'claude-sonnet-5-5',
         max_tokens: 16000,
         system: buildSystemPrompt(currentMode),
         messages: [{ role: 'user', content: buildUserPrompt(input, currentMode) }]
@@ -1696,11 +1719,22 @@ syncLensBar(['kaplan','hoppmann','floyd']);
 
       fullText = fullText.replace(/[ \t]{3,}/g, '  ').replace(/\n{4,}/g, '\n\n').trim();
 
+      // Varoita jos teksti on erittäin pitkä — katkaise 20 000 merkkiin
+      const MAX_CHARS = 20000;
+      let truncNote = '';
+      if (fullText.length > MAX_CHARS) {
+        fullText = fullText.slice(0, MAX_CHARS);
+        // Katkaise siististi sanaan
+        const lastSpace = fullText.lastIndexOf(' ');
+        if (lastSpace > MAX_CHARS - 500) fullText = fullText.slice(0, lastSpace);
+        truncNote = ` (lyhennetty — alkuperäinen ${Math.round(fullText.length/1000)}k merkkiä)`;
+      }
+
       textarea.value = fullText;
       textarea.dispatchEvent(new Event('input'));
 
       const words = fullText.split(/\s+/).length;
-      setZoneState('done', `✓ ${totalPages} sivua poimittu — noin ${words.toLocaleString('fi-FI')} sanaa. Voit muokata tekstiä ennen analyysia.`);
+      setZoneState('done', `✓ ${totalPages} sivua poimittu — noin ${words.toLocaleString('fi-FI')} sanaa${truncNote}. Voit muokata tekstiä ennen analyysia.`);
 
       // Päivitä drop-zone näyttämään tiedostonimi
       zone.querySelector('.pdf-drop-text').innerHTML =
