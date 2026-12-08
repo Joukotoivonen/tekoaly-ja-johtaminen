@@ -325,6 +325,8 @@
   ::-webkit-scrollbar-thumb { background: #4A5578; border-radius: 4px; border: 2px solid #1E2433; }
   * { scrollbar-width: thin; scrollbar-color: #4A5578 #1E2433; }
 </style>
+<!-- PDF.js v3 UMD — toimii kaikissa selaimissa ilman dynaamista importtia -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
 
@@ -1660,9 +1662,6 @@ syncLensBar(['kaplan','hoppmann','floyd']);
 
 // ── PDF-poiminta (PDF.js) ──
 (function() {
-  const PDFJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
-  const WORKER_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
-
   const zone    = document.getElementById('pdfDropZone');
   const fileIn  = document.getElementById('pdfFileInput');
   const status  = document.getElementById('pdfStatus');
@@ -1677,12 +1676,10 @@ syncLensBar(['kaplan','hoppmann','floyd']);
   async function extractPDF(file) {
     setZoneState('loading', '⏳ Poimitaan tekstiä PDF:stä…');
     try {
-      const pdfjsLib = await import(PDFJS_CDN);
-      // workerSrc = '' → PDF.js ajaa tekstinpoiminnan pääsäikeessä
-      // (ns. fake worker). Varoitus poistuu; pieniä PDF-tiedostoja
-      // varten tämä on riittävän nopea. Cross-origin worker-URL:t
-      // blokataan moderneissa selaimissa ilman CORS-headereita.
-      pdfjsLib.GlobalWorkerOptions.workerSrc = '';
+      // Käytetään globaalia pdfjsLib (ladattu <script>-tagilla)
+      if (typeof pdfjsLib === 'undefined') throw new Error('PDF.js ei latautunut');
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
