@@ -1,0 +1,912 @@
+{
+  "version": 2,
+  "updated": "10.12.2026",
+  "author": "Jouko Toivonen",
+  "period": {
+    "label": "syyskuu–joulukuu 2026",
+    "start": "6.9.",
+    "end": "10.12.2026",
+    "start_year": 2026
+  },
+  "review_count": 34,
+  "covered_files": [
+    "johtamiskatsaus_2026-09-06_12-23.html",
+    "johtamiskatsaus_2026-09-07_11-04.html",
+    "johtamiskatsaus_2026-09-09_13-09.html",
+    "johtamiskatsaus_2026-09-10_08-36.html",
+    "johtamiskatsaus_2026-09-11_09-50.html",
+    "johtamiskatsaus_2026-09-12_12-05.html",
+    "johtamiskatsaus_2026-09-12_13-30.html",
+    "johtamiskatsaus_2026-09-14_12-49.html",
+    "johtamiskatsaus_2026-09-15_11-45.html",
+    "johtamiskatsaus_2026-09-16_12-35.html",
+    "johtamiskatsaus_2026-09-17_14-35.html",
+    "johtamiskatsaus_2026-09-18_13-24.html",
+    "johtamiskatsaus_2026-09-19_12-46.html",
+    "johtamiskatsaus_2026-09-20_13-24.html",
+    "johtamiskatsaus_2026-09-22_09-05.html",
+    "johtamiskatsaus_2026-09-24_12-11.html",
+    "johtamiskatsaus_2026-10-02_11-03.html",
+    "johtamiskatsaus_2026-10-06_12-33.html",
+    "johtamiskatsaus_2026-10-07_14-31.html",
+    "johtamiskatsaus_2026-10-10_12-52.html",
+    "johtamiskatsaus_2026-10-13_11-20.html",
+    "johtamiskatsaus_2026-10-19_16-22.html",
+    "johtamiskatsaus_2026-10-21.html",
+    "johtamiskatsaus_2026-10-26.html",
+    "johtamiskatsaus_2026-10-28.html",
+    "johtamiskatsaus_2026-10-30.html",
+    "johtamiskatsaus_2026-11-01_14-25.html",
+    "johtamiskatsaus_2026-11-06_13-59.html",
+    "johtamiskatsaus_2026-11-06_16-13.html",
+    "johtamiskatsaus_2026-11-28_16-46.html",
+    "johtamiskatsaus_2026-12-08_15-54.html",
+    "johtamiskatsaus_2026-12-08_16-19.html",
+    "johtamiskatsaus_2026-12-10_14-39.html"
+  ],
+  "signals": [
+    {
+      "id": "agentti-hallinta",
+      "date": "6.9.",
+      "status": "main",
+      "title": "Agenttitekoälyn hallintavaje",
+      "desc": "AI-agenteille ei ole omistajaa. Kukaan organisaatiossa ei vastaa ihminen–agentti-yhteistyön säännöistä, vaikka agentit jo tekevät päätöksiä.",
+      "tags": [
+        {
+          "t": "Toistuu läpi aineiston",
+          "c": "red"
+        },
+        {
+          "t": "Hallinto"
+        }
+      ],
+      "updates": [
+        {
+          "date": "28.10.",
+          "text": "Kysymys siirtyy teknisestä toteutuksesta päätösrajoihin: kuka määrittää, mitä tekoäly saa päättää? Human-in-the-loop nousee esiin."
+        },
+        {
+          "date": "10.12.",
+          "text": "EU:n AI Officen arviointi siirtää vastuuta käyttöönottajalle: ohjeistettu valehtelu vaihtelee mallista riippuen 0 %:sta 100 %:iin."
+        }
+      ]
+    },
+    {
+      "id": "oppimisinfra",
+      "date": "6.9.",
+      "status": "grow",
+      "title": "Oppimisinfrastruktuuri strategisena resurssina",
+      "desc": "Epäformaalit oppimiskanavat (kahvipöytä, mentorointi, parityö) ovat kriittinen rakenne, joka häviää tehokkuusoptimoidussa AI-käyttöönotossa.",
+      "tags": [
+        {
+          "t": "Vahvistui marraskuussa",
+          "c": "amber"
+        },
+        {
+          "t": "Osaaminen"
+        }
+      ],
+      "updates": [
+        {
+          "date": "6.11.",
+          "text": "AiKo: nuoret toimittajat oppivat tekoälyn omatoimisesti, eikä oppi siirry kokeneiden hiljaiseen tietoon – oppiminen jää yksilötasolle."
+        }
+      ]
+    },
+    {
+      "id": "pilotti-inflaatio",
+      "date": "7.9.",
+      "status": "main",
+      "title": "Pilotti-inflaatio ilman skaalausta",
+      "desc": "79 % yrityksistä on AI-agentti jossakin muodossa, vain ~11 % tuotannossa. \"Pilot fatigue\" — pilottien kasautuminen ilman reittiä tuotantoon.",
+      "tags": [
+        {
+          "t": "Vakiintunut pääteema",
+          "c": "green"
+        },
+        {
+          "t": "Skaalaus"
+        }
+      ],
+      "updates": [
+        {
+          "date": "19.10.",
+          "text": "Kun ROI-odotukset eivät täyty, suuryritykset alkavat arvioida pilotteja kriittisemmin – generatiivisen AI:n käyttöönotto hidastuu."
+        }
+      ]
+    },
+    {
+      "id": "polarisaatio",
+      "date": "9.9.",
+      "status": "main",
+      "title": "Suomen polarisaatiokuilu syvenee",
+      "desc": "Edistyneiden yritysten osuus kasvanut 9 %:sta 39 %:iin kahdessa vuodessa. Keskikerros on lähes kadonnut — ei enää hitaita, vain jumissa olevia.",
+      "tags": [
+        {
+          "t": "Vakiintunut pääteema",
+          "c": "green"
+        },
+        {
+          "t": "Kilpailukyky"
+        }
+      ],
+      "updates": [
+        {
+          "date": "1.11.",
+          "text": "Suur- ja pk-yritysten kyvykkyysero kasvaa; Business Finlandin ohjelmat eivät tavoita alle 50 hengen yrityksiä."
+        },
+        {
+          "date": "28.11.",
+          "text": "Sama kuilu kunnissa: Helsinki, Tampere ja Turku investoivat, pienemmät kunnat jäävät jälkeen."
+        }
+      ]
+    },
+    {
+      "id": "keskijohto-purku",
+      "date": "11.9.",
+      "status": "grow",
+      "title": "Agenttitekoäly uhkaa purkaa keskijohdon",
+      "desc": "66 % agenttitekoälyä käyttävistä organisaatioista odottaa hierarkioiden madaltumista. Keskijohdon synteesi- ja fasilitointirooli on korvattavissa, ellei sitä uudelleenmääritellä.",
+      "tags": [
+        {
+          "t": "Kriittinen",
+          "c": "red"
+        },
+        {
+          "t": "Keskijohto"
+        }
+      ],
+      "updates": [
+        {
+          "date": "1.11.",
+          "text": "Uhka konkretisoituu kyvykkyysvajeena – ks. \"Tyhjä välitys\"."
+        }
+      ]
+    },
+    {
+      "id": "skaalausrakenne",
+      "date": "12.9.",
+      "status": "grow",
+      "title": "Kansallinen skaalausrakenne puuttuu",
+      "desc": "Suomelta puuttuu areena, jossa kilpailevat AI-kehykset ratkaistaan. Kehystämiskilpailu jatkuu ilman yhteistä synteesiä eikä oppi siirry organisaatioiden välillä.",
+      "tags": [
+        {
+          "t": "Ekosysteemi"
+        },
+        {
+          "t": "Vahvistuu",
+          "c": "amber"
+        }
+      ],
+      "updates": [
+        {
+          "date": "28.11.",
+          "text": "Kunnat käynnistävät AI-lukutaitokoulutuksia ja hankintoja ilman kansallista ohjausta."
+        },
+        {
+          "date": "8.12.",
+          "text": "UM:n asiantuntijaraportti ehdottaa hallitukselle vuotuista tekoälyarviointia – ensimmäinen ehdotus kansalliseksi areenaksi."
+        }
+      ]
+    },
+    {
+      "id": "ai-act-harha",
+      "date": "12.9.",
+      "status": "main",
+      "title": "EU AI Act -harhakäsitys antaa väärää lisäaikaa",
+      "desc": "Digital Omnibus siirsi korkean riskin velvoitteita joulukuuhun 2027 — mutta läpinäkyvyysvelvoitteet ovat voimassa 2.8.2026 alkaen. Organisaatiot uskovat, että aikaa on enemmän kuin on.",
+      "tags": [
+        {
+          "t": "Akuutti",
+          "c": "red"
+        },
+        {
+          "t": "Sääntely"
+        }
+      ],
+      "updates": [
+        {
+          "date": "19.10.",
+          "text": "Riskikehys dominoi, mutta sääntely ja liiketoiminta käsitellään erillään – käytännön toteutuspolku jää ohueksi."
+        },
+        {
+          "date": "28.11.",
+          "text": "Työvoimapalvelujen tekoäly luokitellaan korkean riskin järjestelmäksi (Annex III), mutta Suomessa ei ole valvontamallia."
+        }
+      ]
+    },
+    {
+      "id": "varjo-ai",
+      "date": "14.9.",
+      "status": "grow",
+      "title": "Varjo-AI oireena, ei kapinana",
+      "desc": "Työntekijät käyttävät AI:ta piilossa — ei vastarintana vaan epäselvien ohjeistojen oireena. Organisaatiot, joilla ei ole kirjallisia ohjeita (85 %), tuottavat tämän riskin itse.",
+      "tags": [
+        {
+          "t": "Vahvistuu",
+          "c": "amber"
+        },
+        {
+          "t": "Hallinto"
+        }
+      ],
+      "updates": [
+        {
+          "date": "26.10.",
+          "text": "TEIJO (n = 1 604): 67 % käyttää tekoälyä, mutta vain 15 % kokee saaneensa riittävästi koulutusta – \"pimeän tekoälyn\" edellytykset."
+        }
+      ]
+    },
+    {
+      "id": "arvorealisaatio",
+      "date": "16.9.",
+      "status": "new",
+      "title": "Arvorealisaatio ilman omistajaa",
+      "desc": "80 % organisaatioista on jättänyt AI:n arvorealisaation nimeämättä kenellekään. Hyöty syntyy mutta ei institutionalisoidu — oppiminen ei kumuloidu.",
+      "tags": [
+        {
+          "t": "Toistuu läpi aineiston",
+          "c": "red"
+        },
+        {
+          "t": "Hallinto"
+        }
+      ]
+    },
+    {
+      "id": "gemini",
+      "date": "18.9.",
+      "status": "new",
+      "title": "Google Gemini kyseenalaistaa Googlen omat luvut",
+      "desc": "Yle-uutisessa AI-työkalu kuvasi oman yrityksensä investointilaskelmat \"taloustieteellisesti paisutelluiksi\". Milloin AI-työkalu haastaa organisaation virallisen narratiivin?",
+      "tags": [
+        {
+          "t": "Yhteiskunta"
+        },
+        {
+          "t": "Uusi ilmiö",
+          "c": "red"
+        }
+      ]
+    },
+    {
+      "id": "token-esg",
+      "date": "19.9.",
+      "status": "grow",
+      "title": "Token-talous yhdistää kustannus- ja ESG-johtamisen",
+      "desc": "Token-pohjainen laskutus kytkee AI-käytön ympäristöjalanjälkeen. IT-budjetti ja ESG-tavoitteet alkavat kilpailla samasta mittarista — uusi operatiivinen johtamistaso.",
+      "tags": [
+        {
+          "t": "ESG"
+        },
+        {
+          "t": "Kehittyvä",
+          "c": "amber"
+        }
+      ]
+    },
+    {
+      "id": "ai-vasymys",
+      "date": "20.9.",
+      "status": "grow",
+      "title": "AI-väsymys mitattavana riskinä",
+      "desc": "Agenttien valvonta on \"toinen työ\" joka ei näy tuottavuuslaskelmissa. AI-väsymys siirtyy anekdootista mitattavaksi työhyvinvointiriskiksi — uusi indikaattori HR-mittaristoihin.",
+      "tags": [
+        {
+          "t": "Vahvistuu",
+          "c": "amber"
+        },
+        {
+          "t": "Työhyvinvointi"
+        }
+      ],
+      "updates": [
+        {
+          "date": "1.11.",
+          "text": "Väsymys nousee johtoryhmiin: AI-agenda on täynnä, eteneminen hidasta, ja konsulttivetoisia tiekarttoja epäillään, koska sisäistä toteutusosaamista ei ole."
+        }
+      ]
+    },
+    {
+      "id": "liiketoimintajohto",
+      "date": "22.9.",
+      "status": "new",
+      "title": "Liiketoimintajohto poissa AI-päätöksistä",
+      "desc": "AI-päätökset tehdään IT-johdon (46 %) ja ylimmän johdon (46 %) välillä — liiketoimintayksikön keskijohto on lähes poissa. Strategia muodostuu siilossa.",
+      "tags": [
+        {
+          "t": "Rakenteellinen ongelma",
+          "c": "red"
+        },
+        {
+          "t": "Päätöksenteko"
+        }
+      ]
+    },
+    {
+      "id": "kognitiivinen-velka",
+      "date": "2.10.",
+      "status": "grow",
+      "title": "Kognitiivinen velka — ajattelun rapautuminen",
+      "desc": "55 % johtajista luottaa koneen suositukseen oman harkintansa yli rutiinipäätöksissä. AI:n käyttö ajattelun korvikkeena heikentää omia päättelytaitoja pitkällä aikavälillä.",
+      "tags": [
+        {
+          "t": "Uusi kriittinen",
+          "c": "red"
+        },
+        {
+          "t": "Johtajuus"
+        }
+      ]
+    },
+    {
+      "id": "rakenteet-koulutus",
+      "date": "7.10.",
+      "status": "main",
+      "title": "Koulutusinvestointi ilman rakennemuutosta tuottaa vähän",
+      "desc": "Sote-aineistossa käyttöaste vaihtelee 28 %:sta (vanhuspalvelut) 78 %:iin (hallinto). Erot johtuvat laitepuutteista — ei asenteesta. Koulutusbudjetit menevät väärään ongelmaan.",
+      "tags": [
+        {
+          "t": "Vakiintui marraskuussa",
+          "c": "green"
+        },
+        {
+          "t": "Rakenteet"
+        }
+      ],
+      "updates": [
+        {
+          "date": "26.10.",
+          "text": "TEIJO: rakenteellinen vipu (erilliset AI-yksiköt, koordinoitu resursointi) puuttuu; kyvykkyyksien kehittäminen on reaktiivista."
+        },
+        {
+          "date": "6.11.",
+          "text": "AiKo ja työvoimapalvelut (28.11.): rakenteiden ja resurssien ohjaus on heikoin oppimismekanismi."
+        }
+      ]
+    },
+    {
+      "id": "workslop",
+      "date": "10.10.",
+      "status": "grow",
+      "title": "Workslop — ammattimaiselta näyttävä ontto sisältö",
+      "desc": "AI on levinnyt sähköpostiin, kalenteriin ja rekrytointiin ilman laadunvalvontaa. Kollektiivinen kyky erottaa hyvä AI-tuotos heikosta on kiireellinen johtamishaaste.",
+      "tags": [
+        {
+          "t": "Uusi termi ja ilmiö",
+          "c": "red"
+        },
+        {
+          "t": "Laatu"
+        }
+      ]
+    },
+    {
+      "id": "saantely-kilpailuetu",
+      "date": "19.10.",
+      "status": "new",
+      "title": "Sääntely toimialan kilpailuetuna",
+      "desc": "Rahoitus- ja terveydenhuoltoalan järjestöt alkavat tulkita EU AI Actia omista lähtökohdistaan. Velvoitteesta voi tulla alakohtainen kilpailuetu – jos sääntely ja liiketoiminta kytketään toisiinsa.",
+      "tags": [
+        {
+          "t": "Uusi signaali",
+          "c": "red"
+        },
+        {
+          "t": "Sääntely"
+        }
+      ]
+    },
+    {
+      "id": "tem-ilman-osapuolia",
+      "date": "21.10.",
+      "status": "new",
+      "title": "Työelämäpolitiikka ilman työmarkkinaosapuolia",
+      "desc": "TEM:n selvityksessä tekoälyn työelämävaikutuksista on talous-, oikeus- ja teknologia-asiantuntijat, mutta ei työntekijä- tai työnantajajärjestöjen suoraa edustusta. Prosessin legitimiteetti voi joutua koetukselle myöhemmin.",
+      "tags": [
+        {
+          "t": "Uusi signaali",
+          "c": "red"
+        },
+        {
+          "t": "Politiikka"
+        }
+      ]
+    },
+    {
+      "id": "kehysten-eriytyminen",
+      "date": "26.10.",
+      "status": "new",
+      "title": "Johto ja henkilöstö puhuvat eri kehyksissä",
+      "desc": "TEIJO-aineistossa johto puhuu innovaatiosta ja kilpailukyvystä, henkilöstö selviytymisestä ja kuormituksesta. 70 % uskoo tehostumiseen, mutta 43 % kokee epävarmuutta ja vain 32 % selkeää viestintää käyttötarkoituksista.",
+      "tags": [
+        {
+          "t": "Uusi signaali",
+          "c": "red"
+        },
+        {
+          "t": "Viestintä"
+        }
+      ]
+    },
+    {
+      "id": "sukupolvet",
+      "date": "26.10.",
+      "status": "grow",
+      "title": "Sukupolvijako muuttuu valtarakenteeksi",
+      "desc": "Nuoret omaksuvat tekoälyn nopeammin ja oppivat sen omatoimisesti. Kun AI-osaajat vaikuttavat tiimiin enemmän kuin esihenkilöt, syntyy epämuodollisia valtarakenteita – ja kokeneiden kriittinen harkinta jää käyttämättä.",
+      "tags": [
+        {
+          "t": "Toistuu 3× (26.10., 1.11., 6.11.)",
+          "c": "amber"
+        },
+        {
+          "t": "Osaaminen"
+        }
+      ]
+    },
+    {
+      "id": "ammatti-identiteetti",
+      "date": "30.10.",
+      "status": "new",
+      "title": "Ammatillinen identiteetti kehystämisen kenttänä",
+      "desc": "Valmennusala määrittelee aktiivisesti inhimillistä lisäarvoaan suhteessa tekoälyyn. Keskustelu siirtyy käyttöönotosta eksistentiaalisiin kysymyksiin: mikä oikeuttaa ammattikunnan olemassaolon?",
+      "tags": [
+        {
+          "t": "Uusi signaali",
+          "c": "red"
+        },
+        {
+          "t": "Työn muutos"
+        }
+      ]
+    },
+    {
+      "id": "tyhja-valitys",
+      "date": "1.11.",
+      "status": "grow",
+      "title": "Tyhjä välitys – keskijohto ilman välineitä",
+      "desc": "HENRY ry:n kyselyssä lähes puolet keskijohdosta kokee, ettei pysty toimimaan välittäjänä puutteellisen AI-osaamisen vuoksi. TEIJOn mukaan vain 28 % saa riittävästi tukea esihenkilöltään. Synteesin sijaan jää pelkkä toimeenpano.",
+      "tags": [
+        {
+          "t": "Kriittinen",
+          "c": "red"
+        },
+        {
+          "t": "Keskijohto"
+        }
+      ],
+      "updates": [
+        {
+          "date": "6.11.",
+          "text": "AiKo: toimitusten keskijohto on ohut – mandaatti, resurssit ja koulutus puuttuvat; synteesi on harvinaista."
+        },
+        {
+          "date": "28.11.",
+          "text": "Kuntien työllisyyspalvelupäälliköt tekevät AI-hankintoja ilman ylimmän johdon tukea tai kansallista ohjeistusta."
+        }
+      ]
+    },
+    {
+      "id": "ruotsi-vertailu",
+      "date": "28.11.",
+      "status": "new",
+      "title": "Pohjoismainen vertailupaine julkisissa palveluissa",
+      "desc": "Ruotsin Arbetsförmedlingen käyttää tekoälyä laajasti ja virittää suositusalgoritmeja asiakaspalautteen ja tasa-arvoanalyysin perusteella. Suomesta tällainen iteraatiokulttuuri puuttuu – eikä algoritmisen syrjinnän valvontamallia ole.",
+      "tags": [
+        {
+          "t": "Uusi signaali",
+          "c": "red"
+        },
+        {
+          "t": "Julkinen sektori"
+        }
+      ]
+    },
+    {
+      "id": "toimijuus",
+      "date": "8.12.",
+      "status": "new",
+      "title": "Suvereniteetista toimijuuteen – nopeus kulttuurikysymyksenä",
+      "desc": "UM:n asiantuntijaraportti tavoittelee \"strategista korvaamattomuutta\" ja pitää toimimattomuutta suurempana riskinä kuin epätäydellistä toimintaa. Riski: varovaisuus luetaan hitaudeksi, ja työn muutos jää kehyksen ulkopuolelle.",
+      "tags": [
+        {
+          "t": "Uusi kehys",
+          "c": "red"
+        },
+        {
+          "t": "Geopolitiikka"
+        }
+      ]
+    },
+    {
+      "id": "manipulaatio",
+      "date": "10.12.",
+      "status": "new",
+      "title": "Manipulaatio mitattavana mallikäyttäytymisenä",
+      "desc": "EU:n AI Officen arviointi pilkkoo manipulaation 10 riskiskenaarioon ja 19 arviointiin. Mikään malli ei ole turvallisin kaikilla mittareilla – mallivalinta muuttuu käyttötapauskohtaiseksi riskienhallinnaksi.",
+      "tags": [
+        {
+          "t": "Uusi signaali",
+          "c": "red"
+        },
+        {
+          "t": "Hallinto"
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "icon": "🔁",
+      "title": "Piloteista tuotantoon -kuilu",
+      "strength": 85,
+      "color": "accent",
+      "body": "Esiintyi lähes jokaisessa syys–lokakuun katsauksessa. Loppusyksystä kuilu kääntyy kriittiseksi arvioinniksi: kun ROI-odotukset eivät täyty, pilotteja karsitaan. Rakenne- ja johtamisongelma, ei tekninen."
+    },
+    {
+      "icon": "⚖️",
+      "title": "Hallintovaje kasvaa käyttöä nopeammin",
+      "strength": 90,
+      "color": "warn",
+      "body": "Käyttö yleistyy ohjeita ja vastuita nopeammin: TEIJOn mukaan 67 % käyttää tekoälyä, mutta vain 15 % kokee saaneensa riittävästi koulutusta. Valtionhallinnossa vain noin kolmasosalla ministeriöistä ja virastoista on nimetty AI-vastuuhenkilö."
+    },
+    {
+      "icon": "🏢",
+      "title": "Keskijohto: puristuksesta tyhjään välitykseen",
+      "strength": 90,
+      "color": "accent",
+      "body": "Syyskuussa uhkana oli agenttien korvaama rooli, loppusyksystä mitattu kyvykkyysvaje: lähes puolet ei koe pystyvänsä välittäjäksi (HENRY ry), vain 28 % saa riittävästi tukea (TEIJO). Mediassa ja kunnissa keskijohto toimii ilman mandaattia."
+    },
+    {
+      "icon": "📉",
+      "title": "Polarisaatio ilman siltoja",
+      "strength": 82,
+      "color": "warn",
+      "body": "Kuilu monistuu: edistyneet vs. jumissa olevat yritykset, suuryritykset vs. alle 50 hengen yritykset, suuret kaupungit vs. pienet kunnat, valtakunnalliset vs. alueelliset toimitukset. Oppi ei siirry nopeista hitaisiin."
+    },
+    {
+      "icon": "🧠",
+      "title": "Johdon sitoutuminen ja AI-väsymys",
+      "strength": 70,
+      "color": "ok",
+      "body": "Syys–lokakuussa 54 % johtoryhmien jäsenistä ei pitänyt AI:ta osana yhteistä työtä. Marraskuussa ilmiö muuttaa muotoaan: agenda on täynnä mutta eteneminen hidasta, ja konsulttivetoisia tiekarttoja epäillään."
+    },
+    {
+      "icon": "📋",
+      "title": "EU AI Act realisoituu",
+      "strength": 80,
+      "color": "ok",
+      "body": "Lokakuun lopulta sääntely ei ole enää taustamelua vaan dominoiva kehys kolmessa analyysissä: siirtymäajat, päätösrajojen läpinäkyvyys, työvoimapalvelujen AI korkean riskin järjestelmänä ja AI Officen mallikohtaiset manipulaatiomittaukset."
+    },
+    {
+      "icon": "🎭",
+      "title": "Ammatti-identiteetti ja sukupolvet",
+      "strength": 55,
+      "color": "blue",
+      "is_new": true,
+      "body": "Loka–marraskuussa noussut teema: asiantuntija-ammatit (valmentajat, toimittajat) määrittelevät inhimillistä lisäarvoaan, ja nuorten omatoiminen oppiminen haastaa kokeneiden auktoriteetin. Työn muutos siirtyy osaamisesta identiteettiin."
+    }
+  ],
+  "top3": [
+    {
+      "color": "accent",
+      "title": "1 · Agenttitekoälyn hallintavaje → päätösrajat ja käyttöönottajan vastuu",
+      "desc": "Alkoi 6.9. yksittäisenä signaalina ja on kulkenut koko aineiston läpi. Kehityskaari: uusi ilmiö → organisaatiohaaste → oikeudellinen riski (EU AI Act) → kysymys päätösrajoista (28.10.) → mitattava, käyttöönottajalle siirtyvä vastuu (AI Office, 10.12.)."
+    },
+    {
+      "color": "warn",
+      "title": "2 · Keskijohdon tyhjä välitys",
+      "desc": "Syyskuussa abstrakti uhka (66 % odottaa hierarkioiden madaltumista), loppusyksystä mitattu vaje: lähes puolet keskijohdosta ei koe pystyvänsä välittäjäksi, ja vain 28 % saa riittävästi tukea. Floyd & Lanen synteesirooli kapenee toimeenpanoksi."
+    },
+    {
+      "color": "ok",
+      "title": "3 · Rakenteet > koulutus käyttöönoton esteenä",
+      "desc": "Sote-katsauksen (7.10.) havainto – erot selittyvät laitteilla ja järjestelmillä, ei asenteilla – sai jatkoa: TEIJOssa, AiKo-raportissa ja työvoimapalveluissa rakenteellinen vipu (Ritala ym. 2024) on heikoin oppimismekanismi."
+    }
+  ],
+  "frame_intro": "Kaplan (2008) esittää, että uuden teknologian ympärillä kilpailee useita tulkintakehyksiä — ja se kehys, joka \"voittaa\", määrittää miten organisaatiot investoivat, johtavat ja mittaavat. Alla on seurattu, miten neljä kehystä ovat painottuneet katsauksissa. <strong>Hallitseva kehys</strong> on kunkin katsauksen aineistossa selvästi vahvimpana esiintyvä. Kun samasta lähteestä on tehty useampi ajo, ne on yhdistetty yhdeksi riviksi.",
+  "frame_rows": [
+    {
+      "date": "6.9. #1",
+      "dominant": "tuot",
+      "tuot": 80,
+      "inno": 50,
+      "risk": 70,
+      "tyo": 60,
+      "note": "Tehokkuushyödyt, EU AI Act-deadline, inhimillinen johtaminen"
+    },
+    {
+      "date": "6.9. #2",
+      "dominant": "tyo",
+      "tuot": 80,
+      "inno": 30,
+      "risk": 60,
+      "tyo": 90,
+      "note": "Käyttöönotto on ensisijaisesti ihmisten johtamisen haaste; inhimillinen kestävyys"
+    },
+    {
+      "date": "7.9.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 40,
+      "risk": 70,
+      "tyo": 60,
+      "note": "Tehokkuusloikka dominoi; Sitran 50M€; nuorten oppimishuoli nousee"
+    },
+    {
+      "date": "9.9.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 70,
+      "risk": 60,
+      "tyo": 80,
+      "note": "Tuottavuuspakko vahvana; työn muutos vahvana vastakehyksenä; polarisaatiovaroitus"
+    },
+    {
+      "date": "10.9.",
+      "dominant": "tyo",
+      "tuot": 70,
+      "inno": 60,
+      "risk": 60,
+      "tyo": 80,
+      "note": "Osaamiskuilu, SAK:n huolet; tehokkuus tärkeä mutta työ vahvempi"
+    },
+    {
+      "date": "11.9.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 60,
+      "risk": 70,
+      "tyo": 80,
+      "note": "Tehokkuuspakko + inhimillinen kilpailuetu; EU AI Act pakottaa vastuullisuuteen"
+    },
+    {
+      "date": "12.9. #1",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 20,
+      "risk": 70,
+      "tyo": 80,
+      "note": "Innovaatio lähes poissa; tehokkuus ylivoimainen; vastuullisuus ja työ vahvoja vastavoimia"
+    },
+    {
+      "date": "12.9. #2",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 30,
+      "risk": 80,
+      "tyo": 80,
+      "note": "Riski nousee lähes tuottavuuden tasolle; AI Act, hallintovaje; compliance-velvoitteet"
+    },
+    {
+      "date": "14.9.",
+      "dominant": "tuot",
+      "tuot": 70,
+      "inno": 60,
+      "risk": 80,
+      "tyo": 50,
+      "note": "Agentti-integraatio, \"shelfware\"-retoriikka; riski nousee pilottikuilun kautta"
+    },
+    {
+      "date": "15.9.",
+      "dominant": "risk",
+      "tuot": 70,
+      "inno": 50,
+      "risk": 90,
+      "tyo": 80,
+      "note": "Julkisen sektorin hankintaosaaminen, \"viimeinen maili on inhimillinen\"; riski hallitsee"
+    },
+    {
+      "date": "16.9.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 50,
+      "risk": 60,
+      "tyo": 70,
+      "note": "Tuottavuusparadoksi ydinteemana; AI-first-malli; osaamiskahtiajako"
+    },
+    {
+      "date": "17.9.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 60,
+      "risk": 60,
+      "tyo": 80,
+      "note": "Fyysinen tekoäly uutena kasvukehyksenä; työn muutos lähes yhtä vahva kuin tehokkuus"
+    },
+    {
+      "date": "18.9.",
+      "dominant": "inno",
+      "tuot": 60,
+      "inno": 80,
+      "risk": 70,
+      "tyo": 40,
+      "note": "Googlen datakeskusinvestointi; kasvukehys hallitsee; energiasuvereniteetti riskinä"
+    },
+    {
+      "date": "19.9.",
+      "dominant": "risk",
+      "tuot": 60,
+      "inno": 40,
+      "risk": 90,
+      "tyo": 70,
+      "note": "Hallintovaje, EU AI Act, AI Code of Conduct; riski hallitsee selkeästi"
+    },
+    {
+      "date": "20.9.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 80,
+      "risk": 40,
+      "tyo": 80,
+      "note": "AI-väsymys + tehokkuushegemoniat; ihmiskehys vahva; riski laskee hetkellisesti"
+    },
+    {
+      "date": "22.9.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 70,
+      "risk": 40,
+      "tyo": 80,
+      "note": "Tehokkuus dominoi julkista puhetta; ihmiskehys on sen vastavoima"
+    },
+    {
+      "date": "24.9.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 70,
+      "risk": 40,
+      "tyo": 80,
+      "note": "Tehokkuusloikka-kehys yritysjohdon hegemonia; fyysinen AI kasvukehyksenä; henkilöstöhuoli vahva"
+    },
+    {
+      "date": "2.10.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 40,
+      "risk": 60,
+      "tyo": 70,
+      "note": "Tuottavuusparadoksi + aggregaatiokysymys; kognitiivinen velka nousee uutena huolena"
+    },
+    {
+      "date": "6.10.",
+      "dominant": "risk",
+      "tuot": 20,
+      "inno": 60,
+      "risk": 90,
+      "tyo": 20,
+      "note": "Puhtaasti riskikeskeinen katsaus: auditoinnit, EU AI Act, hätäpysäytys, governance-vaje"
+    },
+    {
+      "date": "7.10.",
+      "dominant": "tuot",
+      "tuot": 90,
+      "inno": 50,
+      "risk": 80,
+      "tyo": 60,
+      "note": "Sote-katsaus: tehokkuus hallitsee; riski vahvistuu (eettinen huoli); laitepuutteet rakennekysymyksenä"
+    },
+    {
+      "date": "10.10.",
+      "dominant": "risk",
+      "tuot": 60,
+      "inno": 50,
+      "risk": 90,
+      "tyo": 80,
+      "note": "Workslop, compliance-virheet, psykografinen johtajaprofiili; riski + työn muutos vahva pari"
+    },
+    {
+      "date": "13.10.",
+      "dominant": "tyo",
+      "tuot": 40,
+      "inno": 80,
+      "risk": 70,
+      "tyo": 90,
+      "note": "Inhimillinen johtaminen tekoälyaikana; nuorten ambivalenssi; innovaatio kasvaa teknologisen välttämättömyyden kautta"
+    },
+    {
+      "date": "19.10.",
+      "dominant": "risk",
+      "tuot": 45,
+      "inno": 40,
+      "risk": 90,
+      "tyo": 35,
+      "note": "EU AI Act -siirtymäaika: compliance vaatimuksina ja sakkouhkana; sääntely ja liiketoiminta erillään (disconnection)"
+    },
+    {
+      "date": "21.10.",
+      "dominant": "tyo",
+      "tuot": 15,
+      "inno": 10,
+      "risk": 40,
+      "tyo": 85,
+      "note": "TEM:n selvitys: ongelma määritellään työelämän murroksena; tuottavuus ja innovaatio taka-alalla"
+    },
+    {
+      "date": "26.10.",
+      "dominant": "tyo",
+      "tuot": 65,
+      "inno": 30,
+      "risk": 15,
+      "tyo": 85,
+      "note": "TEIJO: osaamiskuilu diagnoosina; johto puhuu innovaatiosta, henkilöstö selviytymisestä"
+    },
+    {
+      "date": "28.10.",
+      "dominant": "risk",
+      "tuot": 15,
+      "inno": 10,
+      "risk": 85,
+      "tyo": 30,
+      "note": "Kehystapahtuma: tekoäly hallintahaasteena, ei tehokkuustyökaluna; päätösrajat ja inhimillinen kontrolli"
+    },
+    {
+      "date": "30.10.",
+      "runs": 2,
+      "dominant": "tyo",
+      "tuot": 5,
+      "inno": 30,
+      "risk": 5,
+      "tyo": 85,
+      "note": "Kehystapahtuma (Laukkanen): valmentajan inhimillinen lisäarvo; tuottavuus suljettu tietoisesti pois"
+    },
+    {
+      "date": "1.11.",
+      "dominant": "tuot",
+      "tuot": 70,
+      "inno": 20,
+      "risk": 45,
+      "tyo": 60,
+      "note": "Kyvykkyydet, rakenteet ja vastuu: tuottavuus + työn muutos; riski nousussa, innovaatio heikentynyt"
+    },
+    {
+      "date": "6.11.",
+      "runs": 2,
+      "dominant": "tyo",
+      "tuot": 40,
+      "inno": 15,
+      "risk": 20,
+      "tyo": 65,
+      "note": "AiKo-raportti: toimittajan rooli ja ammatti-identiteetti; riskikehys \"yllättävän ohut\""
+    },
+    {
+      "date": "28.11.",
+      "dominant": "tuot",
+      "tuot": 88,
+      "inno": 30,
+      "risk": 50,
+      "tyo": 35,
+      "note": "Työvoimapalvelut: kustannustehokkuus dominoi julkista puhetta; AI Act nostaa riskiä; asiakasnäkökulma ohut"
+    },
+    {
+      "date": "8.12.",
+      "runs": 2,
+      "dominant": "inno",
+      "tuot": 20,
+      "inno": 90,
+      "risk": 30,
+      "tyo": 10,
+      "note": "UM:n raportti: innovaatio + geopolitiikka, \"strateginen korvaamattomuus\"; työn muutos lähes suljettu ulos"
+    },
+    {
+      "date": "10.12.",
+      "dominant": "risk",
+      "tuot": 5,
+      "inno": 5,
+      "risk": 90,
+      "tyo": 10,
+      "note": "AI Office: manipulaatio mitattavana riskinä; Hoppmann: riskiprofiili + kvantifiointi"
+    }
+  ],
+  "frame_shift": {
+    "title": "Tuottavuuden hegemonia hajoaa toimijoittain",
+    "body": "Syys–lokakuun 22 katsauksessa tuottavuus/tehokkuus oli hallitseva 14 kertaa. Lokakuun puolivälin jälkeen se hallitsi enää kahdessa analyysissä kymmenestä (1.11., 28.11.). Tilalle nousivat työn muutos (4) ja riski/regulaatio (3), ja innovaatio palasi kerran uudessa muodossa: geopolitiikkaan kytkettynä toimijuutena (8.12.). Tulkinnassa on yksi varaus: aineisto muuttui samalla laajoista viikkokatsauksista yksittäisten lähteiden analyyseiksi (kehystapahtumat, raportit, teknologian kehystäminen), joten kehys kertoo nyt enemmän kehystäjästä kuin koko keskustelusta. Sekin on löydös: <strong>kun yksittäinen toimija kehystää tekoälyä – TEM, TTL, valmentaja, UM, AI Office – se valitsee harvoin tuottavuuden.</strong> Tuottavuus hallitsee yhä siellä, missä analysoidaan julkista keskustelua kokonaisuutena (työvoimapalvelut 28.11.). Toinen havainto: syys–lokakuussa kaikki neljä kehystä olivat läsnä yhtä aikaa (keskiarvot 55–77), loppusyksyn analyyseissä kehyksiä suljetaan jyrkemmin ulos (keskiarvot 28–50)."
+  },
+  "frame_summary": {
+    "tuot": "Hallitseva 16/32 analyysissä, mutta painopiste on syyskuussa (12/17). Keskiarvo putoaa 77:stä 37:ään syys–lokakuun ja loppusyksyn välillä. Yritysjohdon \"default-kehys\" – yksittäiset kehystäjät eivät juuri valitse sitä.",
+    "inno": "Aaltomainen ja harvoin dominoiva (2/32). Syyskuussa fyysinen AI ja datakeskukset, joulukuussa uusi muoto: innovaatio geopoliittisena toimijuutena (UM 8.12.). Toimii yhä toiveena enemmän kuin strategiana.",
+    "risk": "<strong>Nouseva ja vakiintuva.</strong> Hallitseva 7/32 analyysissä, ja loppusyksyn analyyseissä keskiarvoltaan toiseksi vahvin. EU AI Act, päätösrajat ja AI Officen mittaukset tekevät riskistä konkreettisen hallintakysymyksen.",
+    "tyo": "Vakiintunut vastakehys koko seuranta-ajan – loppusyksyllä useimmin hallitseva (4/10). Painopiste siirtyy osaamisesta ammatti-identiteettiin ja sukupolviin (TEM, TEIJO, valmennus, AiKo)."
+  }
+}
