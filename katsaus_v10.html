@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tekoäly &amp; Johtaminen — Kehystämiskatsaus v10</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231E2433'/><text y='68' x='50' text-anchor='middle' font-size='58'>🔭</text></svg>">
+<style>
+  :root {
+    --bg-deep:   #141820;
+    --bg-card:   #1E2433;
+    --bg-card2:  #252B3B;
+    --border:    #2E3650;
+    --text:      #E8ECF4;
+    --muted:     #8A93A8;
+    --floyd:     #5BB5A2;
+    --kaplan:    #D4A843;
+    --hoppmann:  #9B44A8;
+    --ritala:    #3B7DD8;
+    --warning:   #E05C5C;
+    --success:   #5BB57A;
+    --font-ui:   'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg-deep); color: var(--text); font-family: var(--font-ui); font-size: 15px; line-height: 1.65; min-height: 100vh; }
+
+  header {
+    background: var(--bg-card); border-bottom: 1px solid var(--border);
+    padding: 18px 32px; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--hoppmann), var(--kaplan));
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+  .brand p  { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+
+  .apikey-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg-deep); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 12px; transition: border-color 0.15s;
+  }
+  .apikey-wrap:focus-within { border-color: var(--ritala); }
+  .apikey-wrap label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); white-space: nowrap; }
+  .apikey-wrap input { background: transparent; border: none; outline: none; color: var(--text); font-family: var(--font-mono); font-size: 12px; width: 200px; }
+  .apikey-wrap input::placeholder { color: var(--border); }
+  .apikey-status { font-size: 16px; line-height: 1; }
+
+  .gh-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999; align-items: center; justify-content: center; }
+  .gh-modal-overlay.open { display: flex; }
+  .gh-modal { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; width: 480px; max-width: 95vw; }
+  .gh-modal h2 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+  .gh-modal p  { font-size: 12px; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+  .gh-field { margin-bottom: 14px; }
+  .gh-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 6px; }
+  .gh-field input { width: 100%; background: var(--bg-deep); border: 1px solid var(--border); border-radius: 7px; color: var(--text); font-family: var(--font-mono); font-size: 13px; padding: 9px 12px; outline: none; }
+  .gh-field input:focus { border-color: var(--ritala); }
+  .gh-field input::placeholder { color: var(--border); }
+  .gh-modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+  .gh-save-btn { background: linear-gradient(135deg, #238636, #2ea043); color: #fff; border: none; border-radius: 7px; padding: 9px 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .gh-cancel-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 7px; padding: 9px 16px; font-size: 13px; cursor: pointer; }
+  .gh-status { font-size: 11px; margin-top: 8px; min-height: 16px; }
+  .gh-status.ok  { color: var(--success); }
+  .gh-status.err { color: var(--warning); }
+
+  .hdr-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    border-radius: 7px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 7px; transition: background 0.15s;
+  }
+  .hdr-btn:hover { background: var(--bg-card2); }
+  .hdr-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .hdr-btn.green { border-color: #238636; color: #3fb950; }
+  .hdr-btn.green:hover { background: rgba(35,134,54,0.12); }
+  .hdr-btn.amber { border-color: var(--kaplan); color: var(--kaplan); }
+  .hdr-btn.amber:hover { background: rgba(212,168,67,0.1); }
+
+  .lens-bar {
+    background: var(--bg-card); border-bottom: 1px solid var(--border);
+    padding: 10px 32px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .lens-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-right: 4px; }
+  .lens-pill {
+    font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 20px;
+    border: none; cursor: default; letter-spacing: 0.1px;
+    transition: opacity 0.2s, filter 0.2s;
+  }
+  .lens-pill.inactive { opacity: 0.28; filter: grayscale(70%); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.4); }
+  .pill-floyd  { background: rgba(91,181,162,0.18);  color: var(--floyd);  border: 1px solid rgba(91,181,162,0.35); }
+  .pill-kaplan { background: rgba(212,168,67,0.18);  color: var(--kaplan); border: 1px solid rgba(212,168,67,0.35); }
+  .pill-hoppmann { background: rgba(155,68,168,0.18); color: var(--hoppmann); border: 1px solid rgba(155,68,168,0.35); }
+  .pill-ritala { background: rgba(59,125,216,0.18);  color: var(--ritala); border: 1px solid rgba(59,125,216,0.35); }
+
+  .layout { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 110px); }
+
+  aside {
+    background: var(--bg-card); border-right: 1px solid var(--border);
+    padding: 24px 20px; overflow-y: auto;
+    position: sticky; top: 110px; height: calc(100vh - 110px);
+  }
+  .aside-section { margin-bottom: 28px; }
+  .aside-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; }
+
+  .lens-card {
+    border-radius: 8px; padding: 12px 14px; margin-bottom: 8px;
+    border: 1px solid transparent; transition: border-color 0.15s, opacity 0.2s;
+  }
+  .lens-card:hover { border-color: var(--border); }
+  .lens-card.inactive { opacity: 0.3; filter: grayscale(60%); }
+  .lens-card.l-floyd  { background: rgba(91,181,162,0.08); }
+  .lens-card.l-kaplan { background: rgba(212,168,67,0.08); }
+  .lens-card.l-hoppmann { background: rgba(155,68,168,0.08); }
+  .lens-card.l-ritala { background: rgba(59,125,216,0.06); border: 1px solid rgba(59,125,216,0.15); }
+
+  .lens-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .lens-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .lens-card-title { font-size: 12px; font-weight: 700; }
+  .lens-card-sub   { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .lens-concepts   { font-size: 11px; color: var(--muted); margin-top: 6px; font-style: italic; }
+
+  .hoppmann-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .hoppmann-row:last-child { border-bottom: none; }
+  .hoppmann-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; min-width: 100px; text-align: center; background: rgba(155,68,168,0.15); color: var(--hoppmann); white-space: nowrap; }
+  .ritala-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .ritala-row:last-child { border-bottom: none; }
+  .ritala-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; min-width: 80px; text-align: center; background: rgba(59,125,216,0.15); color: var(--ritala); white-space: nowrap; }
+  .role-row  { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .role-row:last-child { border-bottom: none; }
+  .role-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(91,181,162,0.15); color: var(--floyd); white-space: nowrap; min-width: 96px; text-align: center; }
+  .kaplan-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .kaplan-row:last-child { border-bottom: none; }
+  .kaplan-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; min-width: 80px; text-align: center; background: rgba(212,168,67,0.12); color: var(--kaplan); white-space: nowrap; }
+
+  main { padding: 32px; overflow-y: auto; }
+
+  .query-area { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .query-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; }
+
+  .situation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .situation-wide { grid-column: 1 / -1; }
+
+  .situation-card {
+    background: var(--bg-card2); border: 2px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s; text-align: left;
+  }
+  .situation-card:hover  { background: var(--bg-card); border-color: #4A5578; }
+  .situation-card.active { border-color: var(--hoppmann); background: rgba(155,68,168,0.08); }
+  .situation-card-icon  { font-size: 20px; margin-bottom: 6px; }
+  .situation-card-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .situation-card-desc  { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .situation-card-lenses { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+  .situation-lens-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+
+  textarea {
+    width: 100%; background: var(--bg-deep); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: var(--font-ui);
+    font-size: 14px; line-height: 1.6; padding: 14px 16px;
+    resize: vertical; min-height: 100px; outline: none; transition: border-color 0.15s;
+  }
+  textarea:focus { border-color: var(--hoppmann); }
+  textarea::placeholder { color: var(--muted); }
+
+  .query-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
+
+  /* PDF drop zone */
+  .pdf-drop-zone {
+    border: 2px dashed var(--border); border-radius: 10px; padding: 18px 20px;
+    text-align: center; cursor: pointer; margin-bottom: 12px;
+    transition: border-color 0.2s, background 0.2s;
+    background: rgba(255,255,255,0.02);
+    position: relative; z-index: 1; pointer-events: all;
+  }
+  .pdf-drop-zone:hover, .pdf-drop-zone.drag-over {
+    border-color: var(--hoppmann); background: rgba(155,68,168,0.06);
+  }
+  .pdf-drop-zone.loading { border-color: var(--kaplan); background: rgba(212,168,67,0.06); }
+  .pdf-drop-zone.done    { border-color: var(--success); background: rgba(91,181,122,0.06); }
+  .pdf-drop-zone.error   { border-color: var(--warning); background: rgba(224,92,92,0.06); }
+  .pdf-drop-icon  { font-size: 24px; margin-bottom: 6px; }
+  .pdf-drop-text  { font-size: 13px; color: var(--muted); }
+  .pdf-drop-sub   { font-size: 11px; color: var(--muted); margin-top: 4px; opacity: 0.6; }
+  .pdf-status     { font-size: 12px; margin-top: 8px; min-height: 16px; }
+  .pdf-browse-btn {
+    background: none; border: none; color: var(--hoppmann); cursor: pointer;
+    font-size: 13px; font-weight: 600; text-decoration: underline; padding: 0;
+  }
+  .run-btn {
+    background: linear-gradient(135deg, var(--hoppmann), #6B1F9B);
+    color: #fff; border: none; border-radius: 8px; padding: 10px 22px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: opacity 0.15s;
+  }
+  .run-btn:hover { opacity: 0.88; }
+  .run-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .response-area { display: none; }
+  .response-area.visible { display: block; }
+
+  .joukon-nostot-wrap {
+    margin: 16px 0 8px;
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--kaplan);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .joukon-nostot-header {
+    display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .joukon-label {
+    font-size: 13px; font-weight: 700; color: var(--kaplan); letter-spacing: 0.3px;
+  }
+  .joukon-hint {
+    font-size: 12px; color: var(--muted);
+  }
+  .joukon-textarea {
+    width: 100%; min-height: 90px;
+    background: var(--bg-deep); color: var(--text);
+    border: 1px solid var(--border); border-radius: 7px;
+    padding: 10px 14px; font-family: var(--font-ui); font-size: 14px; line-height: 1.6;
+    resize: vertical; transition: border-color 0.15s;
+  }
+  .joukon-textarea:focus { outline: none; border-color: var(--kaplan); }
+  .joukon-textarea::placeholder { color: var(--muted); }
+
+  .loading-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; text-align: center; }
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--hoppmann); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .section-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+  .section-header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+  .section-header:hover { background: var(--bg-card2); }
+  .section-meta { display: flex; align-items: center; gap: 12px; }
+  .section-num   { font-size: 11px; font-weight: 700; color: var(--muted); font-family: var(--font-mono); min-width: 26px; }
+  .section-title { font-size: 14px; font-weight: 700; }
+  .section-lenses { display: flex; gap: 5px; }
+  .mini-pill { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+  .section-toggle { color: var(--muted); font-size: 14px; transition: transform 0.2s; }
+  .section-toggle.open { transform: rotate(180deg); }
+  .section-body { padding: 20px; display: none; }
+  .section-body.open { display: block; }
+
+  .analysis-block { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 14px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
+  .analysis-block:last-child { margin-bottom: 0; }
+  .block-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+
+  .concept-tag { display: inline-block; font-size: 11px; font-weight: 600; font-family: var(--font-mono); padding: 1px 6px; border-radius: 3px; background: rgba(255,255,255,0.07); color: #CBD2E0; margin: 0 1px; }
+  .tag-floyd  { background: rgba(91,181,162,0.15);  color: var(--floyd);  }
+  .tag-kaplan { background: rgba(212,168,67,0.15);  color: var(--kaplan); }
+  .tag-hoppmann { background: rgba(155,68,168,0.15); color: var(--hoppmann); }
+  .tag-ritala { background: rgba(59,125,216,0.15);  color: var(--ritala); }
+
+  .concern-block { border-left: 3px solid var(--success); background: rgba(91,181,122,0.06); border-radius: 0 8px 8px 0; padding: 14px 16px; margin-bottom: 14px; font-size: 14px; }
+  .concern-block.misread { border-left-color: var(--warning); background: rgba(224,92,92,0.06); }
+  .concern-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+
+  .signal-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 15px; font-weight: 500; line-height: 1.6; }
+  .signal-row:last-child { border-bottom: none; }
+  .signal-num { font-size: 22px; font-weight: 900; font-family: var(--font-mono); color: rgba(255,255,255,0.15); min-width: 30px; line-height: 1.4; }
+
+  /* Signals hero */
+  .signals-hero { background: linear-gradient(135deg, rgba(155,68,168,0.12) 0%, rgba(59,125,216,0.08) 100%) !important; border: 1px solid rgba(155,68,168,0.35) !important; border-radius: 14px !important; padding: 24px 28px !important; margin-bottom: 20px !important; }
+  .signals-hero-label { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--hoppmann); margin-bottom: 16px; }
+  .signals-hero-sub { font-size: 11px; color: var(--muted); margin-top: 16px; font-style: italic; }
+
+  /* Supports signal badge */
+  .supports-signal-badge { font-size: 11px; color: var(--hoppmann); background: rgba(155,68,168,0.10); border: 1px solid rgba(155,68,168,0.2); border-radius: 6px; padding: 5px 10px; margin-bottom: 12px; display: inline-block; font-style: italic; }
+
+  .hoppmann-analysis-card { background: rgba(155,68,168,0.07); border: 1px solid rgba(155,68,168,0.25); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  .hoppmann-analysis-title { font-size: 12px; font-weight: 700; color: var(--hoppmann); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+
+  .frame-card { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+  .frame-card-label { font-size: 12px; font-weight: 700; color: var(--kaplan); margin-bottom: 4px; }
+
+  .ritala-mech { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ritala-mech-badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; background: rgba(59,125,216,0.12); color: var(--ritala); border: 1px solid rgba(59,125,216,0.25); }
+
+  .source-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .source-item:last-child { border-bottom: none; }
+  .source-type { font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; white-space: nowrap; align-self: center; background: rgba(255,255,255,0.07); color: var(--muted); }
+  .source-link { color: var(--ritala); text-decoration: none; }
+  .source-link:hover { text-decoration: underline; }
+
+  .error-card { background: rgba(224,92,92,0.08); border: 1px solid rgba(224,92,92,0.3); border-radius: 10px; padding: 20px; color: var(--warning); font-size: 14px; }
+
+  /* v9: GitHub push status card */
+  .push-status-card {
+    background: var(--bg-card2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 20px; margin-top: 16px; font-size: 13px;
+  }
+  .push-status-card .ps-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+  .push-status-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .push-status-row:last-child { border-bottom: none; }
+  .ps-icon { font-size: 14px; min-width: 20px; }
+  .ps-label { flex: 1; }
+  .ps-detail { font-size: 11px; color: var(--warning); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    main { padding: 20px 16px; }
+    header { padding: 14px 16px; }
+    .lens-bar { padding: 10px 16px; }
+  }
+
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff !important; color: #111 !important; }
+    header, .lens-bar, aside, .query-area, .run-btn, .query-footer { display: none !important; }
+    .layout { display: block !important; }
+    main { padding: 0 !important; }
+    .section-toggle { display: none !important; }
+    .section-body { display: block !important; }
+    @page { margin: 2cm 2.5cm; size: A4; }
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #1E2433; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: #4A5578; border-radius: 4px; border: 2px solid #1E2433; }
+  * { scrollbar-width: thin; scrollbar-color: #4A5578 #1E2433; }
+</style>
+<!-- PDF.js v3 UMD — toimii kaikissa selaimissa ilman dynaamista importtia -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">🔭</div>
+    <div>
+      <h1>Tekoäly &amp; Johtaminen</h1>
+      <p>Kehystämiskatsaus v10</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <a href="https://toivotonaijohto.fi" style="display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--bg-deep);border:1px solid var(--border);border-radius:7px;color:var(--muted);text-decoration:none;font-size:13px;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--ritala)'" onmouseout="this.style.borderColor='var(--border)'">← Etusivu</a>
+    <div class="apikey-wrap">
+      <label for="apiKeyInput">API-avain</label>
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+      <span class="apikey-status" id="apiKeyStatus">🔴</span>
+    </div>
+    <button class="hdr-btn" onclick="openGoogleSearch()" title="Hae Googlesta: tekoäly johtaminen">🔍 Google</button>
+    <button class="hdr-btn amber" id="globalFactsheetBtn" disabled>📄 Lataa Factsheet</button>
+    <button class="hdr-btn green" id="globalGhPushBtn" disabled onclick="pushToGitHub()">🐙 Vie GitHubiin</button>
+    <button class="hdr-btn" id="ghSettingsBtn">⚙️ GitHub</button>
+  </div>
+</header>
+
+<!-- GitHub modal -->
+<div class="gh-modal-overlay" id="ghModalOverlay">
+  <div class="gh-modal">
+    <h2>🐙 GitHub-asetukset</h2>
+    <p>Katsaus tallennetaan GitHub-repoosi Markdown- ja HTML-muodossa. Tarvitset Personal Access Tokenin, jolla on <strong>repo</strong>-oikeus.</p>
+    <div class="gh-field"><label>GitHub-käyttäjänimi</label><input type="text" id="ghOwner" placeholder="esim. joukotoivonen" autocomplete="off" spellcheck="false"></div>
+    <div class="gh-field"><label>Repon nimi</label><input type="text" id="ghRepo" placeholder="esim. tekoaly-ja-johtaminen" autocomplete="off" spellcheck="false"></div>
+    <div class="gh-field"><label>Kansio repossa (valinnainen)</label><input type="text" id="ghFolder" placeholder="esim. katsaukset  (tyhjä = juuri)" autocomplete="off" spellcheck="false"></div>
+    <div class="gh-field"><label>Personal Access Token</label><input type="password" id="ghToken" placeholder="ghp_..." autocomplete="off" spellcheck="false"></div>
+    <div class="gh-status" id="ghStatus"></div>
+    <div class="gh-modal-actions">
+      <button class="gh-cancel-btn" id="ghCancelBtn">Peruuta</button>
+      <button class="gh-save-btn" id="ghSaveBtn">💾 Tallenna</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lens bar -->
+<div class="lens-bar">
+  <span class="lens-label">Aktiiviset linssit:</span>
+  <span class="lens-pill pill-kaplan" id="bar-kaplan">✓ Kaplan — kehykset</span>
+  <span class="lens-pill pill-hoppmann" id="bar-hoppmann">✓ Hoppmann — teknologian kehystäminen</span>
+  <span class="lens-pill pill-floyd"  id="bar-floyd">✓ Keskijohto</span>
+  <span class="lens-pill pill-ritala" id="bar-ritala">✓ Organisatorinen oppiminen</span>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside>
+  <div class="aside-section">
+    <div class="aside-title">Linssit &amp; käsitteet</div>
+
+    <div class="lens-card l-kaplan" id="card-kaplan">
+      <div class="lens-card-header">
+        <div class="lens-dot" style="background:var(--kaplan)"></div>
+        <div class="lens-card-title" style="color:var(--kaplan)">Kehystämiskilpailu</div>
+      </div>
+      <div class="lens-card-sub">Kilpailevat kehykset, taso 1: <em>mitä</em> kilpailee</div>
+      <div class="lens-concepts">tuottavuus/tehokkuus · innovaatio/kasvu · riski/regulaatio · työn muutos/ihmiset · kehyksen resonanssi · legitimiteettitaistelu</div>
+    </div>
+
+    <div class="lens-card l-hoppmann" id="card-hoppmann">
+      <div class="lens-card-header">
+        <div class="lens-dot" style="background:var(--hoppmann)"></div>
+        <div class="lens-card-title" style="color:var(--hoppmann)">Hoppmann (2020)</div>
+      </div>
+      <div class="lens-card-sub">Teknologian kehystäminen: <em>miten</em> tekoäly esitetään</div>
+      <div class="lens-concepts">teknologinen potentiaali · organisatorinen soveltuvuus · strateginen arvo · riskiprofiili · analogiointi · konkretisointi · kvantifiointi · legitimointi · narrativointi</div>
+    </div>
+
+    <div class="lens-card l-floyd" id="card-floyd">
+      <div class="lens-card-header">
+        <div class="lens-dot" style="background:var(--floyd)"></div>
+        <div class="lens-card-title" style="color:var(--floyd)">Floyd &amp; Lane — Keskijohto</div>
+      </div>
+      <div class="lens-card-sub">Strateginen rooli muutoksessa</div>
+      <div class="lens-concepts">puolestapuhuminen · synteesin kokoaminen · sopeutumiskyvyn fasilitointi · toimeenpano · merkityksellistäminen</div>
+    </div>
+
+    <div class="lens-card l-ritala" id="card-ritala">
+      <div class="lens-card-header">
+        <div class="lens-dot" style="background:var(--ritala)"></div>
+        <div class="lens-card-title" style="color:var(--ritala)">Organisatorinen mekanismi</div>
+      </div>
+      <div class="lens-card-sub">Organisatorinen oppiminen ja kyvykkyydet (Ritala ym., 2024)</div>
+      <div class="lens-concepts">yhteisen ymmärryksen rakentaminen · käyttöönoton ohjaaminen rakenteilla · vastavuoroinen oppiminen · accommodation · resistance</div>
+    </div>
+  </div>
+
+  <div class="aside-section">
+    <div class="aside-title">Hoppmann — kehystämisdimensiot</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Potentiaali</span> Mitä tekoäly voi tehdä — suorituskyky, kyvykkyydet, kehitysvaihe</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Soveltuvuus</span> Yhteensopivuus prosessien, kulttuurin ja rakenteiden kanssa</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Strateginen arvo</span> Kilpailuetu, markkina-asema, liiketoiminnalliset hyödyt</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Riskiprofiili</span> Epävarmuudet, haasteet, rajoitukset</div>
+  </div>
+  <div class="aside-section">
+    <div class="aside-title">Hoppmann — kehystämistaktiikat</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Analogiointi</span> Tekoäly rinnastetaan tuttuun teknologiaan tai ilmiöön</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Konkretisointi</span> Abstrakti teknologia tehdään konkreettiseksi käyttötapauksilla</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Kvantifiointi</span> Numeerinen evidenssi — tuottavuusprosentit, käyttöönottoluvut</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Legitimointi</span> Auktoriteetit, tutkimus tai regulaatio vahvistaa kehyksen</div>
+    <div class="hoppmann-row"><span class="hoppmann-badge">Narrativointi</span> Kehystäminen tarinankerronnan kautta — visio, muutoskaari</div>
+  </div>
+
+  <div class="aside-section">
+    <div class="aside-title">Kaplanin kehykset (4)</div>
+    <div class="kaplan-row"><span class="kaplan-badge">Tuottavuus</span> Tehokkuus, kustannussäästöt, automatisointi</div>
+    <div class="kaplan-row"><span class="kaplan-badge">Innovaatio</span> Kasvu, uudet tuotteet, markkina-asema</div>
+    <div class="kaplan-row"><span class="kaplan-badge">Riski</span> Sääntely, EU AI Act, compliance, vastuullisuus</div>
+    <div class="kaplan-row"><span class="kaplan-badge">Työn muutos</span> Ihmiset, osaaminen, roolit, kulttuuri</div>
+  </div>
+
+  <div class="aside-section">
+    <div class="aside-title">Keskijohdon roolit</div>
+    <div class="role-row"><span class="role-badge">Puolestapuhuminen</span> Ajaa aloitteen ylöspäin johdolle</div>
+    <div class="role-row"><span class="role-badge">Synteesin kokoaminen</span> Koostaa hajanaisen tiedon</div>
+    <div class="role-row"><span class="role-badge">Fasilitointi</span> Suojelee kokeilutilaa tiimeissä</div>
+    <div class="role-row"><span class="role-badge">Toimeenpano</span> Muuttaa strategian käytännöiksi</div>
+  </div>
+
+  <div class="aside-section">
+    <div class="aside-title">Organisatorinen oppiminen</div>
+    <div class="ritala-row"><span class="ritala-badge">Communicative</span> Käsitteellistäminen, viestintä, tiedon levitys</div>
+    <div class="ritala-row"><span class="ritala-badge">Structural</span> Rahoitus, rakenteet, R&amp;D-integraatio</div>
+    <div class="ritala-row"><span class="ritala-badge">Conjoined</span> Ihminen oppii AI:sta, AI muovautuu ihmisestä</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main>
+  <div class="query-area">
+    <div class="query-label">Valitse tilanne</div>
+
+    <div class="situation-grid">
+      <button class="situation-card active" data-situation="weekly">
+        <div class="situation-card-icon">📅</div>
+        <div class="situation-card-title">Viikon katsaus</div>
+        <div class="situation-card-desc">Artikkeli, uutinen, raportti tai LinkedIn-postaus tekoälyn johtamisesta</div>
+        <div class="situation-card-lenses">
+          <span class="situation-lens-tag pill-kaplan">Kaplan</span>
+          <span class="situation-lens-tag pill-floyd">Keskijohto</span>
+          <span class="situation-lens-tag pill-ritala">Org. oppiminen</span>
+        </div>
+      </button>
+
+      <button class="situation-card" data-situation="event">
+        <div class="situation-card-icon">🎙️</div>
+        <div class="situation-card-title">Kehystapahtuma</div>
+        <div class="situation-card-desc">Yksittäinen puheenvuoro tai julkinen keskustelu — Kaplan + Ritala</div>
+        <div class="situation-card-lenses">
+          <span class="situation-lens-tag pill-kaplan">Kaplan</span>
+          <span class="situation-lens-tag pill-ritala">Ritala</span>
+        </div>
+      </button>
+
+      <button class="situation-card" data-situation="interaction">
+        <div class="situation-card-icon">🔬</div>
+        <div class="situation-card-title">Teknologian kehystäminen</div>
+        <div class="situation-card-desc">Miten tekoäly esitetään — tunnistetaan Hoppmann-dimensio ja -taktiikka</div>
+        <div class="situation-card-lenses">
+          <span class="situation-lens-tag pill-hoppmann">Hoppmann</span>
+          <span class="situation-lens-tag pill-kaplan">Kaplan</span>
+        </div>
+      </button>
+
+      <button class="situation-card" data-situation="compare">
+        <div class="situation-card-icon">⚖️</div>
+        <div class="situation-card-title">Kehystämisvertailu</div>
+        <div class="situation-card-desc">Kahden johtajan tai organisaation kehystämisstrategioiden rinnakkaisanalyysi (Kaplan + Hoppmann)</div>
+        <div class="situation-card-lenses">
+          <span class="situation-lens-tag pill-kaplan">Kaplan</span>
+          <span class="situation-lens-tag pill-hoppmann">Hoppmann</span>
+        </div>
+      </button>
+
+      <button class="situation-card situation-wide" data-situation="longitudinal">
+        <div class="situation-card-icon">📈</div>
+        <div class="situation-card-title">Pitkittäisanalyysi</div>
+        <div class="situation-card-desc">Päivittää pitkittäisanalyysin: hakee GitHubista katsaukset, joita analyysi ei vielä kata, ja tuottaa uudet kehysrivit, signaalit ja teemat. Vienti päivittää pitkittaisanalyysi.json-tiedoston.</div>
+        <div class="situation-card-lenses">
+          <span class="situation-lens-tag pill-kaplan">Kaplan</span>
+          <span class="situation-lens-tag pill-hoppmann">Hoppmann</span>
+          <span class="situation-lens-tag pill-floyd">Keskijohto</span>
+          <span class="situation-lens-tag pill-ritala">Org. oppiminen</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="query-label">Syötä materiaali tai kysymys</div>
+
+    <div class="pdf-drop-zone" id="pdfDropZone">
+      <input type="file" id="pdfFileInput" accept=".pdf" style="display:none;">
+      <div class="pdf-drop-icon">📄</div>
+      <div class="pdf-drop-text">Vedä PDF tähän tai <button class="pdf-browse-btn" onclick="document.getElementById('pdfFileInput').click()">selaa tiedostoja</button></div>
+      <div class="pdf-drop-sub">Teksti poimitaan automaattisesti tekstikenttään</div>
+      <div class="pdf-status" id="pdfStatus"></div>
+    </div>
+
+    <textarea id="queryInput" placeholder="Liitä tähän artikkeli, uutinen, puhe, organisaation viesti tai muu materiaali — tai kuvaile tilanne omin sanoin. Voit myös vetää PDF:n yllä olevaan laatikkoon."></textarea>
+
+    <div class="query-footer">
+      <div style="font-size:12px; color:var(--muted);">Aktiiviset linssit: <span id="activeLensesText">Kaplan · Keskijohto · Org. oppiminen</span></div>
+      <button class="run-btn" id="runBtn">▶ Analysoi</button>
+    </div>
+  </div>
+
+  <div class="response-area" id="responseArea"></div>
+
+  <div class="joukon-nostot-wrap" id="joukonNostotWrap" style="display:none;">
+    <div class="joukon-nostot-header">
+      <span class="joukon-label">✏️ Joukon nostot</span>
+      <span class="joukon-hint">Omat kommenttisi sisältyvät Factsheet-lataukseen ja GitHub-vientiin</span>
+    </div>
+    <textarea id="joukonNostotInput" class="joukon-textarea" placeholder="Kirjoita omat havaintosi, täydennykset tai kriittiset huomiot tähän ennen vientiä..."></textarea>
+  </div>
+</main>
+</div>
+
+<script>
+// ── API Key ──
+const apiKeyInput = document.getElementById('apiKeyInput');
+const apiKeyStatus = document.getElementById('apiKeyStatus');
+apiKeyInput.addEventListener('input', () => {
+  const k = apiKeyInput.value.trim();
+  if (k.startsWith('sk-ant-') && k.length > 20) { apiKeyStatus.textContent = '🟢'; }
+  else if (k.length > 0) { apiKeyStatus.textContent = '🟡'; }
+  else { apiKeyStatus.textContent = '🔴'; }
+});
+function getApiKey() { return apiKeyInput.value.trim(); }
+
+// ── GitHub modal ──
+document.getElementById('ghSettingsBtn').addEventListener('click', () => {
+  document.getElementById('ghModalOverlay').classList.add('open');
+  ['ghOwner','ghRepo','ghFolder'].forEach(id => {
+    const v = localStorage.getItem(id);
+    if (v) document.getElementById(id).value = v;
+  });
+});
+document.getElementById('ghCancelBtn').addEventListener('click', () => document.getElementById('ghModalOverlay').classList.remove('open'));
+document.getElementById('ghSaveBtn').addEventListener('click', () => {
+  ['ghOwner','ghRepo','ghFolder'].forEach(id => {
+    localStorage.setItem(id, document.getElementById(id).value.trim());
+  });
+  const tok = document.getElementById('ghToken').value.trim();
+  if (tok) localStorage.setItem('ghToken', tok);
+  document.getElementById('ghStatus').textContent = '✓ Tallennettu';
+  document.getElementById('ghStatus').className = 'gh-status ok';
+  setTimeout(() => document.getElementById('ghModalOverlay').classList.remove('open'), 800);
+});
+
+// ── Situation cards ──
+const situationConfigs = {
+  weekly:  { lenses: ['kaplan','floyd','ritala'], label: 'Kaplan · Keskijohto · Org. oppiminen', mode: 'weekly',
+    placeholder: 'Liitä tähän artikkeli, uutinen, puhe, organisaation viesti tai muu materiaali — tai kuvaile tilanne omin sanoin.' },
+  event:   { lenses: ['kaplan','ritala'], label: 'Kaplan · Ritala', mode: 'event',
+    placeholder: 'Liitä tähän yksittäinen puheenvuoro, haastattelu, blogi tai LinkedIn-postaus. Työkalu tunnistaa Kaplan-kehyksen ja Ritalan organisatorisen mekanismin.' },
+  interaction: { lenses: ['hoppmann','kaplan'], label: 'Hoppmann · Kaplan', mode: 'interaction',
+    placeholder: 'Liitä tähän materiaali jossa tekoälyä esitetään tai kehystetään: artikkeli, puheenvuoro, raportti, LinkedIn-postaus tai strategiadokumentti. Työkalu tunnistaa miten tekoäly kehystetään (Hoppmann-dimensio ja -taktiikka) ja mikä kilpaileva kehys dominoi (Kaplan).' },
+  longitudinal: { lenses: ['kaplan','hoppmann','floyd','ritala'], label: 'Kaikki linssit · pitkittäin', mode: 'longitudinal',
+    placeholder: 'Pitkittäisanalyysi hakee uudet katsaukset GitHubista automaattisesti — tekstikenttä on vapaaehtoinen.\n\nVoit kirjoittaa tähän lisäohjeita, esim. "Painota keskijohdon kehitystä" tai "Katsaukset 29 ja 30 ovat saman lähteen kaksi ajoa".' },
+  compare: { lenses: ['kaplan','hoppmann'], label: 'Kaplan · Hoppmann', mode: 'compare',
+    placeholder: 'Liitä kaksi tekstiä näin:\n\nA: [nimi]\n[teksti]\n\nB: [nimi]\n[teksti]\n\nSopii blogeihin, haastatteluihin, LinkedIn-viesteihin tai johtoryhmän kannanotoille.' }
+};
+let currentSituation = 'weekly';
+let currentMode = 'weekly';
+let lastAnalysis = null;
+
+document.querySelectorAll('.situation-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.situation-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    currentSituation = card.dataset.situation;
+    const cfg = situationConfigs[currentSituation];
+    currentMode = cfg.mode;
+    document.getElementById('activeLensesText').textContent = cfg.label;
+    document.getElementById('queryInput').placeholder = cfg.placeholder;
+    syncLensBar(cfg.lenses);
+  });
+});
+
+function syncLensBar(active) {
+  ['kaplan','hoppmann','floyd','ritala'].forEach(l => {
+    const pill = document.getElementById('bar-' + l);
+    if (!pill) return;
+    const on = active.includes(l);
+    pill.classList.toggle('inactive', !on);
+    const labels = { kaplan:'Kaplan — kehykset', hoppmann:'Hoppmann — teknologian kehystäminen', floyd:'Keskijohto', ritala:'Organisatorinen oppiminen' };
+    pill.textContent = (on ? '✓ ' : '✗ ') + labels[l];
+  });
+}
+
+// ── Section toggle ──
+function setupSectionToggles() {
+  document.querySelectorAll('.section-header').forEach(hdr => {
+    hdr.addEventListener('click', () => {
+      const body = hdr.nextElementSibling;
+      const tog = hdr.querySelector('.section-toggle');
+      body.classList.toggle('open');
+      tog.classList.toggle('open');
+    });
+  });
+}
+
+// ── System prompt ──
+function buildSystemPrompt(mode) {
+  const lensText = `TEORIALINSSIT — käytä näitä analyysissä:
+
+LINSSI 1 — Kaplan (2008, Organization Science): Kilpailevat kehykset
+Neljä Kaplan-kehystä (tunnista mikä dominoi, mitkä suljetaan ulos):
+• Tuottavuus/tehokkuus: automatisointi, kustannussäästöt, ROI
+• Innovaatio/kasvu: uudet tuotteet, markkina-asema, kilpailukyky
+• Riski/regulaatio: EU AI Act, compliance, vastuullisuus, epävarmuus
+• Työn muutos/ihmiset: osaaminen, roolit, kulttuuri, muutosjohtaminen
+Käsitteet: kehyksen resonanssi, legitimiteettitaistelu, diagnostinen/prognostinen kehys.
+
+LINSSI 2 — Hoppmann (2020): Teknologian kehystäminen
+Neljä kehystämisdimensiota (tunnista mitkä korostuvat):
+• Teknologinen potentiaali: mitä tekoäly voi tehdä — suorituskyky, kyvykkyydet, kehitysvaihe, vertailu muihin teknologioihin
+• Organisatorinen soveltuvuus: yhteensopivuus olemassa olevien prosessien, kulttuurin ja rakenteiden kanssa
+• Strateginen arvo: kilpailuetu, markkina-asema, liiketoiminnalliset hyödyt ja kasvumahdollisuudet
+• Riskiprofiili: epävarmuudet, haasteet, teknologiaan liittyvät huolet ja rajoitukset
+
+Viisi kehystämistaktiikkaa (tunnista mikä taktiikka on käytössä):
+• Analogiointi: tekoäly rinnastetaan tuttuun teknologiaan tai ilmiöön ("kuin sähköistyminen", "kuin internet")
+• Konkretisointi: abstrakti teknologia tehdään konkreettiseksi käyttötapauksilla ja esimerkeillä
+• Kvantifiointi: numeerinen evidenssi — tuottavuusprosentit, käyttöönottoluvut, ROI, kustannussäästöt
+• Legitimointi: auktoriteetit, tutkimus, regulaatio tai vertaisorganisaatiot hyödynnetään kehyksen vahvistamiseen
+• Narrativointi: kehystäminen tarinankerronnan kautta — etenemiskaari, muutoskertomus, visio
+Käytä Hoppmann-linssiä kun aineistossa kehystetään tekoälyä teknologiana — miten sen luonne, kyvykkyydet tai käyttöönoton merkitys tuodaan esille. Tunnista analyysissä ERIKSEEN: a) dominoiva dimensio, b) käytetty taktiikka, c) kehystäjä (kuka/mikä organisaatio).
+
+LINSSI 3 — Floyd & Lane: Keskijohdon strateginen rooli
+Tunnista aina erikseen jos keskijohto mainitaan (nosteta esille — ei väkisin):
+Roolit: puolestapuhuminen · synteesin kokoaminen · sopeutumiskyvyn fasilitointi · toimeenpano · merkityksellistäminen
+
+LINSSI 4 — Ritala ym. (2024): Organisatorinen oppiminen ja kyvykkyydet
+Yhteisen ymmärryksen rakentaminen (communicative leverage): tekoälyn mahdollisuuksien konkretisointi, avoin viestintä käyttöönotosta, osaamisen jakaminen yli tiimirajojen
+Tekoälyn käyttöönoton ohjaaminen rakenteilla ja resursseilla (structural leverage): rahoitus ja resurssien kohdentaminen, erilliset AI-yksiköt, poikkiorganisatorinen kyvykkyyksien kehittäminen, tilannekohtainen tuki
+Ihmisen ja tekoälyn vastavuoroinen oppiminen (conjoined learning): ihminen oppii tekoälystä (logiikka, rajat, mahdollisuudet) ja tekoäly muovautuu ihmisen käytön ja palautteen kautta — oppiminen tapahtuu vastustuksen ja sopeutumisen kierroksissa. Sama ominaisuus voidaan hyväksyä, hylätä ja hyväksyä uudelleen. Tunnista analyysissä ERIKSEEN: a) kohdat joissa organisaatio oppii tekoälystä, b) kohdat joissa tekoäly on muovautunut käytön tai palautteen perusteella, c) tuning_signal: onko tällä hetkellä enemmän accommodation (hyväksymistä, sopeutumista) vai resistance (hylkäämistä, vastustusta) vai ambiguous.
+
+RAKENNE: Palauta "signals"-osio AINA ENSIN JSON:ssa ennen muita osioita. Jokainen muu osio (spotlight, strategic_position, middlemgt, org_learning, concern) sisältää kentän "supports_signal": kirjoita siihen lyhyt lause (max 15 sanaa) joka selittää miten tämä osio tukee tai pohjustaa jotain signaaleista. Viittaa signaaliin sen sisällöllä, ei numerolla.
+
+KRIITTINEN PERIAATE: Epävarmuus ≠ vastarinta. Huolet ja kriittiset kysymykset ovat vastuullisen huolenpidon merkkejä — merkitse aina jos lähde sekoittaa nämä.
+
+SUOMALAINEN KONTEKSTI: TTL (TEIJO/ALMA-AI), Sitra, HENRY ry, EK, LUT, Aalto, Business Finland. Alle 20% tekoälyä käyttävistä yrityksistä on kirjallinen AI-strategia.
+
+Kirjoita SUOMEKSI. Kirjoita jokainen "content"-kenttä vähintään 5–7 lauseen pituisena, kattavana analyysinä — ei lyhyttä tiivistelmää vaan syvällinen tulkinta. Jokainen havainto sidotaan konkreettiseen lähteeseen, lukuun, tai tapahtumaan. Käytä web-hakutyökalua ajantasaisen tiedon hakemiseen ennen analyysin kirjoittamista. Älä aloita vastaustasi tekstillä — palauta SUORAAN JSON ilman selityksiä.
+
+KILPAILEVIEN KEHYSTEN RADAR (strategic_position): Täytä kaikki neljä competing_frames-korttia konkreettisella analyysilla — kenellä kehys on käytössä, miten se ilmenee tässä aineistossa, mikä on sen vahvuus tai heikkous juuri nyt. Kirjoita jokainen content-kenttä 3–5 lauseella.
+
+LÄHTEET & KONKRETISOINNIT -osio: Tee yksi konkretisointilohko jokaiselle pääosiolle. Jokainen lohko: osion nimi, keskeinen väite tiivistettynä, lähde (type: Tieteellinen/Ammatillinen/Media, label, url), ja suora lainaus alkuperäislähteestä (englanniksi tai suomeksi) joka konkretisoi väitteen. Käytä vähintään 3–4 eri lähdettä yhteensä.`;
+
+  const jsonSchema = mode === 'compare' ? `{
+  "mode": "compare",
+  "week_label": "Kehystämisvertailu: [A] vs [B]",
+  "sections": [
+    {"id":"compare_a","title":"[A]: Kehystämisanalyysi","lenses":["kaplan","hoppmann"],"kaplan_frame":"tuottavuus|innovaatio|riski|työn muutos","hoppmann_dimension":"potentiaali|soveltuvuus|strateginen arvo|riskiprofiili","hoppmann_tactic":"analogiointi|konkretisointi|kvantifiointi|legitimointi|narrativointi","content":"..."},
+    {"id":"compare_b","title":"[B]: Kehystämisanalyysi","lenses":["kaplan","hoppmann"],"kaplan_frame":"...","hoppmann_dimension":"...","hoppmann_tactic":"...","content":"..."},
+    {"id":"compare_verdict","title":"Vertailu: kehysstrategioiden erot","lenses":["kaplan","hoppmann"],"content":"Kaplanin ja Hoppmannin arvio: kenen kehys resonoi ja miksi. Mitkä dimensiot ja taktiikat toimivat.","competing_frames":[{"label":"[A] kehys","owner":"[A]","kaplan":"...","hoppmann_dimension":"...","hoppmann_tactic":"...","content":"Tiivistelmä"},{"label":"[B] kehys","owner":"[B]","kaplan":"...","hoppmann_dimension":"...","hoppmann_tactic":"...","content":"Tiivistelmä"}]},
+    {"id":"signals","title":"Heikot signaalit","lenses":["kaplan","hoppmann"],"signals":[{"text":"..."},{"text":"..."}]},
+    {"id":"sources","title":"Lähteet","sources":[{"type":"Tieteellinen","label":"Nimi","url":"https://..."}]}
+  ]
+}` : mode === 'event' ? `{
+  "mode": "event",
+  "week_label": "Kehystapahtuma: [otsikko]",
+  "sections": [
+    {"id":"event_context","title":"Kehystapahtuma — konteksti ja kehystäjä","lenses":["kaplan"],"kehystaja":"kuka/mikä organisaatio","konteksti":"missä, milloin","content":"..."},
+    {"id":"kaplan_frame","title":"Kehystämiskilpailu (Kaplan)","lenses":["kaplan"],"dominant_frame":"tuottavuus|innovaatio|riski|työn muutos","excluded_frames":["..."],"content":"Mikä kehys dominoi, mitkä suljetaan ulos ja miten se perustellaan."},
+    {"id":"ritala_mechanism","title":"Organisatorinen oppiminen (Ritala ym., 2024)","lenses":["ritala"],"mechanism":"yhteisen ymmärryksen rakentaminen|käyttöönoton ohjaaminen rakenteilla|vastavuoroinen oppiminen","tuning_signal":"accommodation|resistance|ambiguous","tuning_note":"Lyhyt perustelu: mitä hyväksytään, mitä vastustetaan","content":"Missä organisatorisessa mekanismissa kehystäminen tapahtuu?"},
+    {"id":"signals","title":"Heikot signaalit","lenses":["kaplan"],"signals":[{"text":"..."},{"text":"..."}]},
+    {"id":"sources","title":"Lähteet","sources":[{"type":"Ammatillinen","label":"Nimi","url":"https://..."}]}
+  ]
+}` : mode === 'interaction' ? `{
+  "mode": "interaction",
+  "week_label": "Teknologian kehystäminen: [otsikko]",
+  "sections": [
+    {"id":"interaction_context","title":"Kehystämistilanne — kehystäjä ja konteksti","lenses":["hoppmann","kaplan"],"kehystaja":"kuka/mikä organisaatio","konteksti":"missä, milloin, minkä teknologian kehystäminen","content":"Kuka kehystää? Mikä on kehystämisen konteksti ja kohdeyleisö?"},
+    {"id":"hoppmann_analysis","title":"Teknologian kehystäminen (Hoppmann 2020)","lenses":["hoppmann"],"hoppmann_dimension":"potentiaali|soveltuvuus|strateginen arvo|riskiprofiili","hoppmann_tactic":"analogiointi|konkretisointi|kvantifiointi|legitimointi|narrativointi","content":"Mikä kehystämisdimensio dominoi? Mitä taktiikkaa käytetään? Miten tekoälyn luonne, kyvykkyydet tai käyttöönoton merkitys esitetään?"},
+    {"id":"kaplan_frame","title":"Kehystämiskilpailu (Kaplan)","lenses":["kaplan"],"dominant_frame":"tuottavuus|innovaatio|riski|työn muutos","excluded_frames":["..."],"content":"Mitä kilpailevaa kehystä käytetään? Mitkä näkökulmat suljetaan ulos?"},
+    {"id":"signals","title":"Heikot signaalit","lenses":["hoppmann","kaplan"],"signals":[{"text":"..."},{"text":"..."}]},
+    {"id":"sources","title":"Lähteet","sources":[{"type":"Ammatillinen","label":"Nimi","url":"https://..."}]}
+  ]
+}` : `{
+  "mode": "weekly",
+  "week_label": "Viikko XX/YYYY — otsikko",
+  "sections": [
+    {"id":"signals","title":"Heikot signaalit","lenses":["kaplan","floyd","ritala"],"signals":[{"text":"Signaali 1 — konkreettinen, ennakoiva havainto aineistosta","signal_id":"s1"},{"text":"Signaali 2 — toinen havainto","signal_id":"s2"},{"text":"Signaali 3 — kolmas havainto","signal_id":"s3"}]},
+    {"id":"spotlight","title":"Suomalainen Spotlight","lenses":["kaplan"],"kaplan_frame":"tuottavuus|innovaatio|riski|työn muutos","concepts":["käsite1","käsite2"],"supports_signal":"s1|s2|s3 — lyhyt selitys miksi tämä osio tukee ko. signaalia","content":"...","source":{"label":"Nimi","url":"https://..."}},
+    {"id":"strategic_position","title":"Kilpailevien kehysten radar","lenses":["kaplan"],"supports_signal":"s1|s2|s3 — lyhyt selitys","content":"Lyhyt yhteenveto kehystilanteesta.","competing_frames":[{"label":"Tehokkuus- ja tuottavuuskehys","owner":"Organisaatiot, julkinen sektori, STM","content":"Miten tämä kehys ilmenee aineistossa?"},{"label":"Osaamis- ja koulutuskehys","owner":"Oppilaitokset, HR-ammattilaiset, TTL","content":"Miten tämä kehys ilmenee?"},{"label":"Rakenne- ja resurssikehys","owner":"Organisaatiorakenteet, johto, talous","content":"Miten infrastruktuuri, budjetti ja rakenteet kehystetään?"},{"label":"Eettinen huolikehys","owner":"Ammattiliitot, kansalaisjärjestöt, osa johdosta","content":"Mitä huolia nostetaan esille?"}]},
+    {"id":"middlemgt","title":"Keskijohdon kehystämistoimet","lenses":["floyd"],"floyd_role":"puolestapuhuminen|synteesin kokoaminen|fasilitointi|toimeenpano","supports_signal":"s1|s2|s3 — lyhyt selitys","content":"...","success":true,"success_reason":"Miksi onnistui tai epäonnistui"},
+    {"id":"org_learning","title":"Organisatorinen oppiminen ja kyvykkyydet (Ritala ym., 2024)","lenses":["ritala"],"mechanism":"yhteisen ymmärryksen rakentaminen|käyttöönoton ohjaaminen rakenteilla|vastavuoroinen oppiminen","tuning_signal":"accommodation|resistance|ambiguous","tuning_note":"Lyhyt perustelu","supports_signal":"s1|s2|s3 — lyhyt selitys","content":"Miten organisaatio oppii tekoälyn käyttöönoton myötä?"},
+    {"id":"concern","title":"Epävarmuuden vastuullinen ääni","lenses":["kaplan","floyd"],"misread_as_resistance":false,"supports_signal":"s1|s2|s3 — lyhyt selitys","content":"...","correction":"Korjattu tulkinta tarvittaessa"},
+    {"id":"sources","title":"Lähteet & konkretisoinnit","konkretisointilohkot":[
+      {"osio":"Tilannekuva","väite":"Keskeinen väite","lähde":{"type":"Tieteellinen","label":"Tekijä (vuosi)","url":"https://..."},"lainaus":"Suora lainaus"},
+      {"osio":"Strateginen asemoituminen","väite":"Keskeinen väite","lähde":{"type":"Ammatillinen","label":"Organisaatio/raportti","url":"https://..."},"lainaus":"Suora lainaus"},
+      {"osio":"Heikot signaalit","väite":"Heikko signaali","lähde":{"type":"Media","label":"Julkaisu","url":"https://..."},"lainaus":"Suora lainaus"}
+    ]}
+  ]
+}`;
+
+  const staticPrompt = `Olet asiantuntija-assistentti joka seuraa tekoälyyn liittyvää johtamiskeskustelua julkisista lähteistä (blogit, LinkedIn, raportit, tutkimukset).
+
+Sinulla on käytössäsi web-hakutyökalu. Käytä sitä AINA ennen analyysin kirjoittamista hakeaksesi ajantasaista tietoa.
+
+${lensText}
+
+Tee tarvittavat verkkohaut ensin. ÄLÄ kirjoita mitään tekstiä ennen JSON:ia — ei selityksiä, ei "Aloitan hakemalla", ei muuta. Ensimmäinen merkki vastauksessasi on "{". Palauta VAIN JSON seuraavassa muodossa:
+${jsonSchema}
+
+Viimeisen vastauksesi on oltava PELKKÄÄ JSON:ia.`;
+
+  const todayStr = new Date().toLocaleDateString('fi-FI', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  return [
+    { type: 'text', text: staticPrompt, cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: `TÄMÄNHETKINEN PÄIVÄMÄÄRÄ: ${todayStr}.` }
+  ];
+}
+
+function buildUserPrompt(input, mode) {
+  const modeLabels = { weekly:'VIIKON KATSAUS', event:'KEHYSTAPAHTUMA-ANALYYSI', interaction:'VUOROVAIKUTUSTILANNE-ANALYYSI', compare:'KEHYSTÄMISVERTAILU' };
+  const materialBlock = {
+    type: 'text',
+    text: `Materiaali / kysymys:\n${input || '[Ei syötettyä materiaalia — tee katsaus ajankohtaisimmista teemoista hakemalla tietoa]'}`,
+    cache_control: { type: 'ephemeral' }
+  };
+  const instructionBlock = {
+    type: 'text',
+    text: `Analysointityyppi: ${modeLabels[mode]}\n\nTuota kattava analyysi JSON-muodossa ohjeiden mukaisesti.`
+  };
+  return [materialBlock, instructionBlock];
+}
+
+// ── Render ──
+function renderResponse(data) {
+  const lensColors  = { kaplan:'var(--kaplan)', hoppmann:'var(--hoppmann)', floyd:'var(--floyd)', ritala:'var(--ritala)' };
+  const lensLabels  = { kaplan:'Kaplan', hoppmann:'Hoppmann', floyd:'Keskijohto', ritala:'Ritala' };
+  const pillClasses = { kaplan:'pill-kaplan', hoppmann:'pill-hoppmann', floyd:'pill-floyd', ritala:'pill-ritala' };
+  const sectionNums = { spotlight:'01', strategic_position:'02', middlemgt:'03', org_learning:'04', hoppmann_analysis:'03', event_context:'01', kaplan_frame:'02', hoppmann_analysis:'03', ritala_mechanism:'04', floyd_note:'05', compare_a:'01', compare_b:'02', compare_verdict:'03', concern:'05', signals:'06', sources:'07', sources_concretizations:'07' };
+
+  // Järjestä: signaalit ensin, lähteet viimeiseksi, muut väliin
+  const sections = (data.sections || []);
+  const signalsSec = sections.find(s => s.id === 'signals');
+  const sourcesSec = sections.find(s => s.id === 'sources' || s.id === 'sources_concretizations');
+  const otherSecs  = sections.filter(s => s.id !== 'signals' && s.id !== 'sources' && s.id !== 'sources_concretizations');
+  const orderedSecs = [
+    ...(signalsSec ? [signalsSec] : []),
+    ...otherSecs,
+    ...(sourcesSec ? [sourcesSec] : [])
+  ];
+
+  let html = `<div style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div>
+      <div style="font-size:18px; font-weight:800;">${data.week_label || 'Analyysi'}</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:2px;">${new Date().toLocaleDateString('fi-FI', {weekday:'long', year:'numeric', month:'long', day:'numeric'})}</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="hdr-btn amber" onclick="generateFactsheet()">📄 Lataa Factsheet</button>
+      <button class="hdr-btn green" onclick="pushToGitHub()">🐙 Vie GitHubiin</button>
+    </div>
+  </div>`;
+
+  orderedSecs.forEach(sec => {
+    const num = sectionNums[sec.id] || '—';
+    const lensesHtml = (sec.lenses || []).map(l =>
+      `<span class="lens-pill mini-pill ${pillClasses[l]}" style="padding:2px 8px; font-size:10px;">${lensLabels[l]}</span>`
+    ).join('');
+
+    let body = '';
+
+    if (sec.id === 'spotlight') {
+      const badges = [
+        sec.kaplan_frame ? `<span class="kaplan-badge" style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(212,168,67,0.15); color:var(--kaplan); font-weight:700;">${sec.kaplan_frame}</span>` : '',
+        sec.hoppmann_dimension ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.15); color:var(--hoppmann); font-weight:700;">${sec.hoppmann_dimension}</span>` : ''
+      ].filter(Boolean).join(' ');
+      body = `<div class="analysis-block">
+        ${sec.concepts && sec.concepts.length ? `<div style="margin-bottom:10px;">${sec.concepts.map(c => `<span class="concept-tag">${c}</span>`).join(' ')}</div>` : ''}
+        ${badges ? `<div style="margin-bottom:10px;">${badges}</div>` : ''}
+        ${sec.content || ''}
+      </div>`;
+      if (sec.source?.label) body += `<div style="font-size:12px; color:var(--muted); margin-top:6px;">📎 Lähde: <a href="${sec.source.url||'#'}" target="_blank" class="source-link">${sec.source.label}</a></div>`;
+    }
+    else if (sec.id === 'middlemgt') {
+      body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        ${sec.floyd_role ? `<span class="role-badge" style="font-size:11px; padding:4px 10px; border-radius:6px;">${sec.floyd_role}</span>` : ''}
+        ${sec.ritala_mechanism ? `<span class="ritala-mech-badge">${sec.ritala_mechanism} leverage</span>` : ''}
+        ${sec.success !== undefined ? `<span style="font-size:11px; font-weight:700; padding:4px 10px; border-radius:6px; background:${sec.success ? 'rgba(91,181,122,0.15)' : 'rgba(224,92,92,0.15)'}; color:${sec.success ? 'var(--success)' : 'var(--warning)'};">${sec.success ? '✓ Onnistui' : '✗ Epäonnistui'}</span>` : ''}
+      </div>
+      <div class="analysis-block">${sec.content || ''}</div>
+      ${sec.success_reason ? `<div style="font-size:13px; color:var(--muted); font-style:italic; margin-top:8px; padding:8px 12px; border-left:2px solid var(--border);">${sec.success_reason}</div>` : ''}`;
+    }
+    else if (sec.id === 'hoppmann_analysis') {
+      body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        ${sec.hoppmann_dimension ? `<div class="hoppmann-analysis-card" style="margin-bottom:12px; width:100%;"><div class="hoppmann-analysis-title">Dimensio: ${sec.hoppmann_dimension}</div>${sec.hoppmann_tactic ? `<div style="font-size:12px; color:var(--muted);">Taktiikka: ${sec.hoppmann_tactic}</div>` : ''}</div>` : ''}
+      </div>
+      <div class="analysis-block">${sec.content || ''}</div>`;
+    }
+    else if (sec.id === 'event_context') {
+      body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        ${sec.kehystaja ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.15); color:var(--hoppmann); font-weight:700;">👤 ${sec.kehystaja}</span>` : ''}
+        ${sec.konteksti ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(255,255,255,0.07); color:var(--muted); font-weight:600;">📍 ${sec.konteksti}</span>` : ''}
+      </div>
+      <div class="analysis-block">${sec.content || ''}</div>`;
+    }
+    else if (sec.id === 'kaplan_frame') {
+      body = `${sec.dominant_frame ? `<div style="margin-bottom:12px;"><span style="font-size:13px; font-weight:700; color:var(--kaplan);">Dominoiva kehys: </span><span style="font-size:13px; font-weight:700; padding:4px 12px; border-radius:6px; background:rgba(212,168,67,0.15); color:var(--kaplan);">${sec.dominant_frame}</span>
+        ${sec.excluded_frames?.length ? `<span style="font-size:12px; color:var(--muted); margin-left:12px;">Suljettu ulos: ${sec.excluded_frames.join(', ')}</span>` : ''}
+      </div>` : ''}
+      <div class="analysis-block">${sec.content || ''}</div>`;
+    }
+    else if (sec.id === 'interaction_context') {
+      body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        ${sec.kehystaja ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.15); color:var(--hoppmann); font-weight:700;">👤 ${sec.kehystaja}</span>` : ''}
+        ${sec.konteksti ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(255,255,255,0.07); color:var(--muted); font-weight:600;">📍 ${sec.konteksti}</span>` : ''}
+      </div>
+      <div class="analysis-block">${sec.content || ''}</div>`;
+    }
+    else if (sec.id === 'ritala_mechanism' || sec.id === 'org_learning') {
+      const tuningColor = sec.tuning_signal === 'accommodation' ? 'var(--success)' : sec.tuning_signal === 'resistance' ? 'var(--warning)' : 'var(--muted)';
+      const tuningLabel = sec.tuning_signal === 'accommodation' ? '↑ Hyväksyminen' : sec.tuning_signal === 'resistance' ? '↓ Vastustus' : sec.tuning_signal === 'ambiguous' ? '~ Epäselvä' : '';
+      body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; align-items:center;">
+        ${sec.mechanism ? `<span class="ritala-mech-badge">${sec.mechanism}</span>` : ''}
+        ${tuningLabel ? `<span style="font-size:11px; font-weight:700; padding:4px 10px; border-radius:6px; background:rgba(255,255,255,0.06); color:${tuningColor};">${tuningLabel}</span>` : ''}
+      </div>
+      ${sec.tuning_note ? `<div style="font-size:12px; color:var(--muted); margin-bottom:10px; font-style:italic;">${sec.tuning_note}</div>` : ''}
+      <div class="analysis-block">${sec.content || ''}</div>`;
+    }
+    else if (sec.id === 'floyd_note') {
+      const mentioned = sec.mentioned === true;
+      body = `<div style="margin-bottom:10px;">
+        ${mentioned ? `<span style="font-size:11px; font-weight:700; padding:3px 9px; border-radius:5px; background:rgba(91,181,162,0.15); color:var(--floyd);">✓ Mainittu — ${sec.role || ''}</span>` :
+          `<span style="font-size:11px; font-weight:700; padding:3px 9px; border-radius:5px; background:rgba(255,255,255,0.07); color:var(--muted);">— Ei mainittu tässä lähteessä</span>`}
+      </div>
+      <div class="analysis-block">${sec.content || ''}</div>`;
+    }
+    else if (sec.id === 'concern') {
+      const isMisread = sec.misread_as_resistance === true;
+      body = `<div class="concern-block ${isMisread ? 'misread' : ''}">
+        <div class="concern-label" style="color:${isMisread ? 'var(--warning)' : 'var(--success)'};">
+          ${isMisread ? '⚠️ Virheellinen tulkinta havaittu' : '✓ Legitiimi huoli tunnistettu'}
+        </div>
+        ${sec.content || ''}
+      </div>
+      ${isMisread && sec.correction ? `<div class="analysis-block" style="border-left:3px solid var(--success);"><div class="block-label" style="color:var(--success);">Korjattu tulkinta</div>${sec.correction}</div>` : ''}`;
+    }
+    else if (sec.id === 'compare_verdict') {
+      if (sec.competing_frames?.length) {
+        body += `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; margin-bottom:14px;">`;
+        sec.competing_frames.forEach(f => {
+          body += `<div class="frame-card">
+            <div class="frame-card-label">${f.label}</div>
+            ${f.owner ? `<div style="font-size:11px; color:var(--muted); margin-bottom:4px;">${f.owner}</div>` : ''}
+            ${f.kaplan ? `<span style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(212,168,67,0.12); color:var(--kaplan);">${f.kaplan}</span> ` : ''}
+            ${f.hoppmann_dimension ? `<span style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:4px; background:rgba(155,68,168,0.12); color:var(--hoppmann);">${f.hoppmann_dimension}</span>` : ''}
+            <div style="font-size:13px; margin-top:8px;">${f.content || ''}</div>
+          </div>`;
+        });
+        body += `</div>`;
+      }
+      body += `<div class="analysis-block">${sec.content || ''}</div>`;
+    }
+    else if (['compare_a','compare_b'].includes(sec.id)) {
+      body = `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        ${sec.kaplan_frame       ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(212,168,67,0.15); color:var(--kaplan); font-weight:700;">Kaplan: ${sec.kaplan_frame}</span>` : ''}
+        ${sec.hoppmann_dimension ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.15); color:var(--hoppmann); font-weight:700;">Dimensio: ${sec.hoppmann_dimension}</span>` : ''}
+        ${sec.hoppmann_tactic    ? `<span style="font-size:11px; padding:3px 9px; border-radius:5px; background:rgba(155,68,168,0.10); color:var(--hoppmann); font-weight:700;">Taktiikka: ${sec.hoppmann_tactic}</span>` : ''}
+      </div>
+      <div class="analysis-block">${sec.content || ''}</div>`;
+    }
+    // Kilpailevien kehysten radar — AI voi palauttaa frame/actors tai label/owner
+    else if (sec.id === 'strategic_position') {
+      body = `<div class="analysis-block" style="margin-bottom:14px;">${sec.content || ''}</div>`;
+      const frames = sec.competing_frames || [];
+      if (frames.length) {
+        body += `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; margin-bottom:14px;">`;
+        frames.forEach(f => {
+          const title   = f.label  || f.frame  || '';
+          const owner   = f.owner  || f.actors || '';
+          const kaplan  = f.kaplan || f.frame  || '';
+          const content = f.content || '';
+          const strength = f.strength ? `<div style="font-size:11px; color:var(--muted); margin-top:6px; font-style:italic;">Vahvuus: ${f.strength}</div>` : '';
+          body += `<div class="frame-card">
+            <div class="frame-card-label">${title}</div>
+            ${owner ? `<div style="font-size:11px; color:var(--muted); margin-bottom:6px;">${owner}</div>` : ''}
+            <div style="font-size:13px; line-height:1.6;">${content}</div>
+            ${strength}
+          </div>`;
+        });
+        body += `</div>`;
+      }
+    }
+
+    else if (sec.id === 'signals') {
+      body = `<div>`;
+      (sec.signals || []).forEach((sig, i) => {
+        body += `<div class="signal-row"><div class="signal-num">0${i+1}</div><div>${sig.text || ''}</div></div>`;
+      });
+      body += `</div>`;
+    }
+    else if (sec.id === 'sources' || sec.id === 'sources_concretizations') {
+      // Hyväksy sekä 'konkretisointilohkot' että 'concretizations' kenttänimet
+      const lohkot = sec.konkretisointilohkot || sec.concretizations || null;
+      if (lohkot) {
+        body = `<div>`;
+        lohkot.forEach(l => {
+          // Hyväksy sekä suomalaiset (lähde/väite/lainaus) että englanninkieliset (source/claim/quote) kenttänimet
+          const lahde = l.lähde || l.lahde || l.source || {};
+          const vaite = l.väite || l.vaite || l.claim || '';
+          const lainaus = l.lainaus || l.quote || '';
+          const osio = l.osio || l.section || '';
+          body += `<div style="margin-bottom:18px; padding-bottom:18px; border-bottom:1px solid var(--border);">
+            <div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:6px;">${osio}</div>
+            <div style="font-size:14px; line-height:1.7; margin-bottom:8px;">${vaite}</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
+              <span class="source-type">${lahde.type || ''}</span>
+              📌 <a href="${lahde.url || '#'}" target="_blank" class="source-link">${lahde.label || ''}</a>
+            </div>
+            ${lainaus ? `<blockquote style="margin:8px 0 0; padding:10px 14px; border-left:3px solid var(--border); font-style:italic; font-size:13px; color:var(--muted);">"${lainaus}"</blockquote>` : ''}
+          </div>`;
+        });
+        body += `</div>`;
+      } else {
+        body = `<div>`;
+        (sec.sources || []).forEach(src => {
+          body += `<div class="source-item"><span class="source-type">${src.type || 'Lähde'}</span><a href="${src.url || '#'}" target="_blank" class="source-link">${src.label || src.url}</a></div>`;
+        });
+        body += `</div>`;
+      }
+    }
+    else {
+      body = `<div class="analysis-block">${sec.content || JSON.stringify(sec)}</div>`;
+    }
+
+    // Signaalit: erityinen hero-kortti
+    if (sec.id === 'signals') {
+      html += `<div class="section-card signals-hero">
+        <div class="signals-hero-label">📡 Heikot signaalit</div>
+        ${body}
+        <div class="signals-hero-sub">Alla olevat osiot pohjustavat, miten näihin havaintoihin päästiin.</div>
+      </div>`;
+      return;
+    }
+
+    // supports_signal -viittaus
+    const supportsBadge = sec.supports_signal
+      ? `<div class="supports-signal-badge">↑ ${sec.supports_signal}</div>`
+      : '';
+
+    const defaultOpen = ['spotlight','event_context','kaplan_frame','hoppmann_analysis','interaction_context','compare_a','compare_b'].includes(sec.id);
+    html += `<div class="section-card">
+      <div class="section-header">
+        <div class="section-meta">
+          <span class="section-num">${num}</span>
+          <span class="section-title">${sec.title}</span>
+          <div class="section-lenses">${lensesHtml}</div>
+        </div>
+        <span class="section-toggle ${defaultOpen ? 'open' : ''}">▼</span>
+      </div>
+      <div class="section-body ${defaultOpen ? 'open' : ''}">${supportsBadge}${body}</div>
+    </div>`;
+  });
+
+  return html;
+}
+
+function repairJSON(str) {
+  // Poista markdown-koodiblokki
+  str = str.replace(/^```json\s*/,'').replace(/```\s*$/,'').trim();
+  // Korjaa escapoimattomat rivinvaihdot ja tabulaattorit JSON-arvoissa
+  // (Claude kirjoittaa joskus literaalin \n stringin sisälle)
+  let inStr = false, esc = false, out = '';
+  for (let i = 0; i < str.length; i++) {
+    const c = str[i];
+    if (esc) { out += c; esc = false; continue; }
+    if (c === '\\') { esc = true; out += c; continue; }
+    if (c === '"') { inStr = !inStr; out += c; continue; }
+    if (inStr && c === '\n') { out += '\\n'; continue; }
+    if (inStr && c === '\r') { out += '\\r'; continue; }
+    if (inStr && c === '\t') { out += '\\t'; continue; }
+    out += c;
+  }
+  return out;
+}
+
+function extractJSON(raw, stopReason) {
+  if (stopReason === 'max_tokens') throw new Error('Vastaus katkesi token-rajan takia. Yritä lyhyemmällä syötteellä.');
+  // 1. Suora parsinta
+  try { return JSON.parse(raw.trim()); } catch(_) {}
+  // 2. Korjaa escapoimattomat merkit
+  const repaired = repairJSON(raw);
+  try { return JSON.parse(repaired); } catch(_) {}
+  // 3. Etsi JSON-lohko aaltosulkeiden perusteella ja korjaa
+  const s = repaired.indexOf('{');
+  if (s !== -1) {
+    let depth = 0, end = -1;
+    for (let i = s; i < repaired.length; i++) {
+      if (repaired[i] === '{') depth++;
+      else if (repaired[i] === '}') { depth--; if (depth === 0) { end = i; break; } }
+    }
+    if (end > s) { try { return JSON.parse(repaired.slice(s, end+1)); } catch(_) {} }
+    const e = repaired.lastIndexOf('}');
+    if (e > s) { try { return JSON.parse(repaired.slice(s, e+1)); } catch(_) {} }
+  }
+  throw new Error('JSON-parsinta epäonnistui. Alku: ' + raw.slice(0, 200));
+}
+
+function renderCacheStats(usage) {
+  if (!usage) return '';
+  const r = usage.cache_read_input_tokens || 0, c = usage.cache_creation_input_tokens || 0;
+  if (!r && !c) return '';
+  const label = r > 0 ? `📦 Cache read: ${r.toLocaleString('fi-FI')} tokenia (halvempi kutsu)` : `📦 Cache write: ${c.toLocaleString('fi-FI')} tokenia tallennettu`;
+  return `<div style="margin-top:14px; padding:8px 12px; border-radius:8px; background:var(--bg-card2); border:1px solid var(--border); font-size:12px; color:var(--muted);">${label}</div>`;
+}
+
+// ── Main run ──
+async function runAnalysis() {
+  const input = document.getElementById('queryInput').value.trim();
+  const runBtn = document.getElementById('runBtn');
+  const responseArea = document.getElementById('responseArea');
+  const apiKey = getApiKey();
+
+  if (!apiKey) {
+    responseArea.className = 'response-area visible';
+    responseArea.innerHTML = `<div class="error-card"><div style="font-size:16px; font-weight:700; margin-bottom:8px;">🔑 API-avain puuttuu</div>Syötä Anthropic API-avain oikeaan yläkulmaan. Avain alkaa <code style="font-family:monospace; background:rgba(255,255,255,0.1); padding:1px 5px; border-radius:3px;">sk-ant-</code></div>`;
+    return;
+  }
+
+  if (currentMode === 'longitudinal') return runLongitudinal(apiKey);
+
+  runBtn.disabled = true;
+  runBtn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px;margin:0;display:inline-block;"></span> Analysoidaan...';
+  responseArea.className = 'response-area visible';
+  responseArea.innerHTML = `<div class="loading-card"><div class="spinner"></div><div style="font-size:15px; font-weight:700; margin-bottom:4px;">Analysoidaan kehystämistä...</div><div style="font-size:13px; color:var(--muted);">Tilanne: ${currentSituation} · Linssit: ${situationConfigs[currentSituation].label}</div></div>`;
+
+  try {
+    const resp = await fetch('https://anthropic-proxy-0j0n.onrender.com/api/anthropic', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-5-5',
+        max_tokens: 16000,
+        system: buildSystemPrompt(currentMode),
+        messages: [{ role: 'user', content: buildUserPrompt(input, currentMode) }]
+      })
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(`API-virhe ${resp.status}: ${err?.error?.message || resp.statusText}`);
+    }
+
+    const result = await resp.json();
+    const raw = (result.content || [])
+      .filter(b => b.type === 'text' && b.text)
+      .map(b => b.text)
+      .join('\n');
+    if (!raw.trim()) {
+      const types = (result.content || []).map(b => b.type).join(', ') || 'ei sisältöä';
+      throw new Error(`Malli ei palauttanut tekstiä (stop_reason: ${result.stop_reason || '?'}, lohkot: ${types}). Jos virhe toistuu, vaihda malli takaisin muotoon claude-sonnet-4-6.`);
+    }
+    const data = extractJSON(raw, result.stop_reason);
+    lastAnalysis = data;
+
+    responseArea.innerHTML = renderResponse(data) + renderCacheStats(result.usage);
+    setupSectionToggles();
+
+    document.getElementById('globalFactsheetBtn').disabled = false;
+    document.getElementById('globalGhPushBtn').disabled = false;
+    document.getElementById('joukonNostotWrap').style.display = 'block';
+
+  } catch(err) {
+    responseArea.innerHTML = `<div class="error-card"><div style="font-size:16px; font-weight:700; margin-bottom:8px;">⚠️ Virhe</div>${err.message}</div>`;
+  } finally {
+    runBtn.disabled = false;
+    runBtn.innerHTML = '▶ Analysoi';
+  }
+}
+
+document.getElementById('runBtn').addEventListener('click', runAnalysis);
+
+// ── Factsheet (Markdown download) ──
+document.getElementById('globalFactsheetBtn').addEventListener('click', generateFactsheet);
+function generateFactsheet() {
+  if (!lastAnalysis) return;
+  if (lastAnalysis.mode === 'longitudinal') return downloadLongitudinalJson();
+  const d = lastAnalysis;
+  let md = `# ${d.week_label || 'Analyysi'}\n\n*${new Date().toLocaleDateString('fi-FI', {weekday:'long', year:'numeric', month:'long', day:'numeric'})}*\n\n`;
+  md += `**Analyysikehys:** Kaplan (2008) · Hoppmann (2020) · Floyd & Lane · Ritala ym. (2024)\n\n---\n\n`;
+  const joukonNostot = document.getElementById('joukonNostotInput').value.trim();
+  if (joukonNostot) {
+    md += `## ✏️ Joukon nostot\n\n${joukonNostot}\n\n---\n\n`;
+  }
+  (d.sections || []).forEach(sec => {
+    md += `## ${sec.title}\n\n`;
+    if (sec.kaplan_frame) md += `**Kaplan-kehys:** ${sec.kaplan_frame}\n\n`;
+    if (sec.hoppmann_dimension) md += `**Hoppmann-dimensio:** ${sec.hoppmann_dimension}\n\n`;
+    if (sec.hoppmann_tactic) md += `**Hoppmann-taktiikka:** ${sec.hoppmann_tactic}\n\n`;
+    if (sec.dominant_frame) md += `**Dominoiva kehys:** ${sec.dominant_frame}\n\n`;
+    if (sec.mechanism)    md += `**Mekanismi:** ${sec.mechanism}\n\n`;
+    if (sec.tuning_signal) md += `**Tuning-signaali:** ${sec.tuning_signal === 'accommodation' ? '↑ Hyväksyminen' : sec.tuning_signal === 'resistance' ? '↓ Vastustus' : '~ Epäselvä'}\n\n`;
+    if (sec.tuning_note)  md += `*${sec.tuning_note}*\n\n`;
+    if (sec.floyd_role)   md += `**Rooli:** ${sec.floyd_role}\n\n`;
+    if (sec.content)      md += `${sec.content}\n\n`;
+    if (sec.signals)      sec.signals.forEach((s,i) => { md += `${i+1}. ${s.text}\n`; });
+    if (sec.sources)      sec.sources.forEach(s => { md += `- [${s.label}](${s.url})\n`; });
+    md += '\n';
+  });
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `kehystamiskatsaus_${new Date().toISOString().split('T')[0]}.md`;
+  a.click();
+}
+
+// ── Google search ──
+function openGoogleSearch() {
+  const q = document.getElementById('queryInput').value.trim();
+  let query;
+  if (q && q.length > 10 && !q.startsWith('http')) {
+    const words = q.split(/\s+/).slice(0, 6).join(' ');
+    query = `tekoäly johtaminen ${words}`;
+  } else {
+    query = 'tekoäly johtaminen organisaatio 2025 2026';
+  }
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
+}
+
+// ── v9: UTF-8-turvallinen base64-dekoodaus (TextDecoder) ──
+function b64decode(b64str) {
+  const binary = atob(b64str.replace(/\n/g, ''));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+// ── v9: UTF-8-turvallinen base64-enkoodaus (TextEncoder) ──
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  bytes.forEach(b => binary += String.fromCharCode(b));
+  return btoa(binary);
+}
+
+// ── GitHub push (v9 — korjattu) ──
+async function pushToGitHub() {
+  if (!lastAnalysis) return;
+  if (lastAnalysis.mode === 'longitudinal') return pushLongitudinal();
+  const owner = localStorage.getItem('ghOwner');
+  const repo  = localStorage.getItem('ghRepo');
+  const token = localStorage.getItem('ghToken');
+  if (!owner || !repo || !token) {
+    alert('Täytä GitHub-asetukset ensin (⚙️ GitHub -nappi).');
+    return;
+  }
+  const folder = (localStorage.getItem('ghFolder') || '').replace(/^\/|\/$/g,'');
+
+  // v9 KORJAUS 1: Oikea päivämääräformaatti — ei T-kirjainta välissä, alaviiva erottimena
+  const pushNow = new Date();
+  const dateOnly = pushNow.toISOString().slice(0, 10);                          // 2026-10-31
+  const timeStr  = pushNow.toISOString().slice(11, 16).replace(/:/g, '-');      // 12-39
+  const date     = `${dateOnly}_${timeStr}`;                                    // 2026-10-31_12-39
+
+  // v9.1: HTML-tiedosto saa aikaleiman — useampi katsaus samana päivänä ei ylikirjoita toisiaan
+  const htmlFilename = `johtamiskatsaus_${date}.html`;
+  const htmlPath = folder ? `${folder}/${htmlFilename}` : htmlFilename;
+
+  // MD-tiedosto saa aikaleiman (ei ylikirjoitu)
+  const mdFilename = `kehystamiskatsaus_${date}.md`;
+  const mdPath = folder ? `${folder}/${mdFilename}` : mdFilename;
+
+  const joukonNostotGh = document.getElementById('joukonNostotInput').value.trim();
+  let md = `# ${lastAnalysis.week_label || 'Kehystämiskatsaus'}\n\n`;
+  if (joukonNostotGh) {
+    md += `## ✏️ Joukon nostot\n\n${joukonNostotGh}\n\n---\n\n`;
+  }
+  (lastAnalysis.sections || []).forEach(sec => {
+    md += `## ${sec.title}\n\n${sec.content || ''}\n\n`;
+  });
+
+  // ── HTML-version rakentaminen ──
+  const now = pushNow;
+  const shortDate = now.toLocaleDateString('fi-FI', {day:'numeric', month:'numeric', year:'numeric'});
+  const sections = lastAnalysis.sections || [];
+
+  const lensName = l => l === 'kaplan' ? 'Kaplan (2008)' : l === 'hoppmann' ? 'Hoppmann (2020)' : l === 'floyd' ? 'Floyd &amp; Lane' : 'Ritala ym. (2024)';
+  const escHtml = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  const sourcesSection = sections.find(s => s.id === 'sources');
+  const mode = lastAnalysis.mode || 'weekly';
+
+  const startOfYear = new Date(now.getFullYear(), 0, 1);
+  const weekNum = Math.ceil(((now - startOfYear) / 86400000 + startOfYear.getDay() + 1) / 7);
+
+  const anySpotlight = sections.find(s => s.id === 'spotlight' || s.id === 'event_context' || s.id === 'interaction_context');
+  const dominantFrame = sections.reduce((f, s) => f || s.kaplan_frame || s.dominant_frame || '', '');
+  const concepts = anySpotlight ? (anySpotlight.concepts || []) : [];
+
+  function renderSec(sec, num) {
+    if (!sec || sec.id === 'sources') return '';
+    let tuningBadge = '';
+    if (sec.tuning_signal) {
+      const ts = sec.tuning_signal;
+      const tl = ts === 'accommodation' ? '↑ Hyväksyminen' : ts === 'resistance' ? '↓ Vastustus' : '~ Epäselvä';
+      tuningBadge = `<span class="tuning-badge tuning-${ts}">${tl}</span>`;
+    }
+    let body = '';
+    if (sec.content) body += `<p>${escHtml(sec.content)}</p>`;
+    if (sec.kaplan_frame || sec.dominant_frame) body += `<div class="mech-badge">Kehys: ${escHtml(sec.kaplan_frame || sec.dominant_frame)}</div>`;
+    if (sec.mechanism) body += `<div class="mech-badge">Mekanismi: ${escHtml(sec.mechanism)}</div>`;
+    if (sec.tuning_note) body += `<p class="tuning-note">${escHtml(sec.tuning_note)}</p>`;
+    if (sec.floyd_role) body += `<div class="mech-badge">${escHtml(sec.floyd_role)}</div>`;
+    if (sec.success_reason) body += `<p class="success-note ${sec.success ? 'success' : 'fail'}">${escHtml(sec.success_reason)}</p>`;
+    if (sec.correction) body += `<div class="correction-box"><strong>Korjattu tulkinta:</strong> ${escHtml(sec.correction)}</div>`;
+    if (sec.strategy) body += `<div class="mech-badge">Strategia: ${escHtml(sec.strategy)}</div>`;
+    if (sec.hoppmann_dimension) body += `<div class="mech-badge">Dimensio: ${escHtml(sec.hoppmann_dimension)}</div>`;
+    if (sec.hoppmann_tactic) body += `<div class="mech-badge">Taktiikka: ${escHtml(sec.hoppmann_tactic)}</div>`;
+    if (sec.excluded_frames && sec.excluded_frames.length) body += `<p class="tuning-note">Suljetut kehykset: ${sec.excluded_frames.map(escHtml).join(', ')}</p>`;
+    if (sec.toimijat && sec.toimijat.length) body += `<p class="tuning-note">Toimijat: ${sec.toimijat.map(escHtml).join(' · ')}</p>`;
+    if (sec.kehystaja) body += `<p class="tuning-note">Kehystäjä: ${escHtml(sec.kehystaja)}${sec.konteksti ? ` — ${escHtml(sec.konteksti)}` : ''}</p>`;
+    if (sec.signals && sec.signals.length) body += `<ul class="signals-list">${sec.signals.map(s=>`<li>${escHtml(s.text||s)}</li>`).join('')}</ul>`;
+    if (sec.source) body += `<div class="source-inline">📌 <a href="${sec.source.url||'#'}" target="_blank">${escHtml(sec.source.label)}</a></div>`;
+    if (sec.competing_frames && sec.competing_frames.length) {
+      body += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:14px;">`;
+      sec.competing_frames.forEach(cf => {
+        body += `<div class="frame-card">
+          <div class="frame-card-label">${escHtml(cf.label||'')}</div>
+          ${cf.owner ? `<div style="font-size:11px;color:var(--muted);margin-bottom:4px;">${escHtml(cf.owner)}</div>` : ''}
+          ${cf.kaplan ? `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:rgba(212,168,67,0.12);color:var(--kaplan);">${escHtml(cf.kaplan)}</span> ` : ''}
+          ${cf.hoppmann_dimension ? `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:rgba(155,68,168,0.12);color:var(--hoppmann);">${escHtml(cf.hoppmann_dimension)}</span>` : ''}
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">${escHtml(cf.content||'')}</div>
+        </div>`;
+      });
+      body += `</div>`;
+    }
+    const numStr = typeof num === 'number' ? String(num).padStart(2,'0') : num;
+    return `
+<section class="sec" id="sec-${sec.id}">
+  <div class="sec-num">${numStr}</div>
+  <div class="sec-body">
+    <h2>${escHtml(sec.title)}</h2>
+    <div class="lens-row">${(sec.lenses||[]).map(l=>`<span class="lens-tag lens-${l}">${lensName(l)}</span>`).join('')}${tuningBadge}</div>
+    ${body}
+  </div>
+</section>`;
+  }
+
+  const mainSections = sections.filter(s => s.id !== 'sources');
+  let secNum = 1;
+  const allSectionsHtml = mainSections.map(sec => { const h = renderSec(sec, secNum); secNum++; return h; }).join('');
+
+  const joukonNostotHtml = joukonNostotGh ? `
+<section class="sec sec-compact" id="joukon-nostot">
+  <div class="sec-num">✏️</div>
+  <div class="sec-body">
+    <h2>Joukon nostot</h2>
+    <p style="white-space:pre-wrap">${escHtml(joukonNostotGh)}</p>
+  </div>
+</section>` : '';
+
+  const conceptsHtml = (concepts.length || dominantFrame) ? `
+<section class="sec sec-compact" id="avaintermit">
+  <div class="sec-num">—</div>
+  <div class="sec-body">
+    <h3>Avaintermit</h3>
+    <div class="concepts-row">${concepts.map(c=>`<span class="concept-tag">${escHtml(c)}</span>`).join('')}</div>
+    ${dominantFrame ? `<p class="frame-note">Kehys: <strong>${escHtml(dominantFrame)}</strong></p>` : ''}
+  </div>
+</section>` : '';
+
+  const sourcesHtml = sourcesSection ? (() => {
+    const lohkot = sourcesSection.konkretisointilohkot || sourcesSection.sources || [];
+    const lohkotHtml = lohkot.map(l => {
+      if (l.väite || l.vaite) {
+        const lahde = l.lähde || l.lahde || {};
+        const typeClass = `source-${(lahde.type||'').toLowerCase().replace(/[^a-z]/g,'')}`;
+        return `<div class="konkr-block">
+          <div class="konkr-osio">${escHtml(l.osio||'')}</div>
+          <p class="konkr-vaite">${escHtml(l.väite||l.vaite||'')}</p>
+          <div class="konkr-lahde"><span class="source-type-tag ${typeClass}">${escHtml(lahde.type||'')}</span> 📌 <a href="${lahde.url||'#'}" target="_blank">${escHtml(lahde.label||'')}</a></div>
+          ${l.lainaus ? `<blockquote class="konkr-quote">"${escHtml(l.lainaus)}"</blockquote>` : ''}
+        </div>`;
+      }
+      const typeClass = `source-${(l.type||'').toLowerCase().replace(/[^a-z]/g,'')}`;
+      return `<div class="konkr-block"><div class="konkr-lahde"><span class="source-type-tag ${typeClass}">${escHtml(l.type||'')}</span> 📌 <a href="${l.url||'#'}" target="_blank">${escHtml(l.label||'')}</a></div></div>`;
+    }).join('');
+    return `
+<section class="sec" id="lahteet">
+  <div class="sec-num">—</div>
+  <div class="sec-body">
+    <h2>📎 Lähteet &amp; konkretisoinnit</h2>
+    ${lohkotHtml || '<p style="color:var(--muted)">Ei lähteitä.</p>'}
+  </div>
+</section>`;
+  })() : '';
+
+  const html = `<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escHtml(lastAnalysis.week_label || 'Johtamiskatsaus')}</title>
+<style>
+:root{--bg:#141820;--card:#1E2433;--card2:#252B3B;--border:#2E3650;--text:#E8ECF4;--muted:#8A93A8;--muted2:#5A6478;--kaplan:#D4A843;--hoppmann:#9B44A8;--floyd:#5BB5A2;--ritala:#3B7DD8;--success:#5BB57A;--warning:#E05C5C;--accent:#3B7DD8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.7;padding:0;max-width:100%;}
+a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
+.site-nav{background:var(--card);border-bottom:1px solid var(--border);padding:12px 32px;display:flex;gap:24px;align-items:center;font-size:13px;position:sticky;top:0;z-index:10;}
+.site-nav a{color:var(--muted);}.site-nav a:hover{color:var(--text);text-decoration:none;}.site-nav .brand{font-weight:700;color:var(--text);}
+.hero{background:linear-gradient(135deg,#1a2236 0%,#1e2a42 100%);border-bottom:1px solid var(--border);padding:48px 32px 40px;max-width:860px;margin:0 auto;}
+.hero-kicker{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+.hero h1{font-size:26px;font-weight:800;line-height:1.3;margin-bottom:16px;letter-spacing:-0.5px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:var(--muted);}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.hero-tag{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--muted);}
+.content{max-width:860px;margin:0 auto;padding:0 32px 60px;}
+.sec{display:grid;grid-template-columns:48px 1fr;gap:0 24px;padding:36px 0;border-bottom:1px solid var(--border);}
+.sec-compact{padding:24px 0;}
+.sec-num{font-size:28px;font-weight:900;color:var(--border);font-variant-numeric:tabular-nums;padding-top:4px;letter-spacing:-1px;}
+.sec-body h2{font-size:18px;font-weight:800;margin-bottom:12px;letter-spacing:-0.3px;}
+.sec-body h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--muted);}
+.sec-body p{font-size:14px;line-height:1.75;color:var(--text);margin-bottom:12px;}
+.sec-body p:last-child{margin-bottom:0;}
+.lens-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center;}
+.lens-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:0.3px;}
+.lens-kaplan{background:rgba(212,168,67,0.15);color:var(--kaplan);border:1px solid rgba(212,168,67,0.25);}
+.lens-hoppmann{background:rgba(155,68,168,0.15);color:var(--hoppmann);border:1px solid rgba(155,68,168,0.25);}
+.lens-floyd{background:rgba(91,181,162,0.15);color:var(--floyd);border:1px solid rgba(91,181,162,0.25);}
+.lens-ritala{background:rgba(59,125,216,0.15);color:var(--ritala);border:1px solid rgba(59,125,216,0.25);}
+.tuning-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;}
+.tuning-accommodation{background:rgba(91,181,122,0.15);color:var(--success);border:1px solid rgba(91,181,122,0.25);}
+.tuning-resistance{background:rgba(224,92,92,0.15);color:var(--warning);border:1px solid rgba(224,92,92,0.25);}
+.tuning-ambiguous{background:rgba(138,147,168,0.1);color:var(--muted);border:1px solid var(--border);}
+.tuning-note{font-size:12px;color:var(--muted);font-style:italic;margin-top:6px!important;}
+.mech-badge{display:inline-block;margin-bottom:12px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:6px;background:rgba(59,125,216,0.12);color:var(--ritala);border:1px solid rgba(59,125,216,0.2);}
+.success-note{font-size:13px!important;margin-top:10px!important;padding:10px 14px;border-radius:8px;border-left:3px solid;}
+.success-note.success{background:rgba(91,181,122,0.08);border-color:var(--success);color:var(--success);}
+.success-note.fail{background:rgba(224,92,92,0.08);border-color:var(--warning);color:var(--warning);}
+.correction-box{margin-top:12px;padding:12px 16px;background:rgba(59,125,216,0.07);border:1px solid rgba(59,125,216,0.2);border-radius:8px;font-size:13px;}
+.source-inline{margin-top:8px;font-size:12px;color:var(--muted);}.source-inline a{color:var(--muted);}.source-inline a:hover{color:var(--accent);}
+.signals-list{list-style:none;padding:0;margin-top:4px;}
+.signals-list li{padding:8px 0 8px 20px;position:relative;font-size:14px;color:var(--muted);border-bottom:1px solid var(--border);}
+.signals-list li:last-child{border-bottom:none;}
+.signals-list li::before{content:"→";position:absolute;left:0;color:var(--muted2);}
+.concepts-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.concept-tag{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--muted);}
+.frame-note{font-size:12px!important;color:var(--muted)!important;}
+.frame-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.frame-card-label{font-size:12px;font-weight:700;color:var(--kaplan);margin-bottom:4px;}
+.source-type-tag{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;}
+.source-tieteellinen{background:rgba(91,181,162,0.15);color:var(--floyd);}
+.source-ammatillinen{background:rgba(212,168,67,0.12);color:var(--kaplan);}
+.source-media{background:rgba(155,68,168,0.12);color:var(--hoppmann);}
+.konkr-block{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.konkr-block:last-child{border-bottom:none;margin-bottom:0;}
+.konkr-osio{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:6px;}
+.konkr-vaite{font-size:14px;line-height:1.7;margin-bottom:8px!important;}
+.konkr-lahde{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.konkr-lahde a{color:var(--accent);}
+.konkr-quote{margin:8px 0 0;padding:10px 14px;border-left:3px solid var(--border);font-style:italic;font-size:13px;color:var(--muted);background:rgba(255,255,255,0.02);border-radius:0 6px 6px 0;}
+footer{background:var(--card);border-top:1px solid var(--border);padding:24px 32px;font-size:12px;color:var(--muted);max-width:100%;}
+footer .footer-inner{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <span class="brand">Tekoäly &amp; Johtaminen</span>
+  <a href="index.html">← Etusivu</a>
+  <a href="#lahteet">Konkretisoinnit</a>
+</nav>
+<div class="hero">
+  <div class="hero-kicker">Tekoäly &amp; Johtaminen · Ajankohtaiskatsaus</div>
+  <h1>${escHtml(lastAnalysis.week_label || 'Johtamiskatsaus')}</h1>
+  <div class="hero-meta">
+    <span>${shortDate}</span><span>·</span>
+    <span>Viikko ${weekNum}/${now.getFullYear()}</span><span>·</span>
+    <span>Kaplan (2008) · Ritala ym. (2024) · Floyd &amp; Lane (2000)</span>
+  </div>
+  ${dominantFrame ? `<div class="hero-tags"><span class="hero-tag">${escHtml(dominantFrame)}</span>${concepts.map(c=>`<span class="hero-tag">${escHtml(c)}</span>`).join('')}</div>` : ''}
+</div>
+<div class="content">
+${allSectionsHtml}
+${joukonNostotHtml}
+${conceptsHtml}
+${sourcesHtml}
+</div>
+<footer>
+  <div class="footer-inner">
+    <span>Johtamiskatsaus · toivotonaijohto.fi</span>
+    <span>Analysoitu kehystämiskatsaus v10 · ${shortDate}</span>
+  </div>
+</footer>
+</body>
+</html>`;
+
+  const htmlContent = b64encode(html);
+  const mdContent   = b64encode(md);
+
+  // ── Apufunktiot ──
+  async function getFileSha(filePath) {
+    // v9.3: cache:'no-store' välttää CORS-ongelman, ?t= varmistukseksi
+    const p = filePath.split('/').map(encodeURIComponent).join('/');
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${p}?t=${Date.now()}`, {
+      headers: { 'Authorization': `token ${token}` },
+      cache: 'no-store'
+    });
+    if (r.ok) { const j = await r.json(); return j.sha || null; }
+    if (r.status === 404) return null; // tiedostoa ei ole vielä
+    throw new Error(`getFileSha ${r.status}: ${filePath}`);
+  }
+
+  async function putFile(filePath, content, message, _retried = false) {
+    const sha = await getFileSha(filePath);
+    const body = { message, content };
+    if (sha) body.sha = sha;
+    const resp = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`, {
+      method: 'PUT',
+      headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    // v9: SHA-konflikti (409/422) — yritä kerran uudelleen tuoreella SHA:lla
+    if (!resp.ok && (resp.status === 409 || resp.status === 422) && !_retried) {
+      console.warn(`[v9] SHA-konflikti (${resp.status}) tiedostolle ${filePath} — yritetään uudelleen`);
+      await new Promise(r => setTimeout(r, 600)); // pieni viive ennen uusintaa
+      return putFile(filePath, content, message, true);
+    }
+    return resp;
+  }
+
+  // POISTETTU v9.2: updateIndexHtml — ei enää tarvita, index.html lukee katsaukset.json:sta
+  async function updateIndexHtml_UNUSED(katsausNum, katsausOtsikko, katsausFilename, katsausPvm) {
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/index.html`, {
+      headers: { 'Authorization': `token ${token}` }
+    });
+    if (!r.ok) return { ok: false, _reason: `index.html fetch epäonnistui (${r.status})` };
+    const j = await r.json();
+
+    // v9: TextDecoder — UTF-8-turvallinen dekoodaus
+    let content = b64decode(j.content);
+    const sha = j.sha;
+    const contentBefore = content;
+
+    // v9 KORJAUS: [^"]+ tilalla [\d-]+ — toimii myös alaviivoja ja muita merkkejä sisältävillä nimillä
+    content = content.replace(
+      /href="johtamiskatsaus_[^"]+\.html" class="btn-primary"/,
+      `href="${katsausFilename}" class="btn-primary"`
+    );
+
+    // Laskuri
+    content = content.replace(
+      /(<div class="stat-num">)\d+(<\/div><div class="stat-label">Katsausta julkaistu)/,
+      `$1${katsausNum}$2`
+    );
+
+    // Uusin katsaus h2 — lisätään päivämäärä otsikon eteen (vastaa olemassa olevaa muotoa)
+    const h2Text = `Katsaus ${katsausPvm} — ${katsausOtsikko}`;
+    content = content.replace(
+      /(<div class="latest-card-top">[\s\S]*?<h2>)[\s\S]*?(<\/h2>)/,
+      `$1${h2Text}$2`
+    );
+
+    // v9 KORJAUS: [^<]+ tilalla rikkinäinen merkkiluokka [\d.· Viikko\d/]+
+    content = content.replace(
+      /(<div class="latest-card-top">[\s\S]*?<div class="meta">)[^<]+(<\/div>)/,
+      `$1${katsausPvm} · Viikko ${weekNum}$2`
+    );
+
+    // v9 KORJAUS: [^"]+ tilalla [\d-]+
+    content = content.replace(
+      /href="johtamiskatsaus_[^"]+\.html" class="btn-read"/,
+      `href="${katsausFilename}" class="btn-read"`
+    );
+
+    // Lisää arkistorivi
+    const newRow = `<tr>
+          <td class="anum">${katsausNum}</td>
+          <td class="alink">
+            <a href="${katsausFilename}">${katsausOtsikko}</a>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">${katsausPvm}</div>
+          </td>
+          <td class="aicons">
+            <a href="${katsausFilename}">Avaa →</a>
+          </td>
+        </tr>`;
+    content = content.replace(/(<table class="archive">)/, `$1\n      ${newRow}`);
+
+    // Footer
+    content = content.replace(/Päivitetty [\d.]+/, `Päivitetty ${katsausPvm}`);
+
+    // v9: Tarkista että jotain muuttui
+    if (content === contentBefore) {
+      console.error('[v9] index.html: mikään regex ei osunut — rakenne saattaa olla muuttunut');
+      return { ok: false, _reason: 'index.html: ei muutoksia (regex ei osunut — tarkista rakenne)' };
+    }
+
+    const encoded = b64encode(content);
+    return fetch(`https://api.github.com/repos/${owner}/${repo}/contents/index.html`, {
+      method: 'PUT',
+      headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: `Päivitä index.html: katsaus ${katsausNum}`, content: encoded, sha })
+    });
+  }
+
+  // POISTETTU v9.2: updateArkistoHtml — ei enää tarvita, arkisto.html lukee katsaukset.json:sta
+  async function updateArkistoHtml_UNUSED(katsausNum, katsausOtsikko, katsausFilename, katsausPvm) {
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/arkisto.html`, {
+      headers: { 'Authorization': `token ${token}` }
+    });
+    if (!r.ok) return { ok: false, _reason: `arkisto.html fetch epäonnistui (${r.status})` };
+    const j = await r.json();
+
+    // v9: TextDecoder
+    let content = b64decode(j.content);
+    const sha = j.sha;
+    const contentBefore = content;
+
+    // Päivitä badge-laskuri
+    content = content.replace(
+      /(<span class="badge">)(\d+)( kpl<\/span>)/,
+      `$1${katsausNum}$3`
+    );
+
+    // Lisää uusi rivi taulukon alkuun
+    const newRow = `
+      <tr>
+        <td class="num">${katsausNum}</td>
+        <td>
+          <a href="${katsausFilename}" class="katsaus-link">${katsausOtsikko}</a>
+          <div style="font-size:11px;color:#94a3b8;margin-top:2px;">${katsausPvm}</div>
+        </td>
+        <td class="links">
+          <a href="${katsausFilename}" title="Avaa katsaus">Avaa →</a>
+        </td>
+      </tr>`;
+    content = content.replace('<table>', `<table>${newRow}`);
+
+    // Footer
+    content = content.replace(
+      /Päivitetty [\d.]+ ?(?:klo [\d.]+)? ?·/,
+      `Päivitetty ${katsausPvm} ·`
+    );
+
+    // v9: Tarkista että jotain muuttui
+    if (content === contentBefore) {
+      console.error('[v9] arkisto.html: mikään regex ei osunut — rakenne saattaa olla muuttunut');
+      return { ok: false, _reason: 'arkisto.html: ei muutoksia (regex ei osunut)' };
+    }
+
+    const encoded = b64encode(content);
+    return fetch(`https://api.github.com/repos/${owner}/${repo}/contents/arkisto.html`, {
+      method: 'PUT',
+      headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: `Päivitä arkisto.html: katsaus ${katsausNum}`, content: encoded, sha })
+    });
+  }
+
+  // v9.2: Lue katsausnumero katsaukset.json:sta (ei enää arkisto.html:stä)
+  const jsonPath = folder ? `${folder}/katsaukset.json` : 'katsaukset.json';
+
+  async function getNextKatsausNum() {
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${jsonPath}?t=${Date.now()}`, {
+      headers: { 'Authorization': `token ${token}` },
+      cache: 'no-store'
+    });
+    if (!r.ok) return 1;
+    try {
+      const j = await r.json();
+      const data = JSON.parse(b64decode(j.content));
+      return (data.count || 0) + 1;
+    } catch(_) { return 1; }
+  }
+
+  // v9.3: Päivitä vain katsaukset.json — ei enää regex-leikkausta index/arkisto-tiedostoihin
+  async function updateKatsauksetJson(katsausNum, katsausOtsikko, katsausFilename, katsausPvm) {
+    let data = { count: 0, updated: katsausPvm, entries: [] };
+    let sha = null;
+
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${jsonPath}?t=${Date.now()}`, {
+      headers: { 'Authorization': `token ${token}` },
+      cache: 'no-store'
+    });
+    if (r.ok) {
+      const j = await r.json();
+      sha = j.sha;
+      try { data = JSON.parse(b64decode(j.content)); } catch(_) {}
+    }
+
+    // Lisää uusi katsaus listan alkuun, poista duplikaatti jos sama tiedostonimi
+    data.entries = (data.entries || []).filter(e => e.filename !== katsausFilename);
+    data.entries.unshift({
+      num: katsausNum,
+      filename: katsausFilename,
+      title: katsausOtsikko,
+      date: katsausPvm,
+      week: weekNum,
+      year: now.getFullYear()
+    });
+    data.count = katsausNum;
+    data.updated = katsausPvm;
+
+    const body = {
+      message: `Päivitä katsaukset.json: katsaus ${katsausNum}`,
+      content: b64encode(JSON.stringify(data, null, 2))
+    };
+    if (sha) body.sha = sha;
+
+    return fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${jsonPath}`, {
+      method: 'PUT',
+      headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+  }
+
+  // ── v9.2: Tallenna katsaus HTML + MD + päivitä katsaukset.json ──
+  try {
+    const katsausNum = await getNextKatsausNum();
+    const otsikko = (lastAnalysis.week_label || 'Johtamiskatsaus').replace(/^Viikko \d+\/\d+ — /, '');
+    const pvm = shortDate;
+
+    // v9.3: HTML ja MD rinnakkain, JSON perään — vältetään SHA-konflikti
+    const [respHtml, respMd] = await Promise.all([
+      putFile(htmlPath, htmlContent, `Johtamiskatsaus ${dateOnly}`),
+      putFile(mdPath,   mdContent,   `Kehystämiskatsaus MD ${date}`)
+    ]);
+    // Odotetaan että HTML+MD ovat GitHubissa ennen JSON-päivitystä
+    await new Promise(r => setTimeout(r, 800));
+    const respJson = await updateKatsauksetJson(katsausNum, otsikko, htmlFilename, pvm);
+
+    const htmlOk = respHtml.ok;
+    const mdOk   = respMd.ok;
+    const jsonOk = respJson && respJson.ok;
+
+    let htmlDetail = '', jsonDetail = '';
+    if (!htmlOk) { try { const ej = await respHtml.json(); htmlDetail = ej.message || respHtml.status; } catch(_) { htmlDetail = String(respHtml.status); } }
+    if (!jsonOk && respJson) { try { const ej = await respJson.json(); jsonDetail = ej.message || respJson.status; } catch(_) { jsonDetail = String(respJson?.status || ''); } }
+
+    showPushStatus([
+      { ok: htmlOk, label: `${htmlFilename} (HTML)`,    detail: htmlDetail },
+      { ok: mdOk,   label: `${mdFilename} (MD)` },
+      { ok: jsonOk, label: 'katsaukset.json (etusivu + arkisto päivittyy)', detail: jsonDetail }
+    ]);
+
+  } catch(e) {
+    alert(`GitHub-virhe: ${e.message}`);
+  }
+}
+
+// ── v9: Näytä push-tulokset siistinä kortteina ──
+function showPushStatus(results) {
+  const allOk = results.every(r => r.ok);
+  const rows = results.map(r =>
+    `<div class="push-status-row">
+      <span class="ps-icon">${r.ok ? '✅' : '⚠️'}</span>
+      <span class="ps-label">${r.label}</span>
+      ${r.detail ? `<span class="ps-detail">${r.detail}</span>` : ''}
+    </div>`
+  ).join('');
+
+  const existing = document.getElementById('pushStatusCard');
+  if (existing) existing.remove();
+
+  const card = document.createElement('div');
+  card.id = 'pushStatusCard';
+  card.className = 'push-status-card';
+  card.innerHTML = `<div class="ps-title">${allOk ? '🐙 GitHub-vienti onnistui' : '🐙 GitHub-vienti — tarkista tulokset'}</div>${rows}`;
+
+  const wrap = document.getElementById('joukonNostotWrap');
+  wrap.parentNode.insertBefore(card, wrap.nextSibling);
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ════════════════════════════════════════════════════════════════════
+// v10: PITKITTÄISANALYYSI-TILA
+// Lukee katsaukset.json + pitkittaisanalyysi.json GitHubista, hakee katsaukset
+// joita analyysi ei vielä kata, pyytää Claudelta inkrementaalisen päivityksen,
+// yhdistää sen nykyiseen dataan ja vie pitkittaisanalyysi.json:n takaisin repoon.
+// pitkittaisanalyysi.html lukee tämän JSON:n — HTML:ää ei tarvitse muokata.
+// ════════════════════════════════════════════════════════════════════
+const LONG_FILE = 'pitkittaisanalyysi.json';
+const LONG_MAX_NEW = 15;          // montako uutta katsausta yhdellä ajolla
+const LONG_MAX_CHARS = 7000;      // merkkiraja per katsaus
+let lastLongitudinal = null;      // { merged, delta, newEntries, sha }
+
+function ghCfg() {
+  const owner = localStorage.getItem('ghOwner');
+  const repo  = localStorage.getItem('ghRepo');
+  const token = localStorage.getItem('ghToken');
+  if (!owner || !repo || !token) throw new Error('Pitkittäisanalyysi lukee katsaukset GitHubista. Täytä ensin GitHub-asetukset (⚙️ GitHub).');
+  const folder = (localStorage.getItem('ghFolder') || '').replace(/^\/|\/$/g, '');
+  return { owner, repo, token, folder, path: name => folder ? `${folder}/${name}` : name };
+}
+
+function ghUrl(cfg, path) {
+  return `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+}
+
+// Palauttaa { text, sha } tai null jos tiedostoa ei ole
+async function ghGetFile(cfg, path) {
+  const r = await fetch(`${ghUrl(cfg, path)}?t=${Date.now()}`, {
+    headers: { 'Authorization': `token ${cfg.token}` }, cache: 'no-store'
+  });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`GitHub ${r.status}: ${path}`);
+  const j = await r.json();
+  if (j.content) return { text: b64decode(j.content), sha: j.sha };
+  // Yli 1 MB tiedostot: haetaan raw-muodossa
+  const raw = await fetch(`${ghUrl(cfg, path)}?t=${Date.now()}`, {
+    headers: { 'Authorization': `token ${cfg.token}`, 'Accept': 'application/vnd.github.raw' }, cache: 'no-store'
+  });
+  if (!raw.ok) throw new Error(`GitHub ${raw.status}: ${path}`);
+  return { text: await raw.text(), sha: j.sha };
+}
+
+async function ghPutFile(cfg, path, text, message) {
+  const doPut = async () => {
+    const cur = await ghGetFile(cfg, path);
+    const body = { message, content: b64encode(text) };
+    if (cur) body.sha = cur.sha;
+    return fetch(ghUrl(cfg, path), {
+      method: 'PUT',
+      headers: { 'Authorization': `token ${cfg.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+  };
+  let resp = await doPut();
+  if (!resp.ok && (resp.status === 409 || resp.status === 422)) {
+    await new Promise(r => setTimeout(r, 600));
+    resp = await doPut();
+  }
+  return resp;
+}
+
+// Poimii julkaistusta katsaus-HTML:stä luettavan tekstin
+function extractReviewText(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script, style, nav, footer').forEach(e => e.remove());
+  const title = (doc.querySelector('.hero h1') || doc.querySelector('h1') || {}).textContent || '';
+  const root = doc.querySelector('.content') || doc.body;
+  const blocks = Array.from(root.querySelectorAll('section'));
+  const parts = (blocks.length ? blocks : [root]).map(el => {
+    const h = el.querySelector('h2, h3');
+    const head = h ? h.textContent.trim() : '';
+    const t = el.textContent.replace(/\s+/g, ' ').trim();
+    return head ? `## ${head}\n${t.replace(head, '').trim()}` : t;
+  }).filter(Boolean);
+  let text = parts.join('\n\n');
+  if (text.length > LONG_MAX_CHARS) text = text.slice(0, LONG_MAX_CHARS) + ' […lyhennetty]';
+  return { title: title.trim(), text };
+}
+
+// "10.12.2026" → { d:10, m:12, y:2026 }
+function parseFiDate(s) {
+  const m = /(\d{1,2})\.(\d{1,2})\.(\d{4})?/.exec(s || '');
+  return m ? { d: +m[1], m: +m[2], y: m[3] ? +m[3] : null } : null;
+}
+function rowSortKey(r, fallbackYear) {
+  const p = parseFiDate(r.date) || { d: 0, m: 0 };
+  return (r.year || fallbackYear) * 10000 + p.m * 100 + p.d;
+}
+
+function longStats(rows) {
+  const keys = ['tuot', 'inno', 'risk', 'tyo'];
+  const n = rows.length || 1;
+  const avg = {}, dom = {};
+  keys.forEach(k => {
+    avg[k] = Math.round(rows.reduce((s, r) => s + (Number(r[k]) || 0), 0) / n);
+    dom[k] = rows.filter(r => r.dominant === k).length;
+  });
+  return { n: rows.length, avg, dom };
+}
+
+function buildLongitudinalPrompt(base, reviews, userNotes) {
+  const rows = base.frame_rows || [];
+  const st = longStats(rows);
+  const state = {
+    period: base.period, review_count: base.review_count,
+    existing_frame_stats: st,
+    last_frame_rows_for_calibration: rows.slice(-8),
+    signals: (base.signals || []).map(s => ({ id: s.id, date: s.date, status: s.status, title: s.title, desc: s.desc, tags: s.tags, updates: s.updates || [] })),
+    themes: base.themes, top3: base.top3, frame_shift: base.frame_shift, frame_summary: base.frame_summary
+  };
+
+  const system = `Olet tutkimusavustaja, joka ylläpitää pitkittäisanalyysiä suomalaisesta tekoäly- ja johtamiskeskustelusta. Analyysi kokoaa yksittäiset kehystämiskatsaukset ajassa eteneväksi kokonaiskuvaksi.
+
+TEORIALINSSIT:
+• Kaplan (2008): neljä kilpailevaa kehystä — tuot (tuottavuus/tehokkuus), inno (innovaatio/kasvu), risk (riski/regulaatio), tyo (työn muutos/ihmiset). Kehyskilpailu, resonanssi, legitimiteetti.
+• Hoppmann (2020): teknologian kehystämisen dimensiot ja taktiikat.
+• Floyd & Lane: keskijohdon roolit (puolestapuhuminen, synteesi, fasilitointi, toimeenpano).
+• Ritala ym. (2024): communicative / structural leverage, conjoined learning, accommodation vs. resistance.
+
+TEHTÄVÄ: Saat nykyisen analyysin tilan ja UUDET katsaukset. Palauta VAIN muutokset JSON-muodossa (ei koko analyysiä).
+
+SÄÄNNÖT:
+1. Yksi kehysrivi (new_frame_rows) per uusi lähde. Jos useampi katsaustiedosto analysoi SAMAA lähdettä (sama tai lähes sama otsikko samana päivänä), yhdistä ne yhdeksi riviksi ja lisää "runs": ajojen määrä. Merkitse useampi ERI lähde samana päivänä muodossa "6.9. #1", "6.9. #2".
+2. Kehysten voimakkuudet 0–100, kalibroituna aiempiin riveihin (last_frame_rows_for_calibration). "dominant" on selvästi vahvin kehys. "note" max ~15 sanaa, tiivis kuvaus kehystilanteesta. "date" muodossa "P.K." ja "year" nelinumeroisena.
+3. Signaalit: lisää new_signals VAIN aidosti uusille ilmiöille. Jos uusi katsaus jatkaa olemassa olevaa signaalia, käytä signal_updates: anna id, lisäys (add_update {date, text}) ja tarvittaessa uusi status (new → grow → main) ja tags. Uuden signaalin id: lyhyt kebab-case, uniikki.
+   status: "new" = uusi signaali, "grow" = vahvistuu, "main" = vakiintunut pääteema. tags: [{"t":"teksti","c":"red|amber|green|blue"}] — c on valinnainen; anna aina yksi aihetagi ilman väriä (esim. Hallinto, Keskijohto, Sääntely).
+4. themes, top3, frame_shift ja frame_summary palautetaan KOKONAISINA päivitettyinä versioina koko seuranta-ajalta (vanhat + uudet). Teemoja 5–8; uusi teema saa "is_new": true. themes[].color ja top3[].color: accent|warn|ok|blue. strength 0–100.
+5. frame_shift ja frame_summary: laske hallitsevien kehysten määrät huolellisesti = existing_frame_stats + uudet rivisi. Kerro muutos ajassa (aiempi jakso vs. uudet katsaukset). Sallitut muotoilut: <strong>…</strong>.
+6. Jokainen väite sidotaan konkreettiseen katsaukseen (päivämäärä), lukuun tai toimijaan. Älä keksi lukuja — käytä vain katsauksissa esiintyviä.
+7. TÄRKEÄ LÄHDEKRITIIKKI: viikkokatsausten järjestelmäkehote sisältää vakiolauseen "Alle 20 % tekoälyä käyttävistä yrityksistä on kirjallinen AI-strategia". Sen toistuminen katsauksissa EI ole todiste trendistä — älä laske sitä toistuvaksi havainnoksi. Huomioi myös, onko katsaus laaja viikkokatsaus vai yksittäisen lähteen analyysi (kehystapahtuma, vertailu, teknologian kehystäminen): jälkimmäisessä kehys kuvaa kehystäjää, ei koko keskustelua.
+8. Epävarmuus ≠ vastarinta. Kriittiset kysymykset ovat vastuullisen huolenpidon merkkejä.
+9. Kirjoita SUOMEKSI. Ensimmäinen merkki vastauksessa on "{". Palauta pelkkä JSON.
+
+PALAUTUSMUOTO:
+{
+  "change_summary": "3–5 lausetta: mitä uudet katsaukset muuttivat kokonaiskuvassa",
+  "period_label": "esim. syyskuu–joulukuu 2026",
+  "new_frame_rows": [{"date":"19.10.","year":2026,"runs":1,"dominant":"risk","tuot":45,"inno":40,"risk":90,"tyo":35,"note":"..."}],
+  "new_signals": [{"id":"...","date":"19.10.","year":2026,"status":"new","title":"...","desc":"2–3 lausetta","tags":[{"t":"Uusi signaali","c":"red"},{"t":"Sääntely"}]}],
+  "signal_updates": [{"id":"olemassa-oleva-id","status":"main","tags":[...],"add_update":{"date":"28.10.","text":"1–2 lausetta"}}],
+  "themes": [{"icon":"🔁","title":"...","body":"2–3 lausetta","strength":85,"color":"accent","is_new":false}],
+  "top3": [{"title":"1 · ...","desc":"2–3 lausetta kehityskaaresta","color":"accent"}],
+  "frame_shift": {"title":"...","body":"..."},
+  "frame_summary": {"tuot":"...","inno":"...","risk":"...","tyo":"..."}
+}`;
+
+  const reviewsText = reviews.map(r =>
+    `=== KATSAUS ${r.num} · ${r.date} · ${r.filename} ===\nOtsikko: ${r.title}\n\n${r.text}`
+  ).join('\n\n');
+
+  const user = [
+    { type: 'text', text: `NYKYINEN ANALYYSIN TILA (JSON):\n${JSON.stringify(state)}` },
+    { type: 'text', text: `UUDET KATSAUKSET (${reviews.length} kpl, vanhimmasta uusimpaan):\n\n${reviewsText}` },
+    { type: 'text', text: `${userNotes ? `KÄYTTÄJÄN LISÄOHJEET:\n${userNotes}\n\n` : ''}Tuota päivitys JSON-muodossa ohjeiden mukaisesti.` }
+  ];
+  return { system, user };
+}
+
+function mergeLongitudinal(base, delta, newEntries) {
+  const m = JSON.parse(JSON.stringify(base));
+  const startYear = (m.period && m.period.start_year) || 2026;
+  const clamp = n => Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
+  const keys = ['tuot', 'inno', 'risk', 'tyo'];
+
+  // Kehysrivit
+  const newRows = (delta.new_frame_rows || []).map(r => {
+    const row = { date: String(r.date || '').trim(), year: Number(r.year) || new Date().getFullYear() };
+    if (Number(r.runs) > 1) row.runs = Number(r.runs);
+    keys.forEach(k => row[k] = clamp(r[k]));
+    row.dominant = keys.includes(r.dominant) ? r.dominant : keys.reduce((a, b) => row[b] > row[a] ? b : a);
+    row.note = String(r.note || '');
+    return row;
+  });
+  m.frame_rows = [...(m.frame_rows || []), ...newRows]
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => (rowSortKey(a.r, startYear) - rowSortKey(b.r, startYear)) || (a.i - b.i))
+    .map(x => x.r);
+
+  // Signaalipäivitykset
+  m.signals = m.signals || [];
+  const updatedIds = [];
+  (delta.signal_updates || []).forEach(u => {
+    const s = m.signals.find(x => x.id === u.id);
+    if (!s) return;
+    if (['new', 'grow', 'main'].includes(u.status)) s.status = u.status;
+    if (Array.isArray(u.tags) && u.tags.length) s.tags = u.tags;
+    if (u.add_update && u.add_update.text) (s.updates = s.updates || []).push({ date: u.add_update.date || '', text: u.add_update.text });
+    updatedIds.push(s.id);
+  });
+
+  // Uudet signaalit
+  const ids = new Set(m.signals.map(s => s.id));
+  const addedIds = [];
+  (delta.new_signals || []).forEach(s => {
+    let id = (s.id || s.title || 'signaali').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'signaali';
+    let base_id = id, n = 2;
+    while (ids.has(id)) id = `${base_id}-${n++}`;
+    ids.add(id); addedIds.push(id);
+    m.signals.push({
+      id, date: s.date || '', year: Number(s.year) || new Date().getFullYear(),
+      status: ['new', 'grow', 'main'].includes(s.status) ? s.status : 'new',
+      title: s.title || '', desc: s.desc || '', tags: Array.isArray(s.tags) ? s.tags : []
+    });
+  });
+
+  // Kokonaisuudet korvataan, jos malli palautti ne
+  if (Array.isArray(delta.themes) && delta.themes.length) m.themes = delta.themes;
+  if (Array.isArray(delta.top3) && delta.top3.length) m.top3 = delta.top3;
+  if (delta.frame_shift && delta.frame_shift.body) m.frame_shift = delta.frame_shift;
+  if (delta.frame_summary && keys.some(k => delta.frame_summary[k])) m.frame_summary = { ...m.frame_summary, ...delta.frame_summary };
+
+  // Metatiedot
+  m.covered_files = Array.from(new Set([...(m.covered_files || []), ...newEntries.map(e => e.filename)]));
+  m.review_count = (m.review_count || 0) + newEntries.length;
+  m.period = m.period || {};
+  if (!m.period.start_year) m.period.start_year = startYear;
+  if (delta.period_label) m.period.label = delta.period_label;
+  const newest = newEntries.map(e => parseFiDate(e.date)).filter(Boolean)
+    .sort((a, b) => (a.y * 10000 + a.m * 100 + a.d) - (b.y * 10000 + b.m * 100 + b.d)).pop();
+  if (newest) m.period.end = `${newest.d}.${newest.m}.${newest.y}`;
+  m.updated = new Date().toLocaleDateString('fi-FI');
+  m.version = 2;
+
+  return { merged: m, newRows, addedIds, updatedIds };
+}
+
+function setLoading(title, sub) {
+  const ra = document.getElementById('responseArea');
+  ra.className = 'response-area visible';
+  ra.innerHTML = `<div class="loading-card"><div class="spinner"></div><div style="font-size:15px; font-weight:700; margin-bottom:4px;">${title}</div><div style="font-size:13px; color:var(--muted);">${sub || ''}</div></div>`;
+}
+
+async function runLongitudinal(apiKey) {
+  const runBtn = document.getElementById('runBtn');
+  const responseArea = document.getElementById('responseArea');
+  runBtn.disabled = true;
+  runBtn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px;margin:0;display:inline-block;"></span> Päivitetään...';
+
+  try {
+    const cfg = ghCfg();
+
+    setLoading('Haetaan katsauslistaa ja nykyistä analyysiä…', `${cfg.owner}/${cfg.repo}`);
+    const [listFile, longFile] = await Promise.all([
+      ghGetFile(cfg, cfg.path('katsaukset.json')),
+      ghGetFile(cfg, cfg.path(LONG_FILE))
+    ]);
+    if (!listFile) throw new Error('katsaukset.json ei löytynyt reposta.');
+    if (!longFile) throw new Error(`${LONG_FILE} ei löytynyt reposta. Vie ensin pohjatiedosto (pitkittaisanalyysi.json) repoon samaan kansioon kuin katsaukset.json.`);
+    const list = JSON.parse(listFile.text);
+    const base = JSON.parse(longFile.text);
+
+    // Uudet = tiedostot joita analyysi ei vielä kata (duplikaattinimet yhdistetään)
+    const covered = new Set(base.covered_files || []);
+    const seen = new Set();
+    const pending = (list.entries || [])
+      .filter(e => e.filename && !covered.has(e.filename) && !seen.has(e.filename) && seen.add(e.filename))
+      .sort((a, b) => (a.num || 0) - (b.num || 0));
+
+    if (!pending.length) {
+      lastLongitudinal = null;
+      responseArea.innerHTML = `<div class="loading-card"><div style="font-size:28px; margin-bottom:8px;">✅</div><div style="font-size:15px; font-weight:700; margin-bottom:4px;">Pitkittäisanalyysi on ajan tasalla</div><div style="font-size:13px; color:var(--muted);">Kaikki ${list.entries.length} katsausta on jo mukana (päivitetty ${base.updated || '—'}).</div></div>`;
+      return;
+    }
+    const batch = pending.slice(0, LONG_MAX_NEW);
+
+    // Hae katsausten sisällöt
+    const reviews = [], failed = [];
+    for (let i = 0; i < batch.length; i++) {
+      const e = batch[i];
+      setLoading(`Luetaan uusia katsauksia (${i + 1}/${batch.length})…`, e.title || e.filename);
+      try {
+        const f = await ghGetFile(cfg, cfg.path(e.filename));
+        if (!f) { failed.push(e); continue; }
+        const x = extractReviewText(f.text);
+        reviews.push({ num: e.num, date: e.date, filename: e.filename, title: x.title || e.title, text: x.text });
+      } catch (_) { failed.push(e); }
+    }
+    if (!reviews.length) throw new Error('Yhtään uutta katsausta ei voitu lukea GitHubista.');
+
+    setLoading('Claude päivittää pitkittäisanalyysiä…', `${reviews.length} uutta katsausta · ${(base.frame_rows || []).length} aiempaa kehysriviä`);
+    const notes = document.getElementById('queryInput').value.trim();
+    const { system, user } = buildLongitudinalPrompt(base, reviews, notes);
+
+    const resp = await fetch('https://anthropic-proxy-0j0n.onrender.com/api/anthropic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey },
+      body: JSON.stringify({
+        model: 'claude-sonnet-5-5',
+        max_tokens: 16000,
+        system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
+        messages: [{ role: 'user', content: user }]
+      })
+    });
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(`API-virhe ${resp.status}: ${err?.error?.message || resp.statusText}`);
+    }
+    const result = await resp.json();
+    const raw = (result.content || []).filter(b => b.type === 'text' && b.text).map(b => b.text).join('\n');
+    if (!raw.trim()) throw new Error(`Malli ei palauttanut tekstiä (stop_reason: ${result.stop_reason || '?'}).`);
+    const delta = extractJSON(raw, result.stop_reason);
+
+    // Vain onnistuneesti luetut merkitään katetuiksi — epäonnistuneet yritetään seuraavalla kerralla
+    const readEntries = batch.filter(e => reviews.some(r => r.filename === e.filename));
+    const merge = mergeLongitudinal(base, delta, readEntries);
+
+    lastLongitudinal = { ...merge, delta, newEntries: readEntries, failed, remaining: pending.length - batch.length };
+    lastAnalysis = { mode: 'longitudinal', week_label: 'Pitkittäisanalyysi — päivitys' };
+
+    responseArea.innerHTML = renderLongitudinal(lastLongitudinal) + renderCacheStats(result.usage);
+    setupSectionToggles();
+    document.getElementById('globalFactsheetBtn').disabled = false;
+    document.getElementById('globalGhPushBtn').disabled = false;
+    document.getElementById('joukonNostotWrap').style.display = 'block';
+    const nostot = document.getElementById('joukonNostotInput');
+    if (!nostot.value.trim() && base.author_notes) nostot.value = base.author_notes;
+
+  } catch (err) {
+    responseArea.className = 'response-area visible';
+    responseArea.innerHTML = `<div class="error-card"><div style="font-size:16px; font-weight:700; margin-bottom:8px;">⚠️ Virhe</div>${escLong(err.message)}</div>`;
+  } finally {
+    runBtn.disabled = false;
+    runBtn.innerHTML = '▶ Analysoi';
+  }
+}
+
+const escLong = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const richLong = s => escLong(s).replace(/&lt;(\/?)(strong|em|b|i)&gt;/g, '<$1$2>');
+
+function renderLongitudinal(L) {
+  const { merged: m, delta, newRows, addedIds, updatedIds, newEntries, failed, remaining } = L;
+  const FR = { tuot: ['Tuot', 'var(--ritala)'], inno: ['Inno', 'var(--success)'], risk: ['Risk', 'var(--warning)'], tyo: ['Työ', 'var(--kaplan)'] };
+  const all = longStats(m.frame_rows || []);
+  const fresh = longStats(newRows);
+  const domLine = st => Object.keys(FR).map(k => `${FR[k][0]} ${st.dom[k]}`).join(' · ');
+
+  const sec = (num, title, body, open, lensKeys) => `
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-meta"><span class="section-num">${num}</span><span class="section-title">${title}</span>
+          <div class="section-lenses">${(lensKeys || []).map(l => `<span class="lens-pill mini-pill pill-${l}" style="padding:2px 8px; font-size:10px;">${{ kaplan: 'Kaplan', hoppmann: 'Hoppmann', floyd: 'Keskijohto', ritala: 'Ritala' }[l]}</span>`).join('')}</div>
+        </div>
+        <span class="section-toggle ${open ? 'open' : ''}">▼</span>
+      </div>
+      <div class="section-body ${open ? 'open' : ''}">${body}</div>
+    </div>`;
+
+  let html = `<div style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div>
+      <div style="font-size:18px; font-weight:800;">Pitkittäisanalyysi — päivitys</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:2px;">${m.review_count} katsausta · ${escLong(m.period.start)}–${escLong(m.period.end)} · ${newEntries.length} uutta tällä ajolla</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="hdr-btn amber" onclick="downloadLongitudinalJson()">⬇️ Lataa JSON</button>
+      <button class="hdr-btn green" onclick="pushLongitudinal()">🐙 Vie GitHubiin</button>
+    </div>
+  </div>`;
+
+  if (failed.length || remaining > 0) {
+    html += `<div class="error-card" style="margin-bottom:16px; font-size:13px;">
+      ${failed.length ? `⚠️ Ei voitu lukea: ${failed.map(f => escLong(f.filename)).join(', ')} — yritetään uudelleen seuraavalla ajolla.<br>` : ''}
+      ${remaining > 0 ? `ℹ️ ${remaining} katsausta jäi odottamaan — aja Pitkittäisanalyysi uudelleen viennin jälkeen.` : ''}
+    </div>`;
+  }
+
+  // Yhteenveto
+  html += `<div class="section-card signals-hero">
+    <div class="signals-hero-label">📈 Mitä uudet katsaukset muuttivat</div>
+    <div style="font-size:15px; line-height:1.7;">${escLong(delta.change_summary || '')}</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:16px;">
+      <div class="frame-card"><div class="frame-card-label">Uudet kehysrivit (${fresh.n})</div><div style="font-size:12px; color:var(--muted);">Hallitseva: ${domLine(fresh)}</div></div>
+      <div class="frame-card"><div class="frame-card-label">Koko aineisto (${all.n} riviä)</div><div style="font-size:12px; color:var(--muted);">Hallitseva: ${domLine(all)}</div></div>
+      <div class="frame-card"><div class="frame-card-label">Signaalit</div><div style="font-size:12px; color:var(--muted);">${addedIds.length} uutta · ${updatedIds.length} päivitettyä · yht. ${m.signals.length}</div></div>
+    </div>
+    <div class="signals-hero-sub">Tarkista luvut: yllä olevat määrät on laskettu koodissa, alla olevat tekstit on kirjoittanut Claude.</div>
+  </div>`;
+
+  // Uudet kehysrivit
+  const rowsHtml = newRows.map(r => `
+    <div style="display:grid; grid-template-columns:90px 1fr; gap:12px; padding:10px 0; border-bottom:1px solid var(--border);">
+      <div style="text-align:right; font-size:12px; color:var(--muted);">${escLong(r.date)}<br><span class="mini-pill" style="background:rgba(255,255,255,0.08); color:${FR[r.dominant][1]};">${FR[r.dominant][0]}</span>${r.runs ? `<br><span style="font-size:10px;">${r.runs} ajoa</span>` : ''}</div>
+      <div>${Object.keys(FR).map(k => `<div style="display:flex; align-items:center; gap:8px; margin-bottom:3px;"><span style="font-size:10px; color:var(--muted); width:28px; text-align:right;">${FR[k][0]}</span><div style="flex:1; height:6px; background:var(--bg-deep); border-radius:3px; overflow:hidden;"><div style="width:${r[k]}%; height:100%; background:${FR[k][1]};"></div></div><span style="font-size:10px; color:var(--muted); width:22px;">${r[k]}</span></div>`).join('')}
+      <div style="font-size:12px; color:var(--muted); font-style:italic; margin-top:4px;">${escLong(r.note)}</div></div>
+    </div>`).join('');
+  html += sec('01', `Uudet kehysrivit (Kaplan)`, rowsHtml || '<div style="color:var(--muted)">Ei uusia rivejä.</div>', true, ['kaplan']);
+
+  // Signaalit
+  const sigCard = s => {
+    const col = s.status === 'main' ? 'var(--success)' : s.status === 'grow' ? 'var(--kaplan)' : 'var(--warning)';
+    return `<div style="padding:12px 0; border-bottom:1px solid var(--border);">
+      <div style="font-size:12px; color:var(--muted);">${escLong(s.date)} <span style="color:${col}; font-weight:700;">● ${s.status}</span> ${(s.tags || []).map(t => `<span class="concept-tag">${escLong(t.t)}</span>`).join(' ')}</div>
+      <div style="font-weight:700; margin:4px 0;">${escLong(s.title)}</div>
+      ${s.desc ? `<div style="font-size:13px; color:var(--muted);">${escLong(s.desc)}</div>` : ''}
+      ${(s.updates || []).map(u => `<div style="font-size:12px; margin-top:6px; padding-left:10px; border-left:2px solid var(--border);"><b>${escLong(u.date)}</b> ${escLong(u.text)}</div>`).join('')}
+    </div>`;
+  };
+  const added = m.signals.filter(s => addedIds.includes(s.id));
+  const updated = m.signals.filter(s => updatedIds.includes(s.id));
+  html += sec('02', `Uudet signaalit (${added.length})`, added.map(sigCard).join('') || '<div style="color:var(--muted)">Ei uusia signaaleja.</div>', true, ['kaplan', 'floyd', 'ritala']);
+  html += sec('03', `Päivitetyt signaalit (${updated.length})`, updated.map(sigCard).join('') || '<div style="color:var(--muted)">Ei päivityksiä.</div>', false, ['kaplan']);
+
+  // Teemat + top3
+  html += sec('04', `Toistuvat teemat (${(m.themes || []).length})`, `<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px;">${(m.themes || []).map(t => `
+    <div class="frame-card"><div style="font-size:18px;">${escLong(t.icon)}</div><div class="frame-card-label">${escLong(t.title)}${t.is_new ? ' <span class="concept-tag">uusi</span>' : ''}</div><div style="font-size:13px; line-height:1.6;">${escLong(t.body)}</div><div style="font-size:11px; color:var(--muted); margin-top:6px;">Voimakkuus ${escLong(t.strength)}</div></div>`).join('')}</div>`, false);
+  html += sec('05', 'Kolme vahvistunutta signaalia', (m.top3 || []).map(t => `<div class="analysis-block" style="white-space:normal;"><div style="font-weight:700; margin-bottom:4px;">${escLong(t.title)}</div>${escLong(t.desc)}</div>`).join(''), false);
+
+  // Kehystransformaatio
+  const fs = m.frame_summary || {};
+  html += sec('06', 'Kehystransformaatio — yhteenveto', `
+    <div class="analysis-block" style="white-space:normal;"><div class="block-label" style="color:var(--kaplan);">${escLong(m.frame_shift?.title)}</div>${richLong(m.frame_shift?.body)}</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px;">${Object.keys(FR).map(k => `<div class="frame-card"><div class="frame-card-label" style="color:${FR[k][1]};">${FR[k][0]} · ka. ${all.avg[k]}</div><div style="font-size:12px; line-height:1.6;">${richLong(fs[k])}</div></div>`).join('')}</div>`, false, ['kaplan']);
+
+  return html;
+}
+
+function longitudinalForExport() {
+  if (!lastLongitudinal) return null;
+  const out = JSON.parse(JSON.stringify(lastLongitudinal.merged));
+  const notes = document.getElementById('joukonNostotInput').value.trim();
+  if (notes) out.author_notes = notes; else delete out.author_notes;
+  return out;
+}
+
+function downloadLongitudinalJson() {
+  const out = longitudinalForExport();
+  if (!out) return;
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = LONG_FILE;
+  a.click();
+}
+
+async function pushLongitudinal() {
+  const out = longitudinalForExport();
+  if (!out) return;
+  let cfg;
+  try { cfg = ghCfg(); } catch (e) { alert(e.message); return; }
+  try {
+    const path = cfg.path(LONG_FILE);
+    const resp = await ghPutFile(cfg, path, JSON.stringify(out, null, 2),
+      `Päivitä pitkittäisanalyysi: ${out.review_count} katsausta (${out.period.end})`);
+    let detail = '';
+    if (!resp.ok) { try { detail = (await resp.json()).message || resp.status; } catch (_) { detail = String(resp.status); } }
+    showPushStatus([{ ok: resp.ok, label: `${LONG_FILE} (pitkittaisanalyysi.html päivittyy)`, detail }]);
+    if (resp.ok) lastLongitudinal = null; // estää saman päivityksen tuplaviennin
+  } catch (e) {
+    alert(`GitHub-virhe: ${e.message}`);
+  }
+}
+
+// Init
+syncLensBar(situationConfigs.weekly.lenses);
+
+// ── PDF-poiminta (PDF.js) ──
+(function() {
+  const zone    = document.getElementById('pdfDropZone');
+  const fileIn  = document.getElementById('pdfFileInput');
+  const status  = document.getElementById('pdfStatus');
+  const textarea = document.getElementById('queryInput');
+
+  function setZoneState(state, msg) {
+    zone.className = 'pdf-drop-zone' + (state ? ' ' + state : '');
+    status.textContent = msg || '';
+    status.style.color = state === 'error' ? 'var(--warning)' : state === 'done' ? 'var(--success)' : 'var(--kaplan)';
+  }
+
+  async function extractPDF(file) {
+    setZoneState('loading', '⏳ Poimitaan tekstiä PDF:stä…');
+    try {
+      // Käytetään globaalia pdfjsLib (ladattu <script>-tagilla)
+      if (typeof pdfjsLib === 'undefined') throw new Error('PDF.js ei latautunut');
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const totalPages = pdf.numPages;
+
+      let fullText = '';
+      for (let i = 1; i <= totalPages; i++) {
+        setZoneState('loading', `⏳ Sivu ${i}/${totalPages}…`);
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        const pageText = content.items.map(item => item.str).join(' ');
+        fullText += pageText + '\n\n';
+      }
+
+      fullText = fullText.replace(/[ \t]{3,}/g, '  ').replace(/\n{4,}/g, '\n\n').trim();
+
+      // Varoita jos teksti on erittäin pitkä — katkaise 20 000 merkkiin
+      const MAX_CHARS = 20000;
+      let truncNote = '';
+      if (fullText.length > MAX_CHARS) {
+        fullText = fullText.slice(0, MAX_CHARS);
+        // Katkaise siististi sanaan
+        const lastSpace = fullText.lastIndexOf(' ');
+        if (lastSpace > MAX_CHARS - 500) fullText = fullText.slice(0, lastSpace);
+        truncNote = ` (lyhennetty — alkuperäinen ${Math.round(fullText.length/1000)}k merkkiä)`;
+      }
+
+      textarea.value = fullText;
+      textarea.dispatchEvent(new Event('input'));
+
+      const words = fullText.split(/\s+/).length;
+      setZoneState('done', `✓ ${totalPages} sivua poimittu — noin ${words.toLocaleString('fi-FI')} sanaa${truncNote}. Voit muokata tekstiä ennen analyysia.`);
+
+      // Päivitä drop-zone näyttämään tiedostonimi
+      zone.querySelector('.pdf-drop-text').innerHTML =
+        `📎 <strong>${file.name}</strong> — <button class="pdf-browse-btn" onclick="document.getElementById('pdfFileInput').click()">vaihda tiedosto</button>`;
+
+    } catch (err) {
+      console.error('PDF extract error:', err);
+      setZoneState('error', '✗ PDF:n lukeminen epäonnistui. Kokeile kopioida teksti suoraan.');
+    }
+  }
+
+  // Estä selainta avaamasta PDF:ää uuteen välilehteen milloin tahansa
+  document.addEventListener('dragover', e => e.preventDefault());
+  document.addEventListener('drop',     e => e.preventDefault());
+
+  // Drag & drop drop-zoneen
+  zone.addEventListener('dragenter', e => { e.preventDefault(); e.stopPropagation(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragover',  e => { e.preventDefault(); e.stopPropagation(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', e => { e.stopPropagation(); zone.classList.remove('drag-over'); });
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    zone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type === 'application/pdf') extractPDF(file);
+    else setZoneState('error', '✗ Vain PDF-tiedostot tuettu.');
+  });
+
+  // Click to browse
+  zone.addEventListener('click', e => {
+    if (e.target !== zone.querySelector('.pdf-browse-btn')) fileIn.click();
+  });
+  fileIn.addEventListener('change', () => {
+    if (fileIn.files[0]) extractPDF(fileIn.files[0]);
+  });
+})();
+</script>
+</body>
+</html>
