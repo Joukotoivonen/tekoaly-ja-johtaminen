@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kehystapahtuma: OECD Artificial Intelligence Papers No. 71 — «AI adoption is widespread but still shallow» (Global Economic Survey on AI, 2026)</title>
+<style>
+:root{--bg:#141820;--card:#1E2433;--card2:#252B3B;--border:#2E3650;--text:#E8ECF4;--muted:#8A93A8;--muted2:#5A6478;--kaplan:#D4A843;--hoppmann:#9B44A8;--floyd:#5BB5A2;--ritala:#3B7DD8;--success:#5BB57A;--warning:#E05C5C;--accent:#3B7DD8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.7;padding:0;max-width:100%;}
+a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
+.site-nav{background:var(--card);border-bottom:1px solid var(--border);padding:12px 32px;display:flex;gap:24px;align-items:center;font-size:13px;position:sticky;top:0;z-index:10;}
+.site-nav a{color:var(--muted);}.site-nav a:hover{color:var(--text);text-decoration:none;}.site-nav .brand{font-weight:700;color:var(--text);}
+.hero{background:linear-gradient(135deg,#1a2236 0%,#1e2a42 100%);border-bottom:1px solid var(--border);padding:48px 32px 40px;max-width:860px;margin:0 auto;}
+.hero-kicker{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+.hero h1{font-size:26px;font-weight:800;line-height:1.3;margin-bottom:16px;letter-spacing:-0.5px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:var(--muted);}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.hero-tag{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--muted);}
+.content{max-width:860px;margin:0 auto;padding:0 32px 60px;}
+.sec{display:grid;grid-template-columns:48px 1fr;gap:0 24px;padding:36px 0;border-bottom:1px solid var(--border);}
+.sec-compact{padding:24px 0;}
+.sec-num{font-size:28px;font-weight:900;color:var(--border);font-variant-numeric:tabular-nums;padding-top:4px;letter-spacing:-1px;}
+.sec-body h2{font-size:18px;font-weight:800;margin-bottom:12px;letter-spacing:-0.3px;}
+.sec-body h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--muted);}
+.sec-body p{font-size:14px;line-height:1.75;color:var(--text);margin-bottom:12px;}
+.sec-body p:last-child{margin-bottom:0;}
+.lens-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center;}
+.lens-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:0.3px;}
+.lens-kaplan{background:rgba(212,168,67,0.15);color:var(--kaplan);border:1px solid rgba(212,168,67,0.25);}
+.lens-hoppmann{background:rgba(155,68,168,0.15);color:var(--hoppmann);border:1px solid rgba(155,68,168,0.25);}
+.lens-floyd{background:rgba(91,181,162,0.15);color:var(--floyd);border:1px solid rgba(91,181,162,0.25);}
+.lens-ritala{background:rgba(59,125,216,0.15);color:var(--ritala);border:1px solid rgba(59,125,216,0.25);}
+.tuning-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;}
+.tuning-accommodation{background:rgba(91,181,122,0.15);color:var(--success);border:1px solid rgba(91,181,122,0.25);}
+.tuning-resistance{background:rgba(224,92,92,0.15);color:var(--warning);border:1px solid rgba(224,92,92,0.25);}
+.tuning-ambiguous{background:rgba(138,147,168,0.1);color:var(--muted);border:1px solid var(--border);}
+.tuning-note{font-size:12px;color:var(--muted);font-style:italic;margin-top:6px!important;}
+.mech-badge{display:inline-block;margin-bottom:12px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:6px;background:rgba(59,125,216,0.12);color:var(--ritala);border:1px solid rgba(59,125,216,0.2);}
+.success-note{font-size:13px!important;margin-top:10px!important;padding:10px 14px;border-radius:8px;border-left:3px solid;}
+.success-note.success{background:rgba(91,181,122,0.08);border-color:var(--success);color:var(--success);}
+.success-note.fail{background:rgba(224,92,92,0.08);border-color:var(--warning);color:var(--warning);}
+.correction-box{margin-top:12px;padding:12px 16px;background:rgba(59,125,216,0.07);border:1px solid rgba(59,125,216,0.2);border-radius:8px;font-size:13px;}
+.source-inline{margin-top:8px;font-size:12px;color:var(--muted);}.source-inline a{color:var(--muted);}.source-inline a:hover{color:var(--accent);}
+.signals-list{list-style:none;padding:0;margin-top:4px;}
+.signals-list li{padding:8px 0 8px 20px;position:relative;font-size:14px;color:var(--muted);border-bottom:1px solid var(--border);}
+.signals-list li:last-child{border-bottom:none;}
+.signals-list li::before{content:"→";position:absolute;left:0;color:var(--muted2);}
+.concepts-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.concept-tag{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--muted);}
+.frame-note{font-size:12px!important;color:var(--muted)!important;}
+.frame-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.frame-card-label{font-size:12px;font-weight:700;color:var(--kaplan);margin-bottom:4px;}
+.source-type-tag{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;}
+.source-tieteellinen{background:rgba(91,181,162,0.15);color:var(--floyd);}
+.source-ammatillinen{background:rgba(212,168,67,0.12);color:var(--kaplan);}
+.source-media{background:rgba(155,68,168,0.12);color:var(--hoppmann);}
+.konkr-block{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.konkr-block:last-child{border-bottom:none;margin-bottom:0;}
+.konkr-osio{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:6px;}
+.konkr-vaite{font-size:14px;line-height:1.7;margin-bottom:8px!important;}
+.konkr-lahde{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.konkr-lahde a{color:var(--accent);}
+.konkr-quote{margin:8px 0 0;padding:10px 14px;border-left:3px solid var(--border);font-style:italic;font-size:13px;color:var(--muted);background:rgba(255,255,255,0.02);border-radius:0 6px 6px 0;}
+footer{background:var(--card);border-top:1px solid var(--border);padding:24px 32px;font-size:12px;color:var(--muted);max-width:100%;}
+footer .footer-inner{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <span class="brand">Tekoäly &amp; Johtaminen</span>
+  <a href="index.html">← Etusivu</a>
+  <a href="#lahteet">Konkretisoinnit</a>
+</nav>
+<div class="hero">
+  <div class="hero-kicker">Tekoäly &amp; Johtaminen · Ajankohtaiskatsaus</div>
+  <h1>Kehystapahtuma: OECD Artificial Intelligence Papers No. 71 — «AI adoption is widespread but still shallow» (Global Economic Survey on AI, 2026)</h1>
+  <div class="hero-meta">
+    <span>14.12.2026</span><span>·</span>
+    <span>Viikko 51/2026</span><span>·</span>
+    <span>Kaplan (2008) · Ritala ym. (2024) · Floyd &amp; Lane (2000)</span>
+  </div>
+  <div class="hero-tags"><span class="hero-tag">tuottavuus</span></div>
+</div>
+<div class="content">
+
+<section class="sec" id="sec-signals">
+  <div class="sec-num">01</div>
+  <div class="sec-body">
+    <h2>Heikot signaalit</h2>
+    <div class="lens-row"><span class="lens-tag lens-kaplan">Kaplan (2008)</span><span class="lens-tag lens-hoppmann">Hoppmann (2020)</span><span class="lens-tag lens-ritala">Ritala ym. (2024)</span></div>
+    <ul class="signals-list"><li>Kehys «laaja mutta pinnallinen käyttö» siirtää keskustelun kysymyksestä «otetaanko tekoäly käyttöön?» kysymykseen «miten käyttö syvenee ydintehtäviin?». Vain noin 20 % työssäkäyvistä käyttäjistä raportoi käytöstä ydintehtävissä, ja päivittäinen työkäyttö on keskimäärin 6 %. Tämä on mahdollinen käännekohta organisaatioiden strategisessa puheessa.</li><li>Luottamukseen liittyvät huolet (tietosuoja, vinouma, manipulointi) esitetään syvenevän käytön esteinä, eivät vastarintana. Tämä tukee erottelua epävarmuus ≠ vastarinta. Huolet keskittyvät kuitenkin käyttämättömiin, joten kyse voi olla tuntemattomuudesta eikä kokemuksesta.</li><li>Tuottavuuspotentiaali (0,2–0,6 prosenttiyksikköä vuotuista monitekijätuottavuuden kasvua) esitetään jo nykyisen, pinnallisen käytön perusteella. Tämä kvantifiointi vahvistaa tuottavuuskehystä ja tekee syventämättömyydestä näkyvän menetetyn hyödyn.</li><li>OECD:n, Googlen ja Ipsosin yhteistyö (Google osarahoittajana) osoittaa, että tekoälyn käytön mittaamisen auktoriteetti muodostuu julkisen ja kaupallisen toimijan yhteistyössä. Se on legitimiteettikysymys, joka kannattaa pitää mielessä lukuja tulkittaessa.</li><li>Globaali AI-kuilu (matalan tulotason maiden vähäinen käyttö, koulutuksen ja digi-infrastruktuurin puute) on esillä kehyksenä. Se on kuitenkin vielä sivuroolissa verrattuna tuottavuuspuheeseen. Kuilukehyksestä voi tulla kilpaileva legitimiteettikehys.</li></ul>
+  </div>
+</section>
+<section class="sec" id="sec-event_context">
+  <div class="sec-num">02</div>
+  <div class="sec-body">
+    <h2>Kehystapahtuma — konteksti ja kehystäjä</h2>
+    <div class="lens-row"><span class="lens-tag lens-kaplan">Kaplan (2008)</span><span class="lens-tag lens-hoppmann">Hoppmann (2020)</span></div>
+    <p>Kehystapahtuma on OECD:n talousosaston työpaperi, joka tuo markkinoille uuden maailmanlaajuisen kyselyaineiston generatiivisen tekoälyn käytöstä. Kehystäjä on instituutio, jolla on vahva tilastollinen ja normatiivinen auktoriteetti, ja se tekee tekoälystä mitattavan talouden ilmiön. Otsikko «widespread but still shallow» on itsessään kehystämisteko. Se tiivistää kaksi vastakkaista narratiivia (tekoäly on kaikkialla vs. vaikutukset eivät vielä näy) yhdeksi diagnoosiksi. Hoppmannin dimensioista korostuu organisatorinen soveltuvuus: tekoäly on käytössä, mutta se ei ole integroitunut ydintyöhön. Samalla toistuu strateginen arvo, koska pinnallisenkin käytön arvioidaan jo luoneen tuottavuusmahdollisuuksia. Päätaktiikka on kvantifiointi (60–75 % käyttää, 6 % päivittäin, 20 % ydintehtävissä, 0,2–0,6 prosenttiyksikköä MFP:tä). Sitä tukee legitimointi, jossa auktoriteetteina ovat OECD, Autor ja Coyle sekä 62 maan harmonisoitu aineisto. Kehystäjän asema on kaksiosainen: OECD korostaa, ettei työpaperi edusta jäsenmaiden virallista kantaa, mutta Googlen osarahoitus ja Ipsosin toteutusrooli kuuluvat lähteen luotettavuuden arviointiin. Tämä ei kumoa tuloksia, mutta se on läpinäkyvyyskysymys. Aineisto on itseraportoitua kyselydataa, joten käytön intensiteettiä ja «ydintehtäviä» koskevat luvut ovat vastaajien omia arvioita.</p><p class="tuning-note">Kehystäjä: OECD (Economics Department: Filippucci, Gal, Kozluk, Schief, Unsal; Cancellieri, CREST/IP Paris), yhteistyössä Googlen (osarahoitus) ja Ipsosin (toteutus) kanssa; neuvonantajina mm. David Autor ja Diane Coyle — OECD Artificial Intelligence Papers No. 71, 2026. Aineisto kerättiin helmikuun lopun ja heinäkuun 2026 välillä 62 maassa (yli 70 000 vastaajaa, noin 74 % maailman väestöstä ja 91 % maailman BKT:sta). Seurantaraportti luvataan vuoden loppuun mennessä. Tämä analyysi perustuu toimitettuun aineistoon (tiivistelmä, johdanto ja menetelmäkuvauksen alku). Ulkoista web-hakua ei ollut käytettävissä, joten tulkinnat rajoittuvat tähän aineistoon.</p>
+  </div>
+</section>
+<section class="sec" id="sec-kaplan_frame">
+  <div class="sec-num">03</div>
+  <div class="sec-body">
+    <h2>Kehystämiskilpailu (Kaplan)</h2>
+    <div class="lens-row"><span class="lens-tag lens-kaplan">Kaplan (2008)</span></div>
+    <p>Dominoiva kehys on tuottavuus/tehokkuus. Raportin kantava väite on, että nykyinen käyttö on jo luonut 0,2–0,6 prosenttiyksikön potentiaalin vuotuiseen monitekijätuottavuuden kasvuun ja että käytön syventäminen avaisi lisää. Kehys on diagnostinen («käyttö on pinnallista») ja prognostinen («luottamus, osaaminen ja infrastruktuuri avaavat syvenemisen»). Riskikehys on mukana, mutta se uudelleenmääritellään: huolet tietosuojasta, vinoumasta ja manipulaatiosta ovat käyttöesteitä, eivät sääntelykysymyksiä. EU AI Actia tai compliancea ei nosteta esiin. Näin riski palvelee tuottavuuskehystä, mikä on kehyksen resonanssin kannalta tehokasta, koska huoli ja hyöty näyttävät samalta asialta. Työn muutos/ihmiset -kehys esiintyy vain vajaana osaamis- ja koulutusesteenä sekä AI-altistuksen mittarina. Roolien, kulttuurin ja johtamisen muutos jäävät sivuun, vaikka ydintehtävissä käyttö on vähäistä juuri organisatorisista syistä. Innovaatio/kasvu rajautuu makrotasolle eikä yritysten uusiin tuotteisiin tai liiketoimintamalleihin. Legitimiteettitaistelu on hiljainen: tuottavuuskehys saa lisää voimaa, kun se tukeutuu empiiriseen evidenssiin. Siksi sen heikkoudet (itseraportointi, kausaliteetin puute) on pidettävä näkyvillä. Raportti itse toteaa, ettei evidenssi osoita kausaalisuutta.</p><div class="mech-badge">Kehys: tuottavuus</div><p class="tuning-note">Suljetut kehykset: innovaatio/kasvu (yritystason uudistuminen), riski/regulaatio (EU AI Act, compliance), työn muutos/ihmiset (roolit ja kulttuuri)</p>
+  </div>
+</section>
+<section class="sec" id="sec-strategic_position">
+  <div class="sec-num">04</div>
+  <div class="sec-body">
+    <h2>Kilpailevien kehysten radar</h2>
+    <div class="lens-row"><span class="lens-tag lens-kaplan">Kaplan (2008)</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:14px;"><div class="frame-card">
+          <div class="frame-card-label"></div>
+          
+          
+          
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">Kehys on käytössä OECD:llä, ja sitä vahvistavat luvut: päivittäinen työkäyttö 6 %, ydintehtävissä noin 20 % ja arvioitu 0,2–0,6 prosenttiyksikön MFP-potentiaali. Vahvuus on kvantifioitu, vertailukelpoinen evidenssi 62 maasta. Heikkous on se, että potentiaali on laskennallinen eikä toteutunut hyöty, ja käyttö on itseraportoitua. Tämä kehys dominoi, koska se yhdistää käyttötiedon talouspolitiikan keskeiseen mittariin.</div>
+        </div><div class="frame-card">
+          <div class="frame-card-label"></div>
+          
+          
+          
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">Kehys on läsnä makrotasolla (kasvu, maiden välinen kehitys ja innovaatiokyky positiivisesti yhteydessä käyttöön), mutta yritysten uudistumisesta tai uusista tuotteista ei puhuta. Vahvuus on se, että maiden väliset erot yhdistyvät innovaatioon ja digitaaliseen kehitykseen. Heikkous on, ettei aineisto kerro, tuottaako laaja käyttö kilpailuetua. Se jää taustaksi tuottavuudelle.</div>
+        </div><div class="frame-card">
+          <div class="frame-card-label"></div>
+          
+          
+          
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">Riski näkyy luottamuksena: tietosuoja, vinouma, manipulointi ja läpinäkyvyyden puute ovat yleisimmät esteet kehittyneissä talouksissa. Sääntelyä, EU AI Actia tai vastuukysymyksiä ei käsitellä aineiston osassa, jonka näemme. Vahvuus on, että huolet esitetään käytön syvenemisen ehtoina eikä pelkkänä pelkona. Heikkous on, että korostettu luottamus voi peittää konkreettisemmat organisaatiotason esteet, kuten sopivien tehtävien puutteen.</div>
+        </div><div class="frame-card">
+          <div class="frame-card-label"></div>
+          
+          
+          
+          <div style="font-size:13px;margin-top:8px;line-height:1.6;">Kehys on läsnä osaamisen, koulutuksen ja työpaikkojen menetyspelon kautta: puutteellinen koulutus on suurempi este matalan tulotason maissa, ja työpaikkojen menettämisen pelko korostuu huolestuneilla käyttäjillä. Roolien, työnjaon ja johtamisen muutosta ei analysoida. Käyttäjäryhmät (nuoret, korkeasti koulutetut, AI-altistuneet ammatit) tekevät eriarvoisuudesta kuitenkin näkyvää. Kehys on alikehystetty suhteessa siihen, että ydintehtävien käyttö riippuu työn uudelleenorganisoinnista.</div>
+        </div></div>
+  </div>
+</section>
+<section class="sec" id="sec-hoppmann_framing">
+  <div class="sec-num">05</div>
+  <div class="sec-body">
+    <h2>Teknologian kehystäminen (Hoppmann)</h2>
+    <div class="lens-row"><span class="lens-tag lens-hoppmann">Hoppmann (2020)</span></div>
+    <p>Dominoiva dimensio on organisatorinen soveltuvuus. Tekoäly on teknisesti saatavilla ja laajasti kokeiltu, mutta se ei ole kytkeytynyt ydintehtäviin. Siksi eri ammattiryhmien AI-altistusta verrataan todelliseen käyttöön ja huomataan, että myös eniten altistuneissa tehtävissä päivittäinen käyttö on vähäistä. Teknologinen potentiaali on implisiittinen lähtöoletus: raportti ei väitä kyvykkyyksistä vaan siitä, että potentiaali ei ole realisoitunut. Strateginen arvo tulee mukaan makrotasolla tuottavuuspotentiaalin kautta. Riskiprofiili määrittyy luottamuksen kautta (tietosuoja, vinouma, manipulointi), ja sitä käsitellään käyttöesteenä. Käytetty taktiikka on selvästi kvantifiointi: prosenttiosuudet, maavertailu, MFP-vaikutus ja jakaumat iän, koulutuksen ja ammatin mukaan. Legitimointi vahvistaa tätä, koska OECD:n harmonisoitu aineisto, kansainväliset asiantuntijat ja vertailu aiempiin OECD-arvioihin (kuva A.3) antavat luvuille painoarvoa. Narrativoinnin rooli on pieni, mutta otsikon vastakkainasettelu «laaja mutta pinnallinen» toimii tiiviinä kertomuksena, jossa käyttöönotto ei ole vielä muuttunut vaikutukseksi.</p><p class="tuning-note">Kehystäjä: OECD yhteistyössä Googlen ja Ipsosin kanssa</p>
+  </div>
+</section>
+<section class="sec" id="sec-ritala_mechanism">
+  <div class="sec-num">06</div>
+  <div class="sec-body">
+    <h2>Organisatorinen oppiminen (Ritala ym., 2024)</h2>
+    <div class="lens-row"><span class="lens-tag lens-ritala">Ritala ym. (2024)</span><span class="tuning-badge tuning-ambiguous">~ Epäselvä</span></div>
+    <p>Aineiston keskeinen mekanismi on yhteisen ymmärryksen rakentaminen (communicative leverage). Kyselyn mukaan kielteiset asenteet keskittyvät käyttämättömiin, ja käyttö ja positiivinen suhtautuminen korreloivat voimakkaasti myös taustatekijät huomioiden. Raportti ei väitä kausaalisuutta, mutta se viittaa siihen, että tuttuus ja käyttökokemus voivat lieventää huolia, ja että rajallinen kokemus pitää epäluulon yllä. Rakenteellinen vipu (structural leverage) tulee esiin osaamisen, koulutuksen, IT-työkalujen ja digi-infrastruktuurin esteinä, jotka korostuvat matalan tulotason maissa. Vastavuoroisen oppimisen (conjoined learning) osalta kyselyaineisto ei näytä, miten tekoäly on muovautunut käytön tai palautteen perusteella. Se näyttää vain, että tiedossa on vaiheita, joissa käyttäjä oppii tekoälyn rajat: huolestuneemmat käyttäjät nimeävät esteiksi vinouman, manipulaation, läpinäkyvyyden puutteen ja työpaikkojen menetyspelon. Tuning-signaali on ambiguous. Selvää sopeutumista on laajassa kokeilussa (60–75 % käyttää), mutta ydintehtäviin integroituminen on vähäistä (noin 20 %), eikä aineisto kerro, johtuuko se hylkäämisestä, sopivien tehtävien puutteesta vai oppimisen keskeneräisyydestä. Suomen kontekstissa tämä sopii havaintoon, että alle 20 %:lla tekoälyä käyttävistä yrityksistä on kirjallinen AI-strategia: käyttöä on, mutta kyvykkyyksiä ei ole vielä rakennettu systemaattisesti. Suomea koskevia lukuja ei kuitenkaan ole saatavilla toimitetusta aineistosta.</p><div class="mech-badge">Mekanismi: yhteisen ymmärryksen rakentaminen</div><p class="tuning-note">Käyttö ja positiivinen suhtautuminen korreloivat, mutta aineisto ei kerro, hyväksytäänkö vai hylätäänkö ominaisuuksia käytön aikana. Huolet esiintyvät ennen kaikkea käyttämättömillä.</p>
+  </div>
+</section>
+<section class="sec" id="sec-concern">
+  <div class="sec-num">07</div>
+  <div class="sec-body">
+    <h2>Huolet vs. vastarinta</h2>
+    <div class="lens-row"><span class="lens-tag lens-kaplan">Kaplan (2008)</span><span class="lens-tag lens-ritala">Ritala ym. (2024)</span></div>
+    <p>Raportti tekee tärkeän erottelun: negatiiviset asenteet keskittyvät käyttämättömiin, ja yleisimmät esteet ovat tietosuoja, vinouma ja manipulointi. Nämä ovat osin perusteltuja vastuullisuushuolia, eivät pelkkää muutosvastarintaa. Samalla on riski sekoittaa kaksi asiaa. Kun huoli kuvataan «luottamusesteeksi», se voidaan tulkita ratkaistavaksi viestinnällä, vaikka osa huolista vaatii teknisiä tai sääntelyllisiä ratkaisuja. Raportin vahvuus on, että se kertoo evidenssin jättävän kausaalisuuden auki. Kriittinen kysymys on, ovatko käyttäjät saaneet huolensa kokemuksesta vai ovatko huolestuneet jättäytyneet käytön ulkopuolelle. Aineiston perusteella tätä ei voi ratkaista. Johtajan kannalta tulkinta on, että tietosuoja- ja vinoumahuolet tulee käsitellä aitoina laatukysymyksinä (esim. ohjeistus, valvonta, läpinäkyvyys), eikä asennekoulutuksena.</p>
+  </div>
+</section>
+
+
+<section class="sec sec-compact" id="avaintermit">
+  <div class="sec-num">—</div>
+  <div class="sec-body">
+    <h3>Avaintermit</h3>
+    <div class="concepts-row"></div>
+    <p class="frame-note">Kehys: <strong>tuottavuus</strong></p>
+  </div>
+</section>
+
+<section class="sec" id="lahteet">
+  <div class="sec-num">—</div>
+  <div class="sec-body">
+    <h2>📎 Lähteet &amp; konkretisoinnit</h2>
+    <div class="konkr-block"><div class="konkr-lahde"><span class="source-type-tag source-ammatillinen">Ammatillinen</span> 📌 <a href="https://www.oecd.org/en/publications.html" target="_blank">OECD (2026): AI adoption is widespread but still shallow: Evidence from the new Global Economic Survey on AI. OECD Artificial Intelligence Papers No. 71 (Filippucci ym.)</a></div></div><div class="konkr-block"><div class="konkr-lahde"><span class="source-type-tag source-tieteellinen">Tieteellinen</span> 📌 <a href="https://doi.org/10.1287/orsc.1070.0340" target="_blank">Kaplan, S. (2008): Framing Contests: Strategy Making Under Uncertainty. Organization Science 19(5)</a></div></div><div class="konkr-block"><div class="konkr-lahde"><span class="source-type-tag source-ammatillinen">Ammatillinen</span> 📌 <a href="https://oecd.ai/en/" target="_blank">OECD.AI Policy Observatory — tausta-aineisto tekoälyn käytöstä ja politiikasta</a></div></div>
+  </div>
+</section>
+</div>
+<footer>
+  <div class="footer-inner">
+    <span>Johtamiskatsaus · toivotonaijohto.fi</span>
+    <span>Analysoitu kehystämiskatsaus v10 · 14.12.2026</span>
+  </div>
+</footer>
+</body>
+</html>
